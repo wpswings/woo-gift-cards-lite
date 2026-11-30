@@ -470,7 +470,9 @@ class Wps_Wgm_Transactions {
 			'amount_change'  => isset( $args['amount_change'] ) ? (float) $args['amount_change'] : round( $after - $before, 4 ),
 			'balance_before' => $before,
 			'balance_after'  => $after,
-			'currency'       => ! empty( $args['currency'] ) ? strtoupper( substr( sanitize_text_field( $args['currency'] ), 0, 3 ) ) : get_woocommerce_currency(),
+			// Balances are stored in the store's base currency. Read the option, not
+			// get_woocommerce_currency(), which currency switchers change to the shopper's currency.
+			'currency'       => ! empty( $args['currency'] ) ? strtoupper( substr( sanitize_text_field( $args['currency'] ), 0, 3 ) ) : strtoupper( (string) get_option( 'woocommerce_currency', 'USD' ) ),
 			'order_id'       => ! empty( $args['order_id'] ) ? absint( $args['order_id'] ) : null,
 			'user_id'        => isset( $args['user_id'] ) ? ( absint( $args['user_id'] ) ? absint( $args['user_id'] ) : null ) : ( get_current_user_id() ? get_current_user_id() : null ),
 			'source'         => ! empty( $args['source'] ) ? sanitize_key( $args['source'] ) : self::detect_source(),

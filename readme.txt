@@ -325,6 +325,8 @@ Please visit [**WP Swings Gift cards Knowledge Base**](https://support.wpswings.
 = 3.3.0 - Released on 02 Jan 2027 =
 * New: Gift card transaction log: every balance change is recorded with the balance before and after, order, user and source, viewable under Gift Cards → Transactions with filters and CSV export.
 * New: Polylang compatibility (Polylang for WooCommerce not required): gift card products, card designs and email settings can be translated, gift card emails are sent in the customer's order language, and gift card codes work on every language version of the store.
+* New: Multi-currency hooks so Giftware Pro can show gift card prices in the shopper's currency and keep balances in the base currency (used for FOX - Currency Switcher support).
+* Fix: The gift card transaction log always records amounts in the store's base currency, even when a currency switcher is active.
 
 = 3.2.13 - Released on 29 Oct 2026 =
 * New: My Account → "My Gift Cards" tab listing cards bought and received, with remaining balance, expiry date, usage history, and a resend-email button.
