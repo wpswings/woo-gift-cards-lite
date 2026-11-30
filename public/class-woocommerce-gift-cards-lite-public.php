@@ -1699,7 +1699,30 @@ class Woocommerce_Gift_Cards_Lite_Public {
 							&& ( 0 === $wps_usage_limit || $wps_usage_count < $wps_usage_limit )
 							&& ( 'no' !== $wps_enabled );
 
-						if ( $wps_is_rechargeable ) {
+						// Multi-currency: the amount paid is in the order currency; the balance is in base.
+						$wps_mc_topup = $wps_is_rechargeable ? wps_wgm_mc_convert(
+							max( 0, $value->get_total() ),
+							'to_base',
+							'recharge',
+							array(
+								'currency'  => $order->get_currency(),
+								'order_id'  => $order_id,
+								'coupon_id' => $wps_coupon_id,
+							)
+						) : null;
+
+						if ( $wps_is_rechargeable && null !== $wps_mc_topup ) {
+							// The loaded coupon may hold amounts the switcher converted to the shopper's
+							// currency, so add to the stored base balance and save only that.
+							$wps_balance = (float) str_replace( wc_get_price_decimal_separator(), '.', (string) get_post_meta( $wps_coupon_id, 'coupon_amount', true ) );
+							wps_wgm_update_coupon_amount_with_context(
+								$wps_coupon_id,
+								round( $wps_balance + $wps_mc_topup, wc_get_price_decimals() ),
+								'recharge',
+								'checkout',
+								array( 'order_id' => $order_id )
+							);
+						} elseif ( $wps_is_rechargeable ) {
 
 							// Security Fix CVE-2026-19436: Use actual amount paid, not pre-discount subtotal.
 							// Calculate recharge amount from actual item total after discounts.
