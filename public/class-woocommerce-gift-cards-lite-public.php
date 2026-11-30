@@ -239,6 +239,10 @@ class Woocommerce_Gift_Cards_Lite_Public {
 					if ( isset( $wps_wgm_pricing['type'] ) && 'wps_wgm_range_price' === $wps_wgm_pricing['type'] ) {
 						list( $wps_wgm_pricing['from'], $wps_wgm_pricing['to'] ) = wps_wgm_mc_range( $wps_wgm_pricing['from'], $wps_wgm_pricing['to'] );
 					}
+					if ( isset( $wps_wgm_pricing['type'], $wps_wgm_pricing['min_user_price'] ) && 'wps_wgm_user_price' === $wps_wgm_pricing['type'] && '' !== (string) $wps_wgm_pricing['min_user_price'] ) {
+						// Rounded up, like the range minimum, so the minimum still holds in base.
+						list( $wps_wgm_pricing['min_user_price'] ) = wps_wgm_mc_range( $wps_wgm_pricing['min_user_price'], $wps_wgm_pricing['min_user_price'] );
+					}
 				} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
 					if ( wcpbc_the_zone() !== null && wcpbc_the_zone() ) {
 						if ( isset( $wps_wgm_pricing['type'] ) ) {
@@ -535,7 +539,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 									if ( wps_wgm_mc_is_handled() ) {
 										// Multi-currency: the shopper types the amount in their currency.
 										$default_price  = wc_format_decimal( wps_wgm_mc_amount( $product_pricing['default_price'], 'input' ), wc_get_price_decimals() );
-										$min_user_price = '' !== (string) $min_user_price ? wc_format_decimal( wps_wgm_mc_amount( $min_user_price, 'input' ), wc_get_price_decimals() ) : $min_user_price;
+										$min_user_price = '' !== (string) $min_user_price ? wc_format_decimal( current( wps_wgm_mc_range( $min_user_price, $min_user_price ) ), wc_get_price_decimals() ) : $min_user_price;
 										$cart_html     .= '<p class="wps_wgm_section selected_price_type"">
 											<label class="wps_wgc_label">' . __( 'Enter Gift Card Price ', 'woo-gift-cards-lite' ) . '</label>	
 											<input type="text" class="wps_wgm_price" id="wps_wgm_price" name="wps_wgm_price" min="1" value = ' . esc_attr( $default_price ) . '>
@@ -1062,7 +1066,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 							$gift_price = $value['product_meta']['meta_data']['wps_wgm_price'];
 
 							// Multi-currency: the handler decides if the cart line needs converting
-							// (some switchers convert cart prices themselves).
+							// (the switcher may convert cart prices itself).
 							$wps_mc_price = wps_wgm_mc_convert(
 								$gift_price,
 								'from_base',
