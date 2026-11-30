@@ -227,6 +227,57 @@ if ( $activated ) {
 		}
 	}
 
+	if ( ! function_exists( 'wps_wgm_mc_is_handled' ) ) {
+		/**
+		 * Whether a multi-currency handler converts gift card prices for display.
+		 *
+		 * When true, callers use wps_wgm_mc_amount() and skip the older built-in
+		 * integrations so a price is never converted twice.
+		 *
+		 * @since 3.3.0
+		 * @return bool
+		 */
+		function wps_wgm_mc_is_handled() {
+			return null !== wps_wgm_mc_convert( 1, 'from_base', 'display' );
+		}
+	}
+
+	if ( ! function_exists( 'wps_wgm_mc_range' ) ) {
+		/**
+		 * A base-currency price range shown in the shopper's currency, rounded inwards
+		 * (minimum up, maximum down) so any amount typed inside it stays inside the
+		 * real range once converted back to the base currency.
+		 *
+		 * @since 3.3.0
+		 * @param float|string $from Base-currency minimum.
+		 * @param float|string $to   Base-currency maximum.
+		 * @return float[] array( from, to ) in the shopper's currency.
+		 */
+		function wps_wgm_mc_range( $from, $to ) {
+			$factor = pow( 10, wc_get_price_decimals() );
+			$from   = ceil( round( (float) wps_wgm_mc_amount( $from, 'input' ) * $factor, 6 ) ) / $factor;
+			$to     = floor( round( (float) wps_wgm_mc_amount( $to, 'input' ) * $factor, 6 ) ) / $factor;
+			return array( $from, max( $from, $to ) );
+		}
+	}
+
+	if ( ! function_exists( 'wps_wgm_mc_amount' ) ) {
+		/**
+		 * A base-currency gift card price for display, or the price unchanged when no
+		 * multi-currency handler is active.
+		 *
+		 * @since 3.3.0
+		 * @param float|string $amount  Base-currency amount.
+		 * @param string       $context 'display' when the result is passed to wc_price(),
+		 *                              'input' for a raw number in a form field.
+		 * @return float|string
+		 */
+		function wps_wgm_mc_amount( $amount, $context = 'display' ) {
+			$converted = wps_wgm_mc_convert( $amount, 'from_base', $context );
+			return null === $converted ? $amount : $converted;
+		}
+	}
+
 	// Security: Safe activation with requirement checks and error handling.
 	register_activation_hook( __FILE__, 'wps_wgc_safe_activate' );
 
