@@ -186,6 +186,47 @@ if ( $activated ) {
 		return $cache[ $cache_key ];
 	}
 
+	if ( ! function_exists( 'wps_wgm_mc_convert' ) ) {
+		/**
+		 * Convert a gift card amount between the base currency and a switcher currency.
+		 *
+		 * Gift card balances are stored in the store's base currency. Org has no currency
+		 * logic of its own beyond the older built-in integrations; a multi-currency
+		 * handler (Giftware Pro) answers through the filter. When nothing answers, this
+		 * returns null and the caller keeps its built-in handling.
+		 *
+		 * @since 3.3.0
+		 * @param float|string $amount    Amount to convert.
+		 * @param string       $direction 'to_base' (shopper currency to base) or 'from_base'.
+		 * @param string       $context   Where it is used: add_to_cart, cart_price, redeem, restore, email.
+		 * @param array        $args      Optional: currency (defaults to the current one), order_id,
+		 *                                product_id, pricing_type, coupon_id.
+		 * @return float|null Converted amount, or null when no handler converted it.
+		 */
+		function wps_wgm_mc_convert( $amount, $direction, $context, $args = array() ) {
+			$args = array_merge(
+				array( 'currency' => '' ),
+				(array) $args,
+				array(
+					'direction' => $direction,
+					'context'   => $context,
+				)
+			);
+
+			/**
+			 * Convert a gift card amount. Return null to leave it to the built-in handling.
+			 *
+			 * @since 3.3.0
+			 * @param float|null   $converted Converted amount, or null.
+			 * @param float|string $amount    Amount to convert.
+			 * @param array        $args      direction, context, currency, and optional order_id,
+			 *                                product_id, pricing_type, coupon_id.
+			 */
+			$converted = apply_filters( 'wps_wgm_mc_convert_amount', null, $amount, $args );
+			return ( null === $converted || false === $converted || ! is_numeric( $converted ) ) ? null : (float) $converted;
+		}
+	}
+
 	// Security: Safe activation with requirement checks and error handling.
 	register_activation_hook( __FILE__, 'wps_wgc_safe_activate' );
 
