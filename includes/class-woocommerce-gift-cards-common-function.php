@@ -499,9 +499,21 @@ if ( ! class_exists( 'Woocommerce_Gift_Cards_Common_Function' ) ) {
 				$args['expirydate']                 = $wps_wgm_common_arr['expirydate_format'];
 				$args['delivery_method']            = $wps_wgm_common_arr['delivery_method'];
 				$args['variable_price_description'] = $wps_wgm_common_arr['variable_price_description'];
-				// price based on country.
-				if ( class_exists( 'WCPBC_Pricing_Zones' ) ) {
-
+				// Multi-currency: the card is stored in base; show its value in the order currency.
+				$wps_mc_currency = $order instanceof WC_Order ? $order->get_currency() : '';
+				$wps_mc_amount   = wps_wgm_mc_convert(
+					$wps_wgm_common_arr['couponamont'],
+					'from_base',
+					'email',
+					array(
+						'currency' => $wps_mc_currency,
+						'order_id' => $order instanceof WC_Order ? $order->get_id() : 0,
+					)
+				);
+				if ( null !== $wps_mc_amount ) {
+					$args['amount'] = wc_price( $wps_mc_amount, array( 'currency' => $wps_mc_currency ) );
+				} elseif ( class_exists( 'WCPBC_Pricing_Zones' ) ) {
+					// price based on country.
 					$billing_country = $order->get_billing_country();
 					$wcpbc_the_zone  = WCPBC_Pricing_Zones::get_zone_by_country( $billing_country );
 					if ( isset( $wcpbc_the_zone ) && null != $wcpbc_the_zone ) {
