@@ -234,7 +234,12 @@ class Woocommerce_Gift_Cards_Lite_Public {
 			if ( 'wgm_gift_card' === $product_type || ( isset( $sell_as_a_giftcard[0] ) && 'yes' === $sell_as_a_giftcard[0] ) ) {
 					// for price based on country.
 					$wps_wgm_pricing = get_post_meta( $product_id, 'wps_wgm_pricing', true );
-				if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+				if ( wps_wgm_mc_is_handled() ) {
+					// Multi-currency: the range is typed in the shopper's currency.
+					if ( isset( $wps_wgm_pricing['type'] ) && 'wps_wgm_range_price' === $wps_wgm_pricing['type'] ) {
+						list( $wps_wgm_pricing['from'], $wps_wgm_pricing['to'] ) = wps_wgm_mc_range( $wps_wgm_pricing['from'], $wps_wgm_pricing['to'] );
+					}
+				} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
 					if ( wcpbc_the_zone() !== null && wcpbc_the_zone() ) {
 						if ( isset( $wps_wgm_pricing['type'] ) ) {
 							$product_pricing_type = $wps_wgm_pricing['type'];
@@ -403,7 +408,16 @@ class Woocommerce_Gift_Cards_Lite_Public {
 										// hooks for discount features.
 									do_action( 'wps_wgm_range_price_discount', $product, $product_pricing, $text_box_price );
 
-									if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+									if ( wps_wgm_mc_is_handled() ) {
+										// Multi-currency: show the range in the shopper's currency.
+										list( $from_price, $to_price ) = wps_wgm_mc_range( $from_price, $to_price );
+										$default_price                 = round( (float) wps_wgm_mc_amount( $default_price, 'input' ), wc_get_price_decimals() );
+										$wps_new_price                 = ( $default_price >= $from_price && $default_price <= $to_price ) ? $default_price : $from_price;
+										$cart_html    .= '<p class="wps_wgm_section selected_price_type">
+											<label>' . __( 'Enter Price Within Above Range', 'woo-gift-cards-lite' ) . '</label>	
+											<input type="text" class="input-text wps_wgm_price" id="wps_wgm_price" name="wps_wgm_price" value="' . esc_attr( wc_format_decimal( $wps_new_price, wc_get_price_decimals() ) ) . '" max="' . esc_attr( wc_format_decimal( $to_price, wc_get_price_decimals() ) ) . '" min="' . esc_attr( wc_format_decimal( $from_price, wc_get_price_decimals() ) ) . '">
+											</p>';
+									} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
 										if ( wcpbc_the_zone() !== null && wcpbc_the_zone() ) {
 											$default_price = wcpbc_the_zone()->get_exchange_rate_price( $default_price );
 											$to_price      = wcpbc_the_zone()->get_exchange_rate_price( $to_price );
@@ -435,7 +449,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 								}
 								if ( 'wps_wgm_default_price' === $product_pricing_type ) {
 									$default_price = $product_pricing['default_price'];
-									if ( class_exists( 'WCML_Multi_Currency_Prices' ) && is_plugin_active( 'gc-addon/gc-addon.php' ) ) {
+									if ( ! wps_wgm_mc_is_handled() && class_exists( 'WCML_Multi_Currency_Prices' ) && is_plugin_active( 'gc-addon/gc-addon.php' ) ) {
 										$default_price = apply_filters( 'wps_wgm_price_conversion_wcml', $default_price );
 									}
 									$cart_html .= '<input type="hidden" class="wps_wgm_price" id="wps_wgm_price" name="wps_wgm_price" value="' . $default_price . '">';
@@ -453,7 +467,11 @@ class Woocommerce_Gift_Cards_Lite_Public {
 										if ( isset( $selected_prices ) && ! empty( $selected_prices ) ) {
 											$cart_html .= '<select name="wps_wgm_price" class="wps_wgm_price" id="wps_wgm_price" >';
 											foreach ( $selected_prices as $price ) {
-												if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+												if ( wps_wgm_mc_is_handled() ) {
+													$prices = floatval( str_replace( get_option( 'woocommerce_price_decimal_sep' ), '.', $price ) );
+													$prices = ( 'incl' === get_option( 'woocommerce_tax_display_shop' ) ) ? wc_get_price_including_tax( $product, array( 'qty' => 1, 'price' => $prices ) ) : wc_get_price_excluding_tax( $product, array( 'qty' => 1, 'price' => $prices ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+													$cart_html .= '<option value="' . esc_attr( $price ) . '"' . ( $price == $default_price ? ' selected' : '' ) . '>' . wc_price( wps_wgm_mc_amount( $prices ) ) . '</option>';
+												} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
 
 													if ( wcpbc_the_zone() != null && wcpbc_the_zone() ) {
 														$default_price = wcpbc_the_zone()->get_exchange_rate_price( $default_price );
@@ -514,8 +532,16 @@ class Woocommerce_Gift_Cards_Lite_Public {
 									$min_user_price = $product_pricing['min_user_price'];
 										// hooks for discount features.
 									do_action( 'wps_wgm_user_price_discount', $product, $product_pricing );
+									if ( wps_wgm_mc_is_handled() ) {
+										// Multi-currency: the shopper types the amount in their currency.
+										$default_price  = wc_format_decimal( wps_wgm_mc_amount( $product_pricing['default_price'], 'input' ), wc_get_price_decimals() );
+										$min_user_price = '' !== (string) $min_user_price ? wc_format_decimal( wps_wgm_mc_amount( $min_user_price, 'input' ), wc_get_price_decimals() ) : $min_user_price;
+										$cart_html     .= '<p class="wps_wgm_section selected_price_type"">
+											<label class="wps_wgc_label">' . __( 'Enter Gift Card Price ', 'woo-gift-cards-lite' ) . '</label>	
+											<input type="text" class="wps_wgm_price" id="wps_wgm_price" name="wps_wgm_price" min="1" value = ' . esc_attr( $default_price ) . '>
+											<span class="wps_wgm_min_user_price">' . __( 'Minimum Price is : ', 'woo-gift-cards-lite' ) . esc_html( $min_user_price ) . '</span></p>';
+									} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
 										// price based on country.
-									if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
 										$default_price = $product_pricing['default_price'];
 										if ( wcpbc_the_zone() != null && wcpbc_the_zone() ) {
 											$default_price = wcpbc_the_zone()->get_exchange_rate_price( $default_price );
@@ -548,7 +574,9 @@ class Woocommerce_Gift_Cards_Lite_Public {
 
 									if ( isset( $variation_amount ) && is_array( $variation_amount ) && ! empty( $variation_amount ) ) {
 										$wps_price = ( '' != $variation_amount[0] ) ? $variation_amount[0] : 0;
-										if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+										if ( wps_wgm_mc_is_handled() ) {
+											$wps_price = wps_wgm_mc_amount( floatval( str_replace( get_option( 'woocommerce_price_decimal_sep' ), '.', $wps_price ) ) );
+										} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
 											if ( wcpbc_the_zone() != null && wcpbc_the_zone() ) {
 												$wps_price = wcpbc_the_zone()->get_exchange_rate_price( $wps_price );
 											}
@@ -566,7 +594,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 											<?php
 											foreach ( $variation_amount as $key => $value ) {
 												if ( isset( $value ) && ! empty( $value ) ) {
-													if ( class_exists( 'WCML_Multi_Currency_Prices' ) && is_plugin_active( 'gc-addon/gc-addon.php' ) ) {
+													if ( ! wps_wgm_mc_is_handled() && class_exists( 'WCML_Multi_Currency_Prices' ) && is_plugin_active( 'gc-addon/gc-addon.php' ) ) {
 														$value = apply_filters( 'wps_wgm_price_conversion_wcml', $value );
 													}
 													?>
@@ -1088,7 +1116,10 @@ class Woocommerce_Gift_Cards_Lite_Public {
 							if ( 'wps_wgm_default_price' == $product_pricing_type ) {
 								$new_price     = '';
 								$default_price = $product_pricing['default_price'];
-								if ( ! is_admin() && function_exists( 'wps_mmcsfw_admin_fetch_currency_rates_from_base_currency' ) ) {
+								if ( wps_wgm_mc_is_handled() ) {
+									// Multi-currency: keep WooCommerce's price HTML; the switcher converts it.
+									$price_html = $price_html;
+								} elseif ( ! is_admin() && function_exists( 'wps_mmcsfw_admin_fetch_currency_rates_from_base_currency' ) ) {
 									$default_price = wps_mmcsfw_admin_fetch_currency_rates_from_base_currency( '', $default_price );
 									$price_html    = wps_mmcsfw_get_custom_currency_symbol( '' ) . $default_price;
 								} else {
@@ -1102,8 +1133,10 @@ class Woocommerce_Gift_Cards_Lite_Public {
 								$to_price   = $product_pricing['to'];
 								$to_price   = floatval( str_replace( $decimal_separator, '.', $to_price ) );
 
-								// price based on country.
-								if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+								if ( wps_wgm_mc_is_handled() ) {
+									$price_html .= '<ins><span class="woocommerce-Price-amount amount">' . wc_price( wps_wgm_mc_amount( $from_price ) ) . ' - ' . wc_price( wps_wgm_mc_amount( $to_price ) ) . '</span></ins>';
+								} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+									// price based on country.
 									if ( wcpbc_the_zone() != null && wcpbc_the_zone() ) {
 										$from_price = wcpbc_the_zone()->get_exchange_rate_price( $from_price );
 										$to_price   = wcpbc_the_zone()->get_exchange_rate_price( $to_price );
@@ -1128,8 +1161,13 @@ class Woocommerce_Gift_Cards_Lite_Public {
 										$price_html  = '';
 										$price_html .= '<ins><span class="woocommerce-Price-amount amount">';
 										$last_range  = end( $selected_prices );
-										// price based on country.
-										if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+										if ( wps_wgm_mc_is_handled() ) {
+											$wps_tax_incl = ( 'incl' === get_option( 'woocommerce_tax_display_shop' ) );
+											$wps_first    = $wps_tax_incl ? wc_get_price_including_tax( $product, array( 'qty' => 1, 'price' => $selected_prices[0] ) ) : wc_get_price_excluding_tax( $product, array( 'qty' => 1, 'price' => $selected_prices[0] ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+											$wps_last     = $wps_tax_incl ? wc_get_price_including_tax( $product, array( 'qty' => 1, 'price' => $last_range ) ) : wc_get_price_excluding_tax( $product, array( 'qty' => 1, 'price' => $last_range ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+											$price_html  .= wc_price( wps_wgm_mc_amount( $wps_first ) ) . '-' . wc_price( wps_wgm_mc_amount( $wps_last ) ); /* phpcs:ignore WordPress.XSS.EscapeOutput.OutputNotEscaped */
+										} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+											// price based on country.
 
 											if ( wcpbc_the_zone() != null && wcpbc_the_zone() ) {
 												$last_range         = wcpbc_the_zone()->get_exchange_rate_price( $last_range );
@@ -1194,7 +1232,10 @@ class Woocommerce_Gift_Cards_Lite_Public {
 								if ( isset( $wps_variation_price ) && ! empty( $wps_variation_price ) && is_array( $wps_variation_price ) ) {
 									$start_price = min( $wps_variation_price );
 									$end_price   = ( max( $wps_variation_price ) == '' ) ? $start_price : max( $wps_variation_price );
-									if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+									if ( wps_wgm_mc_is_handled() ) {
+										$start_price = wps_wgm_mc_amount( $start_price );
+										$end_price   = wps_wgm_mc_amount( $end_price );
+									} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
 										if ( wcpbc_the_zone() !== null && wcpbc_the_zone() ) {
 											$start_price = wcpbc_the_zone()->get_exchange_rate_price( $start_price );
 											$end_price   = wcpbc_the_zone()->get_exchange_rate_price( $end_price );
@@ -1245,8 +1286,10 @@ class Woocommerce_Gift_Cards_Lite_Public {
 								$price_html = '';
 								$from_price = $product_pricing['from'];
 								$to_price   = $product_pricing['to'];
-								// price based on country.
-								if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+								if ( wps_wgm_mc_is_handled() ) {
+									$price_html .= '<ins><span class="woocommerce-Price-amount amount">' . wc_price( wps_wgm_mc_amount( $from_price ) ) . ' - ' . wc_price( wps_wgm_mc_amount( $to_price ) ) . '</span></ins>';
+								} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+									// price based on country.
 									if ( wcpbc_the_zone() != null && wcpbc_the_zone() ) {
 										$from_price = wcpbc_the_zone()->get_exchange_rate_price( $from_price );
 										$to_price   = wcpbc_the_zone()->get_exchange_rate_price( $to_price );
@@ -2235,7 +2278,12 @@ class Woocommerce_Gift_Cards_Lite_Public {
 			$args['variable_price_description'] = isset( $_GET['variable_price_desc'] ) ? sanitize_text_field( wp_unslash( $_GET['variable_price_desc'] ) ) : '';
 			$args                               = apply_filters( 'wps_wgm_add_preview_template_fields', $args );
 
-			if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {  // Added for price based on country.
+			if ( wps_wgm_mc_is_handled() ) {
+				// Multi-currency: typed amounts are in the shopper's currency, picked ones in base.
+				$amt            = isset( $_GET['price'] ) ? sanitize_text_field( wp_unslash( $_GET['price'] ) ) : '';
+				$wps_base       = wps_wgm_mc_convert( $amt, 'to_base', 'add_to_cart', array( 'product_id' => $product_id, 'pricing_type' => isset( $product_pricing_type ) ? $product_pricing_type : '' ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+				$args['amount'] = wc_price( wps_wgm_mc_amount( null !== $wps_base ? $wps_base : $amt ) );
+			} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {  // Added for price based on country.
 				if ( wcpbc_the_zone() != null && wcpbc_the_zone() ) {
 					if ( isset( $product_pricing_type ) && 'wps_wgm_range_price' == $product_pricing_type ) {
 						$amt = isset( $_GET['price'] ) ? sanitize_text_field( wp_unslash( $_GET['price'] ) ) : '';
@@ -2661,8 +2709,10 @@ class Woocommerce_Gift_Cards_Lite_Public {
 		$wps_wgm_price      = floatval( str_replace( $decimal_separator, '.', $wps_wgm_price ) );
 
 		if ( isset( $wps_wgm_price ) && ! empty( $wps_wgm_price ) ) {
-			// for price based on country.
-			if ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+			if ( wps_wgm_mc_is_handled() ) {
+				$wps_wgm_price = wps_wgm_mc_amount( $wps_wgm_price );
+			} elseif ( class_exists( 'WCPBC_Pricing_Zone' ) ) {
+				// for price based on country.
 				if ( wcpbc_the_zone() != null && wcpbc_the_zone() ) {
 					$wps_wgm_price = wcpbc_the_zone()->get_exchange_rate_price( $wps_wgm_price );
 				}
