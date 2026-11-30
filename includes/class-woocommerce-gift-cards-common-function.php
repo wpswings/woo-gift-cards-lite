@@ -501,9 +501,8 @@ if ( ! class_exists( 'Woocommerce_Gift_Cards_Common_Function' ) ) {
 				$args['variable_price_description'] = $wps_wgm_common_arr['variable_price_description'];
 				// Multi-currency: the card is stored in base; show its value in the order currency.
 				$wps_mc_currency = $order instanceof WC_Order ? $order->get_currency() : '';
-				$wps_mc_amount   = wps_wgm_mc_convert(
+				$wps_mc_amount   = wps_wgm_mc_price_html(
 					$wps_wgm_common_arr['couponamont'],
-					'from_base',
 					'email',
 					array(
 						'currency' => $wps_mc_currency,
@@ -511,7 +510,7 @@ if ( ! class_exists( 'Woocommerce_Gift_Cards_Common_Function' ) ) {
 					)
 				);
 				if ( null !== $wps_mc_amount ) {
-					$args['amount'] = wc_price( $wps_mc_amount, array( 'currency' => $wps_mc_currency ) );
+					$args['amount'] = $wps_mc_amount;
 				} elseif ( class_exists( 'WCPBC_Pricing_Zones' ) ) {
 					// price based on country.
 					$billing_country = $order->get_billing_country();

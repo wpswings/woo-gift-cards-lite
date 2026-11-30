@@ -227,6 +227,31 @@ if ( $activated ) {
 		}
 	}
 
+	if ( ! function_exists( 'wps_wgm_mc_price_html' ) ) {
+		/**
+		 * Price HTML for a base-currency gift card amount in an order's currency.
+		 *
+		 * @since 3.3.0
+		 * @param float|string $amount  Base-currency amount.
+		 * @param string       $context Where it is used, e.g. email.
+		 * @param array        $args    currency (the order currency), order_id.
+		 * @return string|null Price HTML, or null when no handler formatted it.
+		 */
+		function wps_wgm_mc_price_html( $amount, $context, $args = array() ) {
+			/**
+			 * Format a base-currency gift card amount. Return null to leave it to the
+			 * built-in handling.
+			 *
+			 * @since 3.3.0
+			 * @param string|null  $html   Price HTML, or null.
+			 * @param float|string $amount Base-currency amount.
+			 * @param array        $args   context, currency, order_id.
+			 */
+			$html = apply_filters( 'wps_wgm_mc_format_amount', null, $amount, array_merge( (array) $args, array( 'context' => $context ) ) );
+			return is_string( $html ) && '' !== $html ? $html : null;
+		}
+	}
+
 	if ( ! function_exists( 'wps_wgm_mc_is_handled' ) ) {
 		/**
 		 * Whether a multi-currency handler converts gift card prices for display.
