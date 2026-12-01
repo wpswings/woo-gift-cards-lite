@@ -159,8 +159,11 @@ class Wps_Wgm_Setup_Wizard {
 	 */
 	public static function get_steps() {
 		$steps = array(
-			'enable'   => __( 'Enable', 'woo-gift-cards-lite' ),
-			'complete' => __( 'Complete', 'woo-gift-cards-lite' ),
+			'enable'     => __( 'Enable', 'woo-gift-cards-lite' ),
+			'rules'      => __( 'Rules', 'woo-gift-cards-lite' ),
+			'delivery'   => __( 'Delivery', 'woo-gift-cards-lite' ),
+			'experience' => __( 'Experience', 'woo-gift-cards-lite' ),
+			'complete'   => __( 'Complete', 'woo-gift-cards-lite' ),
 		);
 		return apply_filters( 'wps_wgm_wizard_steps', $steps );
 	}
@@ -190,7 +193,7 @@ class Wps_Wgm_Setup_Wizard {
 					'saving'           => __( 'Saving...', 'woo-gift-cards-lite' ),
 					'success'          => __( 'Settings saved successfully!', 'woo-gift-cards-lite' ),
 					'error'            => __( 'Failed to save settings. Please try again.', 'woo-gift-cards-lite' ),
-					'validation_error' => __( 'Please fill all required fields.', 'woo-gift-cards-lite' ),
+					'validation_error' => __( 'Please check the highlighted fields.', 'woo-gift-cards-lite' ),
 				),
 			)
 		);
@@ -245,10 +248,84 @@ class Wps_Wgm_Setup_Wizard {
 			$general['wps_wgm_general_setting_enable'] = self::is_on( $wizard_data['enable'], 'plugin_enable' ) ? 'on' : '';
 		}
 
+		// Step: Gift card rules.
+		if ( isset( $wizard_data['rules'] ) && is_array( $wizard_data['rules'] ) ) {
+			$rules = $wizard_data['rules'];
+			if ( isset( $rules['expiry'] ) ) {
+				$general['wps_wgm_general_setting_giftcard_expiry'] = max( 0, (int) $rules['expiry'] );
+			}
+			if ( isset( $rules['prefix'] ) ) {
+				$general['wps_wgm_general_setting_giftcard_prefix'] = substr( preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $rules['prefix'] ), 0, 10 );
+			}
+			if ( isset( $rules['length'] ) ) {
+				$general['wps_wgm_general_setting_giftcard_coupon_length'] = min( 10, max( 5, (int) $rules['length'] ) );
+			}
+			if ( isset( $rules['usage'] ) ) {
+				$general['wps_wgm_general_setting_giftcard_use'] = max( 0, (int) $rules['usage'] );
+			}
+			$general['wps_wgm_general_setting_giftcard_individual_use'] = self::is_on( $rules, 'individual_use' ) ? 'on' : '';
+			$general['wps_wgm_general_setting_giftcard_freeshipping']   = self::is_on( $rules, 'free_shipping' ) ? 'on' : '';
+		}
+
+		// Step: Customer experience.
+		if ( isset( $wizard_data['experience'] ) && is_array( $wizard_data['experience'] ) ) {
+			$experience = $wizard_data['experience'];
+			$general['wps_wgm_general_setting_enable_my_account_tab'] = self::is_on( $experience, 'my_account_tab' ) ? 'on' : '';
+			$general['wps_wgm_general_setting_shop_page_enable']      = self::is_on( $experience, 'shop_page' ) ? 'on' : '';
+			$general['wps_wgm_general_setting_tax_cal_enable']        = self::is_on( $experience, 'tax' ) ? 'on' : '';
+		}
+
 		update_option( 'wps_wgm_general_settings', $general );
+
+		// Step: Delivery. Only a listed method is saved; otherwise the current setting is kept.
+		if ( isset( $wizard_data['delivery']['method'] ) && array_key_exists( $wizard_data['delivery']['method'], self::get_delivery_methods() ) ) {
+			$delivery = get_option( 'wps_wgm_delivery_settings', array() );
+			$delivery = is_array( $delivery ) ? $delivery : array();
+
+			$delivery['wps_wgm_send_giftcard'] = $wizard_data['delivery']['method'];
+			update_option( 'wps_wgm_delivery_settings', $delivery );
+		}
 
 		do_action( 'wps_wgm_wizard_saved', $wizard_data );
 		return true;
+	}
+
+	/**
+	 * Initial state of an on/off setting in the wizard. A setting that is "on" shows on.
+	 * Otherwise, the first time (wizard not completed yet) the recommended state is shown,
+	 * because a new install saves these settings as empty; after that the saved state is shown.
+	 *
+	 * @param array  $settings    Saved settings array.
+	 * @param string $key         Setting key.
+	 * @param bool   $recommended Recommended state for a new store.
+	 * @return bool
+	 */
+	public static function toggle_default( $settings, $key, $recommended ) {
+		if ( isset( $settings[ $key ] ) && 'on' === $settings[ $key ] ) {
+			return true;
+		}
+		return self::is_completed() ? false : (bool) $recommended;
+	}
+
+	/**
+	 * Delivery methods offered in the wizard: value saved in wps_wgm_send_giftcard => display data.
+	 *
+	 * @return array
+	 */
+	public static function get_delivery_methods() {
+		$methods = array(
+			'Mail to recipient' => array(
+				'icon'        => '📧',
+				'label'       => __( 'Email to Recipient', 'woo-gift-cards-lite' ),
+				'description' => __( 'The gift card is emailed to the recipient the buyer enters.', 'woo-gift-cards-lite' ),
+			),
+			'Downloadable'      => array(
+				'icon'        => '📥',
+				'label'       => __( 'Downloadable', 'woo-gift-cards-lite' ),
+				'description' => __( 'The buyer downloads the gift card and gives it in person.', 'woo-gift-cards-lite' ),
+			),
+		);
+		return apply_filters( 'wps_wgm_wizard_delivery_methods', $methods );
 	}
 
 	/**
