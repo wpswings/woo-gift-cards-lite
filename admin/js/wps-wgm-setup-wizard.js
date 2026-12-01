@@ -145,6 +145,7 @@
 	 * Fill the summary on the last step from what was chosen in the form.
 	 * data-wps-wgm-sw-summary="step.field"; toggles use data-on / data-off,
 	 * other fields show their value (or data-empty when blank) with optional data-prefix / data-suffix.
+	 * data-labels='{"value":"Label"}' replaces a value with a label (shown without prefix / suffix).
 	 */
 	function updateSummary() {
 		var data = collectFormData();
@@ -162,8 +163,13 @@
 			} else if ( undefined === value || '' === $.trim( String( value ) ) ) {
 				text = undefined !== $el.data( 'empty' ) ? $el.data( 'empty' ) : '—';
 			} else {
-				var label = $el.data( 'label-' + String( value ).toLowerCase() );
-				text      = ( $el.data( 'prefix' ) || '' ) + ( undefined !== label ? label : value ) + ( $el.data( 'suffix' ) || '' );
+				var labels = $el.data( 'labels' ) || {};
+				var key    = $.trim( String( value ) );
+				if ( Object.prototype.hasOwnProperty.call( labels, key ) ) {
+					text = labels[ key ];
+				} else {
+					text = ( $el.data( 'prefix' ) || '' ) + key + ( $el.data( 'suffix' ) || '' );
+				}
 			}
 			$el.text( text );
 		} );
@@ -181,8 +187,9 @@
 		var $step   = $( '.wps-wgm-sw-wizard-step[data-step="' + currentStep + '"]' );
 		var isValid = true;
 
-		$step.find( 'input[required], select[required], textarea[required]' ).filter( ':visible' ).each( function () {
-			var valid = '' !== $.trim( $( this ).val() ) && ( ! this.checkValidity || this.checkValidity() );
+		$step.find( 'input, select, textarea' ).filter( ':visible' ).not( '[type="checkbox"], [type="radio"]' ).each( function () {
+			var filled = ! this.required || '' !== $.trim( $( this ).val() );
+			var valid  = filled && ( ! this.checkValidity || this.checkValidity() );
 			$( this ).toggleClass( 'wps-wgm-sw-input-error', ! valid );
 			if ( ! valid ) {
 				isValid = false;

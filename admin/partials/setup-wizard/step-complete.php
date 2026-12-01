@@ -32,6 +32,37 @@ $wps_wgm_sw_off = __( 'Disabled', 'woo-gift-cards-lite' );
 		<h3><?php esc_html_e( 'Gift Cards', 'woo-gift-cards-lite' ); ?></h3>
 		<p class="wps-wgm-sw-summary-value" data-wps-wgm-sw-summary="enable.plugin_enable" data-on="<?php echo esc_attr( $wps_wgm_sw_on ); ?>" data-off="<?php echo esc_attr( $wps_wgm_sw_off ); ?>"></p>
 	</div>
+	<div class="wps-wgm-sw-summary-card">
+		<div class="wps-wgm-sw-summary-icon">⏳</div>
+		<h3><?php esc_html_e( 'Expiry', 'woo-gift-cards-lite' ); ?></h3>
+		<p class="wps-wgm-sw-summary-value" data-wps-wgm-sw-summary="rules.expiry" data-labels="<?php echo esc_attr( wp_json_encode( array( '0' => __( 'Never expires', 'woo-gift-cards-lite' ) ) ) ); ?>" data-prefix="<?php esc_attr_e( 'After ', 'woo-gift-cards-lite' ); ?>" data-suffix="<?php esc_attr_e( ' days', 'woo-gift-cards-lite' ); ?>"></p>
+		<p class="wps-wgm-sw-summary-detail">
+			<?php esc_html_e( 'Uses:', 'woo-gift-cards-lite' ); ?>
+			<span data-wps-wgm-sw-summary="rules.usage" data-labels="<?php echo esc_attr( wp_json_encode( array( '0' => __( 'Unlimited', 'woo-gift-cards-lite' ) ) ) ); ?>"></span>
+		</p>
+	</div>
+	<div class="wps-wgm-sw-summary-card">
+		<div class="wps-wgm-sw-summary-icon">🔑</div>
+		<h3><?php esc_html_e( 'Gift Card Code', 'woo-gift-cards-lite' ); ?></h3>
+		<p class="wps-wgm-sw-summary-value" data-wps-wgm-sw-summary="rules.prefix" data-empty="<?php esc_attr_e( 'No prefix', 'woo-gift-cards-lite' ); ?>" data-prefix="<?php esc_attr_e( 'Prefix ', 'woo-gift-cards-lite' ); ?>"></p>
+		<p class="wps-wgm-sw-summary-detail">
+			<span data-wps-wgm-sw-summary="rules.length" data-suffix="<?php esc_attr_e( ' random characters', 'woo-gift-cards-lite' ); ?>"></span>
+		</p>
+	</div>
+	<div class="wps-wgm-sw-summary-card">
+		<div class="wps-wgm-sw-summary-icon">🚚</div>
+		<h3><?php esc_html_e( 'Delivery', 'woo-gift-cards-lite' ); ?></h3>
+		<p class="wps-wgm-sw-summary-value" data-wps-wgm-sw-summary="delivery.method" data-empty="<?php esc_attr_e( 'Current setting kept', 'woo-gift-cards-lite' ); ?>" data-labels="<?php echo esc_attr( wp_json_encode( wp_list_pluck( Wps_Wgm_Setup_Wizard::get_delivery_methods(), 'label' ) ) ); ?>"></p>
+	</div>
+	<div class="wps-wgm-sw-summary-card">
+		<div class="wps-wgm-sw-summary-icon">🛍️</div>
+		<h3><?php esc_html_e( 'My Gift Cards Tab', 'woo-gift-cards-lite' ); ?></h3>
+		<p class="wps-wgm-sw-summary-value" data-wps-wgm-sw-summary="experience.my_account_tab" data-on="<?php echo esc_attr( $wps_wgm_sw_on ); ?>" data-off="<?php echo esc_attr( $wps_wgm_sw_off ); ?>"></p>
+		<p class="wps-wgm-sw-summary-detail">
+			<?php esc_html_e( 'Shop page:', 'woo-gift-cards-lite' ); ?>
+			<span data-wps-wgm-sw-summary="experience.shop_page" data-on="<?php esc_attr_e( 'Listed', 'woo-gift-cards-lite' ); ?>" data-off="<?php esc_attr_e( 'Hidden', 'woo-gift-cards-lite' ); ?>"></span>
+		</p>
+	</div>
 	<?php do_action( 'wps_wgm_wizard_summary_cards' ); ?>
 </div>
 
