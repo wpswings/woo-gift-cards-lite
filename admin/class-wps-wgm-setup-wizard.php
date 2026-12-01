@@ -58,6 +58,7 @@ class Wps_Wgm_Setup_Wizard {
 		add_action( 'wp_ajax_' . self::AJAX_ACTION, array( $this, 'save_wizard_settings' ) );
 		add_action( 'admin_init', array( $this, 'maybe_redirect_to_wizard' ) );
 		add_action( 'admin_init', array( $this, 'handle_skip_wizard' ) );
+		add_action( 'admin_notices', array( $this, 'show_completed_notice' ) );
 	}
 
 	/**
@@ -96,17 +97,28 @@ class Wps_Wgm_Setup_Wizard {
 	public static function is_existing_store() {
 		global $wpdb;
 
-		$has_product = (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			"SELECT 1 FROM {$wpdb->term_relationships} tr
-			INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'product_type'
-			INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id AND t.slug = 'wgm_gift_card'
-			LIMIT 1"
-		);
-		$has_card    = $has_product || (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$has_card = self::has_gift_card_product() || (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			"SELECT 1 FROM {$wpdb->postmeta} WHERE meta_key = 'wps_wgm_giftcard_coupon' LIMIT 1"
 		);
 
 		return (bool) apply_filters( 'wps_wgm_wizard_is_existing_store', $has_card );
+	}
+
+	/**
+	 * Whether the store has at least one gift card product (any status except trash).
+	 *
+	 * @return bool
+	 */
+	public static function has_gift_card_product() {
+		global $wpdb;
+
+		return (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			"SELECT 1 FROM {$wpdb->term_relationships} tr
+			INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'product_type'
+			INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id AND t.slug = 'wgm_gift_card'
+			INNER JOIN {$wpdb->posts} p ON p.ID = tr.object_id AND p.post_type = 'product' AND p.post_status <> 'trash'
+			LIMIT 1"
+		);
 	}
 
 	/**
@@ -163,6 +175,7 @@ class Wps_Wgm_Setup_Wizard {
 			'rules'      => __( 'Rules', 'woo-gift-cards-lite' ),
 			'delivery'   => __( 'Delivery', 'woo-gift-cards-lite' ),
 			'experience' => __( 'Experience', 'woo-gift-cards-lite' ),
+			'product'    => __( 'Gift Card', 'woo-gift-cards-lite' ),
 			'complete'   => __( 'Complete', 'woo-gift-cards-lite' ),
 		);
 		return apply_filters( 'wps_wgm_wizard_steps', $steps );
@@ -224,6 +237,9 @@ class Wps_Wgm_Setup_Wizard {
 		update_option( self::OPTION_COMPLETED, true );
 		delete_option( self::OPTION_SKIPPED );
 
+		// Show "setup complete" (and the new product) once on the settings page.
+		set_transient( 'wps_wgm_wizard_notice_' . get_current_user_id(), array( 'product_id' => self::$created_product_id ), 10 * MINUTE_IN_SECONDS );
+
 		wp_send_json_success(
 			array(
 				'message'      => __( 'Settings saved successfully!', 'woo-gift-cards-lite' ),
@@ -240,6 +256,16 @@ class Wps_Wgm_Setup_Wizard {
 	 * @return true|WP_Error
 	 */
 	public function process_wizard_data( $wizard_data ) {
+		// Step: First gift card product. Done first: if its details are invalid, nothing is saved.
+		self::$created_product_id = 0;
+		if ( isset( $wizard_data['product'] ) && is_array( $wizard_data['product'] ) && self::is_on( $wizard_data['product'], 'create' ) ) {
+			$product_id = $this->create_gift_card_product( $wizard_data['product'] );
+			if ( is_wp_error( $product_id ) ) {
+				return $product_id;
+			}
+			self::$created_product_id = $product_id;
+		}
+
 		$general = get_option( 'wps_wgm_general_settings', array() );
 		$general = is_array( $general ) ? $general : array();
 
@@ -288,6 +314,171 @@ class Wps_Wgm_Setup_Wizard {
 
 		do_action( 'wps_wgm_wizard_saved', $wizard_data );
 		return true;
+	}
+
+	/**
+	 * Product created by the last save (0 when none).
+	 *
+	 * @var int
+	 */
+	private static $created_product_id = 0;
+
+	/**
+	 * Create a gift card product the same way the product editor saves one.
+	 *
+	 * @param array $data Sanitized product step data.
+	 * @return int|WP_Error Product id.
+	 */
+	public function create_gift_card_product( $data ) {
+		$name    = isset( $data['name'] ) ? trim( wp_strip_all_tags( $data['name'] ) ) : '';
+		$name    = '' !== $name ? substr( $name, 0, 200 ) : __( 'Gift Card', 'woo-gift-cards-lite' );
+		$type    = isset( $data['pricing'] ) ? $data['pricing'] : 'wps_wgm_default_price';
+		$pricing = array();
+
+		switch ( $type ) {
+			case 'wps_wgm_selected_price':
+				$prices = array();
+				foreach ( explode( '|', isset( $data['prices'] ) ? (string) $data['prices'] : '' ) as $price ) {
+					$price = (float) wc_format_decimal( trim( $price ) );
+					if ( $price > 0 ) {
+						$prices[] = wc_format_decimal( $price, wc_get_price_decimals() );
+					}
+				}
+				$prices = array_values( array_unique( $prices ) );
+				if ( empty( $prices ) ) {
+					return new WP_Error( 'wps_wgm_wizard_price', __( 'Please enter at least one gift card amount greater than 0.', 'woo-gift-cards-lite' ) );
+				}
+				$default          = $prices[0];
+				$pricing['price'] = implode( '|', $prices );
+				break;
+
+			case 'wps_wgm_range_price':
+				$from = (float) wc_format_decimal( isset( $data['from'] ) ? $data['from'] : 0 );
+				$to   = (float) wc_format_decimal( isset( $data['to'] ) ? $data['to'] : 0 );
+				if ( $from <= 0 || $to <= 0 ) {
+					return new WP_Error( 'wps_wgm_wizard_price', __( 'Please enter a gift card amount range greater than 0.', 'woo-gift-cards-lite' ) );
+				}
+				if ( $from > $to ) {
+					list( $from, $to ) = array( $to, $from );
+				}
+				$default         = wc_format_decimal( $from, wc_get_price_decimals() );
+				$pricing['from'] = $default;
+				$pricing['to']   = wc_format_decimal( $to, wc_get_price_decimals() );
+				break;
+
+			default:
+				$type  = 'wps_wgm_default_price';
+				$price = (float) wc_format_decimal( isset( $data['price'] ) ? $data['price'] : 0 );
+				if ( $price <= 0 ) {
+					return new WP_Error( 'wps_wgm_wizard_price', __( 'Please enter a gift card amount greater than 0.', 'woo-gift-cards-lite' ) );
+				}
+				$default = wc_format_decimal( $price, wc_get_price_decimals() );
+		}
+
+		$product = new WC_Product_Simple();
+		$product->set_name( $name );
+		$product->set_status( self::is_on( $data, 'publish' ) ? 'publish' : 'draft' );
+		$product->set_regular_price( $default );
+		$product->set_price( $default );
+		$product_id = $product->save();
+		if ( ! $product_id ) {
+			return new WP_Error( 'wps_wgm_wizard_product', __( 'The gift card product could not be created. Please try again.', 'woo-gift-cards-lite' ) );
+		}
+
+		// Same as saving a gift card product in the product editor.
+		wp_set_object_terms( $product_id, 'wgm_gift_card', 'product_type' );
+		WC_Cache_Helper::invalidate_cache_group( 'product_' . $product_id );
+
+		$general = get_option( 'wps_wgm_general_settings', array() );
+		if ( is_array( $general ) && isset( $general['wps_wgm_general_setting_categ_enable'] ) && 'on' === $general['wps_wgm_general_setting_categ_enable'] ) {
+			$term = term_exists( 'wps_wgm_giftcard', 'product_cat' );
+			if ( ! $term ) {
+				$term = wp_insert_term( __( 'Gift Card', 'woo-gift-cards-lite' ), 'product_cat', array( 'slug' => 'wps_wgm_giftcard' ) );
+			}
+			if ( ! is_wp_error( $term ) ) {
+				wp_set_post_terms( $product_id, array( (int) $term['term_id'] ), 'product_cat', true );
+			}
+		}
+
+		$template = self::get_default_template_id();
+
+		$pricing = array_merge(
+			array(
+				'default_price' => $default,
+				'type'          => $type,
+			),
+			$template ? array(
+				'template'       => array( $template ),
+				'by_default_tem' => array( $template ),
+			) : array(),
+			$pricing
+		);
+		$pricing = apply_filters( 'wps_wgm_product_pricing', $pricing );
+		update_post_meta( $product_id, 'wps_wgm_pricing', $pricing );
+
+		wc_delete_product_transients( $product_id );
+		do_action( 'wps_wgm_wizard_product_created', $product_id, $data );
+
+		return (int) $product_id;
+	}
+
+	/**
+	 * Default email template for a new gift card product: the same choice the product editor
+	 * makes when no template is picked (newest template; Pro-only templates skipped without Pro).
+	 *
+	 * @return int Template id, 0 when there is none.
+	 */
+	public static function get_default_template_id() {
+		$templates = get_posts(
+			array(
+				'post_type'      => 'giftcard',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+		$pro_templates = get_option( 'wps_uwgc_templateid', array() );
+		if ( ! wps_uwgc_pro_active() && is_array( $pro_templates ) && ! empty( $pro_templates ) ) {
+			$templates = array_values( array_diff( $templates, array_map( 'intval', $pro_templates ) ) );
+		}
+		return ! empty( $templates ) ? (int) $templates[0] : 0;
+	}
+
+	/**
+	 * After the wizard is completed: a one-time notice on the gift card settings page,
+	 * with links to the product it created.
+	 *
+	 * @return void
+	 */
+	public function show_completed_notice() {
+		$key    = 'wps_wgm_wizard_notice_' . get_current_user_id();
+		$notice = get_transient( $key );
+		if ( false === $notice || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		delete_transient( $key );
+
+		$product_id = isset( $notice['product_id'] ) ? absint( $notice['product_id'] ) : 0;
+		$product    = $product_id ? wc_get_product( $product_id ) : false;
+		?>
+		<div class="notice notice-success is-dismissible wps-wgm-sw-completed-notice">
+			<p>
+				<strong><?php esc_html_e( 'Gift card setup is complete.', 'woo-gift-cards-lite' ); ?></strong>
+				<?php if ( $product ) : ?>
+					<?php
+					/* translators: %s: product name. */
+					echo esc_html( sprintf( __( 'Your gift card product "%s" has been created.', 'woo-gift-cards-lite' ), $product->get_name() ) );
+					?>
+					<a href="<?php echo esc_url( get_edit_post_link( $product_id ) ); ?>"><?php esc_html_e( 'Edit product', 'woo-gift-cards-lite' ); ?></a>
+					<?php if ( 'publish' === $product->get_status() ) : ?>
+						| <a href="<?php echo esc_url( get_permalink( $product_id ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View in shop', 'woo-gift-cards-lite' ); ?></a>
+					<?php endif; ?>
+				<?php else : ?>
+					<?php esc_html_e( 'You can change every option here at any time.', 'woo-gift-cards-lite' ); ?>
+				<?php endif; ?>
+			</p>
+		</div>
+		<?php
 	}
 
 	/**

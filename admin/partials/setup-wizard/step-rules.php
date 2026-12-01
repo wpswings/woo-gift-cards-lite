@@ -34,7 +34,7 @@ $wps_wgm_sw_value = static function ( $key, $fallback ) use ( $wps_wgm_sw_genera
 		<input type="number" id="wps_wgm_sw_length" name="rules[length]" value="<?php echo esc_attr( min( 10, max( 5, absint( $wps_wgm_sw_value( 'wps_wgm_general_setting_giftcard_coupon_length', 5 ) ) ) ) ); ?>" min="5" max="10" step="1" class="wps-wgm-sw-input" style="width: 90px;" required>
 		<span class="wps-wgm-sw-currency-unit"><?php esc_html_e( 'random characters', 'woo-gift-cards-lite' ); ?></span>
 	</div>
-	<p class="wps-wgm-sw-field-description"><?php esc_html_e( 'For example, prefix "GIFT-" and 8 characters gives codes like GIFT-a1b2c3d4. Letters, numbers, - and _ only; 5 to 10 characters.', 'woo-gift-cards-lite' ); ?></p>
+	<p class="wps-wgm-sw-field-description"><?php esc_html_e( 'For example, prefix "GIFT-" and 8 characters gives codes like GIFT-A1B2C3D4. The prefix can use letters, numbers, - and _ (up to 10); the random part is 5 to 10 characters.', 'woo-gift-cards-lite' ); ?></p>
 </div>
 
 <div class="wps-wgm-sw-form-group">
