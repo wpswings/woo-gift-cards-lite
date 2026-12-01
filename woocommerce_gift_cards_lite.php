@@ -361,6 +361,10 @@ if ( $activated ) {
 				array( 'back_link' => true )
 			);
 		}
+
+		// Basic setup wizard: redirect to it once on a new store.
+		require_once WPS_WGC_DIRPATH . 'admin/class-wps-wgm-setup-wizard.php';
+		Wps_Wgm_Setup_Wizard::on_activation( $network_wide );
 	}
 
 	/**

@@ -1,0 +1,58 @@
+<?php
+/**
+ * Setup wizard: last step ("Complete") summary.
+ *
+ * Summary values are filled in by the wizard script from the form, using
+ * data-wps-wgm-sw-summary="{step}.{field}".
+ *
+ * @package    woo-gift-cards-lite
+ * @subpackage woo-gift-cards-lite/admin/partials/setup-wizard
+ * @since      3.3.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+$wps_wgm_sw_on  = __( 'Enabled ✓', 'woo-gift-cards-lite' );
+$wps_wgm_sw_off = __( 'Disabled', 'woo-gift-cards-lite' );
+?>
+<!-- Hero -->
+<div class="wps-wgm-sw-hero">
+	<div class="wps-wgm-sw-hero-icon">🎉</div>
+	<h2><?php esc_html_e( 'Congratulations! Your Gift Cards Are Ready!', 'woo-gift-cards-lite' ); ?></h2>
+	<p><?php esc_html_e( 'Review your choices below and click "Complete Setup" to save them.', 'woo-gift-cards-lite' ); ?></p>
+</div>
+
+<!-- Configuration summary -->
+<h3 class="wps-wgm-sw-section-title"><?php esc_html_e( 'Your Configuration', 'woo-gift-cards-lite' ); ?></h3>
+<div class="wps-wgm-sw-summary-grid">
+	<div class="wps-wgm-sw-summary-card">
+		<div class="wps-wgm-sw-summary-icon">⚙️</div>
+		<h3><?php esc_html_e( 'Gift Cards', 'woo-gift-cards-lite' ); ?></h3>
+		<p class="wps-wgm-sw-summary-value" data-wps-wgm-sw-summary="enable.plugin_enable" data-on="<?php echo esc_attr( $wps_wgm_sw_on ); ?>" data-off="<?php echo esc_attr( $wps_wgm_sw_off ); ?>"></p>
+	</div>
+	<?php do_action( 'wps_wgm_wizard_summary_cards' ); ?>
+</div>
+
+<!-- What happens next -->
+<div class="wps-wgm-sw-next-box">
+	<h3><span>🚀</span><?php esc_html_e( 'What Happens Next?', 'woo-gift-cards-lite' ); ?></h3>
+	<ul>
+		<li><strong><?php esc_html_e( 'Create gift card products:', 'woo-gift-cards-lite' ); ?></strong> <?php esc_html_e( 'Products → Add New, then choose the "Gift Card" product type', 'woo-gift-cards-lite' ); ?></li>
+		<li><strong><?php esc_html_e( 'Customers buy and send:', 'woo-gift-cards-lite' ); ?></strong> <?php esc_html_e( 'The recipient gets the gift card code by email after the order is complete', 'woo-gift-cards-lite' ); ?></li>
+		<li><strong><?php esc_html_e( 'Track balances:', 'woo-gift-cards-lite' ); ?></strong> <?php esc_html_e( 'See every issue, redemption and refund under Gift Cards → Transactions', 'woo-gift-cards-lite' ); ?></li>
+		<li><strong><?php esc_html_e( 'Customize anytime:', 'woo-gift-cards-lite' ); ?></strong> <?php esc_html_e( 'All settings can be changed later under Gift Cards → Settings', 'woo-gift-cards-lite' ); ?></li>
+	</ul>
+</div>
+
+<?php do_action( 'wps_wgm_wizard_complete_after_next' ); ?>
+
+<!-- Help links -->
+<div class="wps-wgm-sw-help-links">
+	<a href="https://docs.wpswings.com/woo-gift-cards-lite/?utm_source=wpswings-giftcards-doc&utm_medium=giftcards-org-backend&utm_campaign=setup-wizard" target="_blank" rel="noopener noreferrer">📚 <?php esc_html_e( 'Documentation', 'woo-gift-cards-lite' ); ?></a>
+	<span>|</span>
+	<a href="https://wpswings.com/contact-us/?utm_source=wpswings-giftcards-contact&utm_medium=giftcards-org-backend&utm_campaign=setup-wizard" target="_blank" rel="noopener noreferrer">💬 <?php esc_html_e( 'Need Help?', 'woo-gift-cards-lite' ); ?></a>
+	<span>|</span>
+	<a href="<?php echo esc_url( Wps_Wgm_Setup_Wizard::settings_url() ); ?>">⚙️ <?php esc_html_e( 'Go to Settings', 'woo-gift-cards-lite' ); ?></a>
+</div>

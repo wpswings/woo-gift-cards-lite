@@ -147,6 +147,11 @@ class Woocommerce_Gift_Cards_Lite {
 		require_once plugin_dir_path( __DIR__ ) . 'admin/class-wps-wgm-ai-assistant.php';
 
 		/**
+		 * The class responsible for the basic setup wizard (multi-step form shown after activation).
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-wps-wgm-setup-wizard.php';
+
+		/**
 		 * The class responsible for tracking failed gift card operations.
 		 */
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-gift-card-failure-tracker.php';
@@ -202,6 +207,9 @@ class Woocommerce_Gift_Cards_Lite {
 
 		$plugin_admin   = new Woocommerce_Gift_Cards_Lite_Admin( $this->get_plugin_name(), $this->get_version() );
 		$talk_to_expert = new Woocommerce_Gift_Cards_Lite_Talk_To_Expert_Form();
+		if ( is_admin() ) {
+			new Wps_Wgm_Setup_Wizard( $this->get_version() );
+		}
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'wps_wgm_enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'wps_wgm_enqueue_scripts' );
