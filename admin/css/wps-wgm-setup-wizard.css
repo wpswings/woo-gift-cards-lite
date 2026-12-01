@@ -745,3 +745,79 @@
 .wps-wgm-sw-help-links span {
 	color: #d1d5db;
 }
+
+/* Pro features box (Complete step) */
+.wps-wgm-sw-pro-box {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: #fff;
+	border-radius: 12px;
+	padding: 32px;
+	margin-bottom: 30px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.wps-wgm-sw-pro-head {
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.wps-wgm-sw-pro-head h3 {
+	font-size: 24px;
+	font-weight: 700;
+	color: #fff;
+	margin: 0 0 8px 0;
+}
+
+.wps-wgm-sw-pro-head p {
+	font-size: 16px;
+	margin: 0;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.wps-wgm-sw-pro-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.wps-wgm-sw-pro-item {
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 8px;
+	padding: 16px;
+}
+
+.wps-wgm-sw-pro-item div {
+	font-size: 24px;
+	margin-bottom: 8px;
+}
+
+.wps-wgm-sw-pro-item strong {
+	display: block;
+	margin-bottom: 4px;
+	color: #fff;
+}
+
+.wps-wgm-sw-pro-item span {
+	font-size: 14px;
+	color: rgba(255, 255, 255, 0.8);
+}
+
+.wps-wgm-sw-pro-cta {
+	text-align: center;
+}
+
+.wps-wgm-sw-pro-cta a {
+	display: inline-block;
+	background: #fff;
+	color: #667eea;
+	padding: 12px 32px;
+	border-radius: 8px;
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 16px;
+}
+
+.wps-wgm-sw-pro-cta a:hover {
+	color: #764ba2;
+}

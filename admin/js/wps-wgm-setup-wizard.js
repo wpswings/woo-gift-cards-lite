@@ -30,6 +30,10 @@
 			$( this ).closest( '.wps-wgm-sw-template-card' ).addClass( 'wps-wgm-sw-template-selected' );
 		} );
 
+		// Product step: show the price fields of the chosen pricing type.
+		$( document ).on( 'change', 'input[name="product[pricing]"]', togglePricingFields );
+		togglePricingFields();
+
 		// Fields that only apply when a toggle is on.
 		$( document ).on( 'change', '[data-wps-wgm-sw-toggles]', toggleDependents );
 		$( '[data-wps-wgm-sw-toggles]' ).each( toggleDependents );
@@ -51,6 +55,16 @@
 	function toggleDependents() {
 		var $toggle = $( this );
 		$( $toggle.data( 'wps-wgm-sw-toggles' ) ).toggle( $toggle.is( ':checked' ) );
+	}
+
+	/**
+	 * Show only the price fields of the selected pricing type.
+	 */
+	function togglePricingFields() {
+		var type = $( 'input[name="product[pricing]"]:checked' ).val();
+		$( '.wps-wgm-sw-pricing-group' ).each( function () {
+			$( this ).toggle( $( this ).data( 'pricing' ) === type );
+		} );
 	}
 
 	function handleNext( e ) {
@@ -146,6 +160,7 @@
 	 * data-wps-wgm-sw-summary="step.field"; toggles use data-on / data-off,
 	 * other fields show their value (or data-empty when blank) with optional data-prefix / data-suffix.
 	 * data-labels='{"value":"Label"}' replaces a value with a label (shown without prefix / suffix).
+	 * data-if="step.field" shows data-if-off instead when that toggle is off.
 	 */
 	function updateSummary() {
 		var data = collectFormData();
@@ -155,6 +170,14 @@
 			var path  = String( $el.data( 'wps-wgm-sw-summary' ) ).split( '.' );
 			var value = data[ path[0] ] ? data[ path[0] ][ path[1] ] : undefined;
 			var text;
+
+			// data-if="step.field": only when that toggle is on, otherwise show data-if-off.
+			var cond = $el.data( 'if' ) ? String( $el.data( 'if' ) ).split( '.' ) : null;
+			if ( cond && '1' !== String( data[ cond[0] ] ? data[ cond[0] ][ cond[1] ] : '' ) ) {
+				$el.text( $el.data( 'if-off' ) || '' ).addClass( 'is-off' );
+				return;
+			}
+			$el.removeClass( 'is-off' );
 
 			if ( undefined !== $el.data( 'on' ) ) {
 				var on = '1' === String( value );
