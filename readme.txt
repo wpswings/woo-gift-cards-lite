@@ -327,6 +327,7 @@ Please visit [**WP Swings Gift cards Knowledge Base**](https://support.wpswings.
 * New: Polylang compatibility (Polylang for WooCommerce not required): gift card products, card designs and email settings can be translated, gift card emails are sent in the customer's order language, and gift card codes work on every language version of the store.
 * New: Multi-currency hooks so Giftware Pro can show gift card prices in the shopper's currency and keep balances in the base currency (used for FOX - Currency Switcher support).
 * Fix: The gift card transaction log always records amounts in the store's base currency, even when a currency switcher is active.
+* New: Setup wizard: a 5-step guided setup that opens once after the plugin is activated on a new store. It covers enabling gift cards, gift card rules (expiry, code prefix and length, number of uses), the delivery method, My Account and shop page options, and creating your first gift card product. It can be skipped and does not appear on stores that already use gift cards.
 
 = 3.2.13 - Released on 29 Oct 2026 =
 * New: My Account → "My Gift Cards" tab listing cards bought and received, with remaining balance, expiry date, usage history, and a resend-email button.
