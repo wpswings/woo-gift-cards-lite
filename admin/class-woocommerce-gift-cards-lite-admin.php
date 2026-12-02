@@ -138,13 +138,17 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 	/**
 	 * Check notice screens.
 	 *
+	 * Must cover every screen where the offer banner is rendered, so its dismiss button works there.
+	 *
 	 * @return bool
 	 */
 	private function wps_wgm_is_notice_admin_screen() {
 		$screen     = get_current_screen();
 		$pagescreen = isset( $screen->id ) ? $screen->id : '';
+		$page       = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$post_type  = isset( $_GET['post_type'] ) ? sanitize_text_field( wp_unslash( $_GET['post_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-		return in_array( $pagescreen, array( 'plugins', 'giftcard_page_wps-wgc-setting-lite' ), true );
+		return in_array( $pagescreen, array( 'plugins', 'wp-swings_page_home', 'giftcard_page_wps-wgc-setting-lite' ), true ) || 'wps-wgc-setting-lite' === $page || 'giftcard' === $post_type;
 	}
 
 	/**
@@ -205,6 +209,19 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 		$screen     = get_current_screen();
 		$pagescreen = isset( $screen->id ) ? $screen->id : '';
 
+		// Notice/banner dismiss script: enqueued before the asset-screen check because
+		// the banner also renders on screens outside it (e.g. WP Swings home).
+		if ( $this->wps_wgm_is_notice_admin_screen() ) {
+			$wps_wgm_notice = array(
+				'ajaxurl'              => admin_url( 'admin-ajax.php' ),
+				'wps_wgm_nonce'        => wp_create_nonce( 'wps-wgm-verify-notice-nonce' ),
+				'is_pro_plugin_active' => wps_uwgc_pro_active(),
+			);
+			wp_register_script( $this->plugin_name . 'admin-notice', plugin_dir_url( __FILE__ ) . 'js/wps-wgm-gift-card-notices.js', array( 'jquery' ), $this->version, false );
+			wp_localize_script( $this->plugin_name . 'admin-notice', 'wps_wgm_notice', $wps_wgm_notice );
+			wp_enqueue_script( $this->plugin_name . 'admin-notice' );
+		}
+
 		if ( ! $this->wps_wgm_is_admin_asset_screen( true ) ) {
 			return;
 		}
@@ -213,16 +230,6 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 				wp_enqueue_script( 'pro_tag_remove_class', plugin_dir_url( __FILE__ ) . '/js/wps_wgm_gift_card_pro_admin.js', array( 'jquery' ), $this->version, true );
 			}
 
-			if ( $this->wps_wgm_is_notice_admin_screen() ) {
-				$wps_wgm_notice = array(
-					'ajaxurl'              => admin_url( 'admin-ajax.php' ),
-					'wps_wgm_nonce'        => wp_create_nonce( 'wps-wgm-verify-notice-nonce' ),
-					'is_pro_plugin_active' => wps_uwgc_pro_active(),
-				);
-				wp_register_script( $this->plugin_name . 'admin-notice', plugin_dir_url( __FILE__ ) . 'js/wps-wgm-gift-card-notices.js', array( 'jquery' ), $this->version, false );
-				wp_localize_script( $this->plugin_name . 'admin-notice', 'wps_wgm_notice', $wps_wgm_notice );
-				wp_enqueue_script( $this->plugin_name . 'admin-notice' );
-			}
 			if ( 'plugins' === $pagescreen ) {
 				return;
 			}
@@ -676,7 +683,7 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 					$wps_wgm_pricing  = array();
 					$selected_pricing = isset( $_POST['wps_wgm_pricing'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_wgm_pricing'] ) ) : false;
 					if ( $selected_pricing ) {
-						$default_price = isset( $_POST['wps_wgm_default'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_wgm_default'] ) ) : 0;
+						$default_price = isset( $_POST['wps_wgm_default'] ) ? wc_format_decimal( sanitize_text_field( wp_unslash( $_POST['wps_wgm_default'] ) ) ) : 0;
 						update_post_meta( $product_id, '_regular_price', $default_price );
 						update_post_meta( $product_id, '_price', $default_price );
 						$wps_wgm_pricing['default_price'] = $default_price;
@@ -720,8 +727,8 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 						}
 						switch ( $selected_pricing ) {
 							case 'wps_wgm_range_price':
-								$from                    = isset( $_POST['wps_wgm_from_price'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_wgm_from_price'] ) ) : 0;
-								$to                      = isset( $_POST['wps_wgm_to_price'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_wgm_to_price'] ) ) : 0;
+								$from                    = isset( $_POST['wps_wgm_from_price'] ) ? wc_format_decimal( sanitize_text_field( wp_unslash( $_POST['wps_wgm_from_price'] ) ) ) : 0;
+								$to                      = isset( $_POST['wps_wgm_to_price'] ) ? wc_format_decimal( sanitize_text_field( wp_unslash( $_POST['wps_wgm_to_price'] ) ) ) : 0;
 								$wps_wgm_pricing['type'] = $selected_pricing;
 								$wps_wgm_pricing['from'] = $from;
 								$wps_wgm_pricing['to']   = $to;
@@ -734,7 +741,7 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 
 							case 'wps_wgm_user_price':
 								$wps_wgm_pricing['type']           = $selected_pricing;
-								$wps_wgm_pricing['min_user_price'] = isset( $_POST['wps_wgm_min_user_price'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_wgm_min_user_price'] ) ) : 0;
+								$wps_wgm_pricing['min_user_price'] = isset( $_POST['wps_wgm_min_user_price'] ) ? wc_format_decimal( sanitize_text_field( wp_unslash( $_POST['wps_wgm_min_user_price'] ) ) ) : 0;
 								break;
 
 							case 'wps_wgm_variable_price':
@@ -743,8 +750,8 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 								break;
 
 							case 'wps_wgm_selected_with_price_range':
-								$from                     = isset( $_POST['wps_wgm_from_price'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_wgm_from_price'] ) ) : 0;
-								$to                       = isset( $_POST['wps_wgm_to_price'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_wgm_to_price'] ) ) : 0;
+								$from                     = isset( $_POST['wps_wgm_from_price'] ) ? wc_format_decimal( sanitize_text_field( wp_unslash( $_POST['wps_wgm_from_price'] ) ) ) : 0;
+								$to                       = isset( $_POST['wps_wgm_to_price'] ) ? wc_format_decimal( sanitize_text_field( wp_unslash( $_POST['wps_wgm_to_price'] ) ) ) : 0;
 								$price                    = isset( $_POST['wps_wgm_selected_price'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_wgm_selected_price'] ) ) : 0;
 								$wps_wgm_pricing['type']  = $selected_pricing;
 								$wps_wgm_pricing['from']  = $from;
@@ -3207,7 +3214,7 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 			$url,
 			array(
 				'timeout'    => 50,
-				'user-agent' => '',
+				'user-agent' => 'WordPress/' . get_bloginfo( 'version' ) . '; ' . home_url(),
 				'sslverify'  => false,
 				'body'       => $curl_data,
 			)
