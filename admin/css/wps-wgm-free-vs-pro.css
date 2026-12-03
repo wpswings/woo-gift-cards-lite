@@ -1,0 +1,270 @@
+/**
+ * Free vs Pro tab (same look as the Points and Rewards Free vs Pro tab).
+ *
+ * @package woo-gift-cards-lite
+ * @since   3.3.0
+ */
+
+.wps-free-vs-pro__wrapper {
+	max-width: 100%;
+	margin: 0 auto;
+	padding: 20px 0;
+}
+
+.wps-free-vs-pro__hero {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: #fff;
+	padding: 40px;
+	border-radius: 8px;
+	margin-bottom: 30px;
+	text-align: center;
+}
+
+.wps-free-vs-pro__hero-content h2 {
+	color: #fff;
+	font-size: 28px;
+	margin: 15px 0;
+}
+
+.wps-free-vs-pro__hero-content p {
+	font-size: 16px;
+	margin-bottom: 25px;
+	opacity: 0.95;
+}
+
+.wps-free-vs-pro__badge {
+	display: inline-block;
+	background: rgba(255, 255, 255, 0.2);
+	padding: 5px 15px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 1px;
+}
+
+.wps-free-vs-pro__hero-actions {
+	display: flex;
+	gap: 15px;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+.wps-free-vs-pro__comparison {
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 0;
+	margin-bottom: 30px;
+	overflow: hidden;
+}
+
+.wps-free-vs-pro__table-wrapper {
+	overflow-x: auto;
+}
+
+.wps-free-vs-pro__table {
+	margin: 0;
+	border: none;
+}
+
+.wps-free-vs-pro__table thead th {
+	background: #f8f9fa;
+	border-bottom: 2px solid #ddd;
+	padding: 20px 15px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.wps-free-vs-pro__feature-col {
+	width: 50%;
+	text-align: left !important;
+}
+
+.wps-free-vs-pro__free-col,
+.wps-free-vs-pro__pro-col {
+	width: 25%;
+}
+
+.wps-free-vs-pro__version-badge {
+	display: inline-block;
+	padding: 8px 20px;
+	border-radius: 20px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.wps-free-vs-pro__version-badge--free {
+	background: #e3f2fd;
+	color: #1976d2;
+}
+
+.wps-free-vs-pro__version-badge--pro {
+	background: #f3e5f5;
+	color: #7b1fa2;
+}
+
+.wps-free-vs-pro__feature-cell {
+	padding: 15px;
+}
+
+.wps-free-vs-pro__feature-cell strong {
+	display: block;
+	margin-bottom: 5px;
+	font-size: 14px;
+}
+
+.wps-free-vs-pro__feature-desc {
+	display: block;
+	color: #666;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.wps-free-vs-pro__status-cell {
+	text-align: center;
+	padding: 15px;
+}
+
+.wps-free-vs-pro__icon {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+	display: inline-block;
+}
+
+.wps-free-vs-pro__icon--yes {
+	color: #4caf50;
+}
+
+.wps-free-vs-pro__icon--no {
+	color: #ccc;
+}
+
+.wps-free-vs-pro__cta {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: #fff;
+	padding: 40px;
+	border-radius: 8px;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 40px;
+	align-items: center;
+}
+
+.wps-free-vs-pro__cta-content h3 {
+	color: #fff;
+	font-size: 24px;
+	margin: 0 0 15px 0;
+}
+
+.wps-free-vs-pro__cta-content p {
+	margin-bottom: 20px;
+	opacity: 0.95;
+	font-size: 15px;
+}
+
+.wps-free-vs-pro__cta-features ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wps-free-vs-pro__cta-features li {
+	padding: 10px 0;
+	font-size: 15px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.wps-free-vs-pro__cta-features .dashicons {
+	color: #fff;
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+@media (max-width: 782px) {
+	.wps-free-vs-pro__hero {
+		padding: 30px 20px;
+	}
+
+	.wps-free-vs-pro__hero-content h2 {
+		font-size: 22px;
+	}
+
+	.wps-free-vs-pro__hero-actions {
+		flex-direction: column;
+	}
+
+	.wps-free-vs-pro__hero-actions .button {
+		width: 100%;
+	}
+
+	.wps-free-vs-pro__cta {
+		grid-template-columns: 1fr;
+		padding: 30px 20px;
+		gap: 20px;
+	}
+
+	.wps-free-vs-pro__feature-col {
+		width: 40%;
+	}
+
+	.wps-free-vs-pro__free-col,
+	.wps-free-vs-pro__pro-col {
+		width: 30%;
+	}
+
+	.wps-free-vs-pro__feature-desc {
+		display: none;
+	}
+}
+
+/* Gift Cards additions */
+.wps-free-vs-pro__button.button.button-primary {
+	background: #fff;
+	border-color: #fff;
+	color: #5b4fd6;
+	font-weight: 600;
+}
+
+.wps-free-vs-pro__button.button.button-primary:hover,
+.wps-free-vs-pro__button.button.button-primary:focus {
+	background: #f3f0ff;
+	border-color: #f3f0ff;
+	color: #4338ca;
+}
+
+.wps-free-vs-pro__table tbody tr:nth-child(even) {
+	background: #fafafa;
+}
+
+.wps-free-vs-pro__section-row th {
+	background: #f3f0ff;
+	color: #4c1d95;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.4px;
+	text-transform: uppercase;
+	padding: 12px 15px;
+	text-align: left;
+	border-top: 1px solid #e5e0ff;
+}
+
+.wps-free-vs-pro__table tbody tr.wps-free-vs-pro__section-row {
+	background: #f3f0ff;
+}
+
+.wps-free-vs-pro__limit {
+	display: block;
+	margin-top: 4px;
+	font-size: 12px;
+	color: #555;
+	line-height: 1.4;
+}
+
+.wps-free-vs-pro__table td,
+.wps-free-vs-pro__table th {
+	vertical-align: middle;
+}

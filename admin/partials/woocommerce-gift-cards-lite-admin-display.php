@@ -110,11 +110,15 @@ $wps_wgm_setting_tab['redeem_tab'] = array(
 	'file_path' => WPS_WGC_DIRPATH . 'admin/partials/templates/redeem-giftcard-settings.php',
 );
 
+// Free vs Pro comparison: only without Pro, placed right after the Overview tab.
 if ( ! $is_pro_active ) {
-	$wps_wgm_setting_tab['premium_plugin'] = array(
-		'title'     => esc_html__( 'Premium Features', 'woo-gift-cards-lite' ),
-		'file_path' => WPS_WGC_DIRPATH . 'admin/partials/templates/wps-wgm-premium-features.php',
+	$wps_wgm_free_vs_pro_tab = array(
+		'free_vs_pro' => array(
+			'title'     => esc_html__( 'Free vs Pro', 'woo-gift-cards-lite' ),
+			'file_path' => WPS_WGC_DIRPATH . 'admin/partials/templates/wps-wgm-free-vs-pro.php',
+		),
 	);
+	$wps_wgm_setting_tab     = array_slice( $wps_wgm_setting_tab, 0, 1, true ) + $wps_wgm_free_vs_pro_tab + array_slice( $wps_wgm_setting_tab, 1, null, true );
 }
 
 $wps_wgm_setting_tab = apply_filters( 'wps_wgm_add_gift_card_setting_tab_after', $wps_wgm_setting_tab );
@@ -127,13 +131,14 @@ $lite_visible_tabs = array(
 	'delivery_method',
 	'other_setting',
 	'redeem_tab',
-	'premium_plugin',
+	'free_vs_pro',
 );
 
 $visible_setting_tabs = $wps_wgm_setting_tab;
 
 $default_tab            = 'overview_setting';
 $requested_tab          = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : $default_tab;
+$requested_tab          = 'premium_plugin' === $requested_tab ? 'free_vs_pro' : $requested_tab; // Old "Premium Features" links.
 $active_tab             = array_key_exists( $requested_tab, $visible_setting_tabs ) ? $requested_tab : $default_tab;
 $active_tab_data        = isset( $visible_setting_tabs[ $active_tab ] ) ? $visible_setting_tabs[ $active_tab ] : array();
 $active_tab_title       = isset( $active_tab_data['title'] ) ? $active_tab_data['title'] : esc_html__( 'Gift Card Settings', 'woo-gift-cards-lite' );
@@ -154,7 +159,7 @@ $tab_descriptions       = array(
 	'notification_setting'  => esc_html__( 'Manage reminder, expiry, and event-based notification settings.', 'woo-gift-cards-lite' ),
 	'rest_api_setting'      => esc_html__( 'Configure REST API access and gift card integration settings.', 'woo-gift-cards-lite' ),
 	'redeem_tab'            => esc_html__( 'Control redeem, recharge, and balance workflows from one place.', 'woo-gift-cards-lite' ),
-	'premium_plugin'        => esc_html__( 'Explore premium-only modules available for advanced gift card workflows.', 'woo-gift-cards-lite' ),
+	'free_vs_pro'           => esc_html__( 'Compare what you get in the free version with Gift Cards for WooCommerce Pro.', 'woo-gift-cards-lite' ),
 );
 $active_tab_description = isset( $tab_descriptions[ $active_tab ] ) ? $tab_descriptions[ $active_tab ] : esc_html__( 'Configure and manage all gift card options from this section.', 'woo-gift-cards-lite' );
 $plugin_display_version = defined( 'WPS_WGC_VERSION' ) ? WPS_WGC_VERSION : '3.2.11';

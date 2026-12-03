@@ -192,6 +192,11 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 				wp_enqueue_style( $this->plugin_name . '-advanced-report', plugin_dir_url( __FILE__ ) . 'css/wps-uwgc-advanced-report.css', array(), $this->version, 'all' );
 			}
 
+			// Free vs Pro tab.
+			if ( isset( $_GET['page'] ) && 'wps-wgc-setting-lite' === $_GET['page'] && isset( $_GET['tab'] ) && in_array( $_GET['tab'], array( 'free_vs_pro', 'premium_plugin' ), true ) && ! wps_uwgc_pro_active() ) {
+				wp_enqueue_style( $this->plugin_name . '-free-vs-pro', plugin_dir_url( __FILE__ ) . 'css/wps-wgm-free-vs-pro.css', array( 'dashicons' ), $this->version, 'all' );
+			}
+
 			if ( ! wps_uwgc_pro_active() && $this->wps_wgm_is_import_template_screen() ) {
 
 				wp_enqueue_style( $this->plugin_name . 'tmp', plugin_dir_url( __FILE__ ) . 'css/woocommerce_gift_cards_import_tmp.css', array(), $this->version, 'all' );
