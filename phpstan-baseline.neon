@@ -1,0 +1,1429 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to function is_array\(\) with array\{non\-falsy\-string\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 4
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method get\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method get_id\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method get_order_id\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method is_main_query\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method set\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method wps_allowed_html_tags\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method wps_get_org_selected_template\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method wps_wgm_check_expiry_date\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method wps_wgm_create_gift_template\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method wps_wgm_get_file_content\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 4
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method wps_wgm_get_template_data\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 18
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Cannot call method wps_wgm_resend_giftcard_email\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Comparison operation "\=\=" between 0 and array\{term_id\: string, term_taxonomy_id\: string\}\|null results in an error\.$#'
+			identifier: equal.invalid
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 14
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Offset ''decimal_point'' on array\{decimal_point\: string, thousands_sep\: string, int_curr_symbol\: string, currency_symbol\: string, mon_decimal_point\: string, mon_thousands_sep\: string, positive_sign\: string, negative_sign\: string, \.\.\.\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$actions\.\)\: Unexpected token "\$actions", expected type at offset 171 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$order_items\.\)\: Unexpected token "\$order_items", expected type at offset 171 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$tabs\.\)\: Unexpected token "\$tabs", expected type at offset 180 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$types\.\)\: Unexpected token "\$types", expected type at offset 161 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$order of class WC_Order constructor expects int\|object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$post of function get_post_type expects int\|WP_Post\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 7
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$str of function md5 expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$value of function wc_format_localized_price expects string, int given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#2 \$args of function register_post_type expects array\{label\?\: string, labels\?\: array\<string\>, description\?\: string, public\?\: bool, hierarchical\?\: bool, exclude_from_search\?\: bool, publicly_queryable\?\: bool, show_ui\?\: bool, \.\.\.\}, array\{labels\: array\{name\: string, singular_name\: string, menu_name\: string, name_admin_bar\: string, add_new\: string, add_new_item\: string, new_item\: string, edit_item\: string, \.\.\.\}, description\: string, public\: false, publicly_queryable\: false, show_ui\: true, show_in_menu\: true, query_var\: true, rewrite\: array\{slug\: ''giftcard''\}, \.\.\.\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Parameter \#5 \$args of function wp_enqueue_script expects array\{in_footer\?\: bool, strategy\?\: ''async''\|''defer'', fetchpriority\?\: ''auto''\|''high''\|''low'', module_dependencies\?\: array\<array\{id\: non\-empty\-string, \.\.\.\}\|non\-empty\-string\>\}\|bool, ''count'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Property Woocommerce_Gift_Cards_Lite_Admin\:\:\$onboard is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Property Woocommerce_Gift_Cards_Lite_Admin\:\:\$wps_common_fun \(string\) does not accept Woocommerce_Gift_Cards_Common_Function\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Variable \$arr might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Variable \$default_price might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Variable \$filename in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 4
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Variable \$filename in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 4
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Variable \$selectedtemplate might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Variable \$temp_array in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Variable \$variable_price_amt in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/class-woocommerce-gift-cards-lite-admin.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/class-wps-wgm-ai-assistant.php
+
+		-
+			message: '#^Parameter \#1 \$amount of method Wps_Wgm_Ai_Assistant\:\:money\(\) expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wps-wgm-ai-assistant.php
+
+		-
+			message: '#^Binary operation "/" between array and 10 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: admin/partials/class-wps-wgm-giftcard-report-list.php
+
+		-
+			message: '#^Cannot call method get_date_expires\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: admin/partials/class-wps-wgm-giftcard-report-list.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\[type\]\)\: Unexpected token "\[", expected type at offset 33 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/partials/class-wps-wgm-giftcard-report-list.php
+
+		-
+			message: '#^Parameter \#1 \$args of method WP_List_Table\:\:set_pagination_args\(\) expects array\{total_items\?\: int, total_pages\?\: int, per_page\?\: int\}, array\{total_items\: array, per_page\: 10, total_pages\: \(float\|false\)\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-wps-wgm-giftcard-report-list.php
+
+		-
+			message: '#^Parameter \#1 \$coupon_obj of method Wps_WGM_Giftcard_Report_List\:\:wps_uwgc_validate_expiry\(\) expects array, WC_Coupon given\.$#'
+			identifier: argument.type
+			count: 3
+			path: admin/partials/class-wps-wgm-giftcard-report-list.php
+
+		-
+			message: '#^Parameter \#1 \$which \(array\) of method Wps_WGM_Giftcard_Report_List\:\:extra_tablenav\(\) should be compatible with parameter \$which \(''bottom''\|''top''\) of method WP_List_Table\:\:extra_tablenav\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: admin/partials/class-wps-wgm-giftcard-report-list.php
+
+		-
+			message: '#^Property Wps_WGM_Giftcard_Report_List\:\:\$wps_total_count \(array\) does not accept int\<0, max\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: admin/partials/class-wps-wgm-giftcard-report-list.php
+
+		-
+			message: '#^Method Woocommerce_Giftcard_Admin_Settings\:\:wps_wgm_generate_button_html_global\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: admin/partials/template_settings_function/class-woocommerce-giftcard-admin-settings.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between ''wp_editor'' and ''text''\|''textWithDesc'' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: admin/partials/template_settings_function/class-woocommerce-giftcard-admin-settings.php
+
+		-
+			message: '#^Variable \$mid_section_setting might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/template_settings_function/class-woocommerce-giftcard-admin-settings.php
+
+		-
+			message: '#^Variable \$selectedvalue in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/partials/template_settings_function/class-woocommerce-giftcard-admin-settings.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/redeem-giftcard-settings.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/partials/templates/redeem-giftcard-settings.php
+
+		-
+			message: '#^Function wp_kses_post invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: admin/partials/templates/redeem-giftcard-settings.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between '''' and mixed~\(0\|0\.0\|''''\|false\|null\) will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: admin/partials/templates/redeem-giftcard-settings.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and mixed will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: admin/partials/templates/redeem-giftcard-settings.php
+
+		-
+			message: '#^Variable \$request_type might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/templates/redeem-giftcard-settings.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wgm-customizable-setting.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-wgm-delivery-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wgm-delivery-setting.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''wps_wgm_delivery…'' and ''wps_wgm_delivery…'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/partials/templates/wps-wgm-delivery-setting.php
+
+		-
+			message: '#^Variable \$settings_obj might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/templates/wps-wgm-delivery-setting.php
+
+		-
+			message: '#^Variable \$wps_wgm_delivery_settings might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/templates/wps-wgm-delivery-setting.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-wgm-email-template-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wgm-email-template-setting.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''wps_wgm_mail_setting'' and ''wps_wgm_mail_setting'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/partials/templates/wps-wgm-email-template-setting.php
+
+		-
+			message: '#^Variable \$settings_obj might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: admin/partials/templates/wps-wgm-email-template-setting.php
+
+		-
+			message: '#^Variable \$wps_wgm_mail_template_settings might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/templates/wps-wgm-email-template-setting.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-wgm-general-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wgm-general-setting.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''wps_wgm_general…'' and ''wps_wgm_general…'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/partials/templates/wps-wgm-general-setting.php
+
+		-
+			message: '#^Variable \$settings_obj might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/templates/wps-wgm-general-setting.php
+
+		-
+			message: '#^Variable \$wps_wgm_general_setting might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/templates/wps-wgm-general-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: admin/partials/templates/wps-wgm-im-export-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: admin/partials/templates/wps-wgm-offline-setting.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-wgm-other-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wgm-other-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wgm-other-setting.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''wps_wgm_other…'' and ''wps_wgm_other…'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/partials/templates/wps-wgm-other-setting.php
+
+		-
+			message: '#^Variable \$settings_obj might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/templates/wps-wgm-other-setting.php
+
+		-
+			message: '#^Variable \$wps_wgm_other_setting might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/templates/wps-wgm-other-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: admin/partials/templates/wps-wgm-overview-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 8
+			path: admin/partials/templates/wps-wgm-premium-features.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/partials/templates/wps-wgm-product-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps-wgm-product-setting.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''wps_wgm_product…'' and ''wps_wgm_product…'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/partials/templates/wps-wgm-product-setting.php
+
+		-
+			message: '#^Variable \$settings_obj might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/templates/wps-wgm-product-setting.php
+
+		-
+			message: '#^Variable \$wps_wgm_product_settings might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/templates/wps-wgm-product-setting.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps_wgm_settings/wps-wgm-delivery-settings-array.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps_wgm_settings/wps-wgm-mail-template-settings-array.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps_wgm_settings/wps-wgm-other-settings-array.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/templates/wps_wgm_settings/wps-wgm-product-settings-array.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 17
+			path: admin/partials/woocommerce-gift-cards-lite-admin-display.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/woocommerce-gift-cards-lite-admin-display.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/woocommerce-gift-cards-lite-admin-display.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<array\{name\: array\|string, value\: mixed\}\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Cannot unset offset ''show\-counter'' on non\-empty\-list\<array\{name\: array\<string\>\|string, value\: mixed\}\>\.$#'
+			identifier: unset.offset
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$result \(true\) of method Makewebbetter_Onboarding_Helper\:\:add_wps_additional_validation\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$submission \(false\) of method Makewebbetter_Onboarding_Helper\:\:handle_form_submission_for_hubspot\(\) is incompatible with type array\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Method Makewebbetter_Onboarding_Helper\:\:get_instance\(\) has invalid return type HubWooConnectionMananager\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Method Makewebbetter_Onboarding_Helper\:\:get_instance\(\) should return HubWooConnectionMananager but returns Makewebbetter_Onboarding_Helper\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Method Makewebbetter_Onboarding_Helper\:\:handle_form_submission_for_hubspot\(\) should return string but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Method Makewebbetter_Onboarding_Helper\:\:handle_form_submission_for_hubspot\(\) should return string but returns true\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Offset ''name'' on array\{name\: array\|string, value\: mixed\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Static property Makewebbetter_Onboarding_Helper\:\:\$_instance \(null\) does not accept Makewebbetter_Onboarding_Helper\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Variable \$action_type in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Variable \$current_user_email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Variable \$multiple in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-makewebbetter-onboarding-helper.php
+
+		-
+			message: '#^Access to an undefined property WC_Cart\:\:\$coupon_discount_amounts\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Function wps_mmcsfw_get_custom_currency_symbol not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Method Woocommerce_Gift_Cards_Common_Function\:\:is_order_gift_card_only\(\) should return string but returns bool\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Method Woocommerce_Gift_Cards_Common_Function\:\:wps_wgm_get_giftcard_order_item\(\) should return WC_Order_Item_Product\|null but returns WC_Order_Item\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Method Woocommerce_Gift_Cards_Common_Function\:\:wps_wgm_get_giftcard_order_item\(\) should return WC_Order_Item_Product\|null but returns WC_Order_Item\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$allowed_tags\.\)\: Unexpected token "\$allowed_tags", expected type at offset 157 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$expirydate_format\.\)\: Unexpected token "\$expirydate_format", expected type at offset 219 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$templatehtml\.\)\: Unexpected token "\$templatehtml", expected type at offset 166 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$total_discount\.\)\: Unexpected token "\$total_discount", expected type at offset 310 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$wps_wgm_data\.\)\: Unexpected token "\$wps_wgm_data", expected type at offset 225 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wgm_hpos_get_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Parameter \#3 \$meta_value of function wps_wgm_hpos_update_meta_data expects string, array\<int, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$cart \(WC_Cart\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between 0 and mixed will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Variable \$attachments in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Variable \$expirydate_format might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Variable \$formatted_purchase_date might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Variable \$selected_template_name in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: includes/class-woocommerce-gift-cards-common-function.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: includes/class-woocommerce-gift-cards-lite-talk-to-expert-form.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$countries \(WC_Countries\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 1
+			path: includes/class-woocommerce-gift-cards-lite-talk-to-expert-form.php
+
+		-
+			message: '#^Property Woocommerce_Gift_Cards_Lite\:\:\$onboard \(string\) does not accept Makewebbetter_Onboarding_Helper\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/class-woocommerce-gift-cards-lite.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/extra-templates/wpswings-deactivation-template-display.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/extra-templates/wpswings-deactivation-template-display.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/extra-templates/wpswings-onboarding-template-display.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/extra-templates/wpswings-onboarding-template-display.php
+
+		-
+			message: '#^Argument of an invalid type string supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Binary operation "\+" between string and string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Call to function is_object\(\) with WC_Coupon will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Call to method insert_transaction_data_in_table\(\) on an unknown class Wallet_System_For_Woocommerce\.$#'
+			identifier: class.notFound
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Call to method send_mail_on_wallet_updation\(\) on an unknown class Wallet_System_For_Woocommerce\.$#'
+			identifier: class.notFound
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method get_description\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method get_id\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method is_order_gift_card_only\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method wps_allowed_html_tags\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 5
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method wps_get_org_selected_template\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method wps_wgm_calculate_coupon_discount\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method wps_wgm_check_expiry_date\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method wps_wgm_common_functionality\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method wps_wgm_create_gift_coupon\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method wps_wgm_create_gift_template\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method wps_wgm_get_template_data\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 31
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method wps_wgm_is_giftcard_coupon\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 4
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Cannot call method wps_wgm_limit_giftcard_discount_amount\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Function WCML\\functions\\getClientCurrency not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Function wcpbc_the_zone not found\.$#'
+			identifier: function.notFound
+			count: 53
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Function wps_mmcsfw_get_custom_currency_symbol not found\.$#'
+			identifier: function.notFound
+			count: 8
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Function wps_wpr_set_the_wordpress_date_format not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Instantiated class Wallet_System_For_Woocommerce not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$array\)\: Unexpected token "\$array", expected type at offset 207 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$enable\.\)\: Unexpected token "\$enable", expected type at offset 173 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$enabled\.\)\: Unexpected token "\$enabled", expected type at offset 199 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$item_meta\)\: Unexpected token "\$item_meta", expected type at offset 238 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$link\.\)\: Unexpected token "\$link", expected type at offset 219 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$price_html\.\)\: Unexpected token "\$price_html", expected type at offset 235 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$product_type\)\: Unexpected token "\$product_type", expected type at offset 156 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$taxable\.\)\: Unexpected token "\$taxable", expected type at offset 230 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$temp_metas\.\)\: Unexpected token "\$temp_metas", expected type at offset 206 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$the_cart_data\)\: Unexpected token "\$the_cart_data", expected type at offset 283 on line 9$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(void\.\)\: Unexpected token "\.", expected TOKEN_HORIZONTAL_WS at offset 58 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#1 \$content of function wp_kses expects string, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wgm_hpos_get_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 12
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_wgm_hpos_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 12
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, array given\.$#'
+			identifier: argument.type
+			count: 4
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 5
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#1 \$price of function wc_price expects float, \(array\<string\>\|string\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#1 \$price of function wc_price expects float, string given\.$#'
+			identifier: argument.type
+			count: 9
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#1 \$product_id of static method WC_Product_Factory\:\:get_product_type\(\) expects int, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#2 \$coupon_amount of method Woocommerce_Gift_Cards_Lite_Public\:\:wps_wgm_updating_par_points\(\) expects int, float\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#2 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Parameter \#3 \$meta_value of function wps_wgm_hpos_update_meta_data expects string, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Property WP_User\:\:\$ID \(int\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$cart \(WC_Cart\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 4
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$cart \(WC_Cart\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 2
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Property Woocommerce_Gift_Cards_Lite_Public\:\:\$wps_common_fun \(string\) does not accept Woocommerce_Gift_Cards_Common_Function\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Result of && is always true\.$#'
+			identifier: booleanAnd.alwaysTrue
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Undefined variable\: \$class$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 7
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Used function WCML\\functions\\getClientCurrency not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$class in isset\(\) is never defined\.$#'
+			identifier: isset.variable
+			count: 2
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$coupon in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$enable_sent_multiple_gc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$h might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$is_customizable might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$is_imported_product might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$item_meta might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$order_id in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$order_id in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$price in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$prod_name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$remaining_amount might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$selected_prices in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 2
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$selected_template in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$template_occasion in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$the_coupon in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$total_discount might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Variable \$wps_wgm_price in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-woocommerce-gift-cards-lite-public.php
+
+		-
+			message: '#^Constant WPS_WGC_DIRPATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: public/class-wps-wgm-my-gift-cards.php
+
+		-
+			message: '#^Constant WPS_WGC_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: public/class-wps-wgm-my-gift-cards.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/myaccount/wps-wgm-my-gift-cards.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/myaccount/wps-wgm-my-gift-cards.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-giftcard.php
+
+		-
+			message: '#^Access to property \$product_type on an unknown class WC_Product_Wgm_Gift_Card\.$#'
+			identifier: class.notFound
+			count: 2
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^Comparison operation "\=\=" between 0 and array\{term_id\: string, term_taxonomy_id\: string\}\|null results in an error\.$#'
+			identifier: equal.invalid
+			count: 1
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$actions\)\: Unexpected token "\$actions", expected type at offset 261 on line 10$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of static method Automattic\\WooCommerce\\Utilities\\OrderUtil\:\:get_order_type\(\) expects int\|WC_Order\|WP_Post, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function delete_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function update_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^Parameter \#2 \$output of function get_page_by_path expects ''ARRAY_A''\|''ARRAY_N''\|''OBJECT'', '''' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^Property WC_Product_Wgm_Gift_Card\:\:\$product_type \(product_type\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^Property WC_Product_Wgm_Gift_Card\:\:\$product_type has unknown class product_type as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^Variable \$pagescreen might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: woocommerce_gift_cards_lite.php
+
+		-
+			message: '#^Parameter \#1 \$args of function get_posts expects array\{numberposts\?\: int, category\?\: int\|string, include\?\: array\<int\>, exclude\?\: array\<int\>, suppress_filters\?\: bool, attachment_id\?\: int, author\?\: int\|string, author_name\?\: string, \.\.\.\}\|null, array\{numberposts\: \-1, meta_key\: ''_customer_user'', meta_value\: int\<min, \-1\>\|int\<1, max\>, post_type\: array, post_status\: list\<string\>\} given\.$#'
+			identifier: argument.type
+			count: 2
+			path: wps-wgc-lite-gdpr.php
