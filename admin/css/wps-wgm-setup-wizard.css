@@ -840,3 +840,224 @@
 .wps-wgm-sw-hero.is-disabled {
 	background: linear-gradient(135deg, #64748b 0%, #475569 100%);
 }
+
+/* ------------------------------------------------------------------ */
+/* Release-testing fixes (WPS-8937): stepper, focus, messages, errors  */
+/* ------------------------------------------------------------------ */
+
+/* Stepper: real buttons; only finished steps look clickable. */
+.wps-wgm-sw-progress-steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wps-wgm-sw-progress-steps li {
+	flex: 1;
+	margin: 0;
+}
+
+.wps-wgm-sw-progress-step {
+	display: block;
+	width: 100%;
+	background: none;
+	border: 0;
+	padding: 4px 0;
+	font: inherit;
+	cursor: default;
+	border-radius: 8px;
+}
+
+.wps-wgm-sw-progress-step.completed {
+	cursor: pointer;
+}
+
+.wps-wgm-sw-progress-step:disabled {
+	opacity: 1;
+}
+
+.wps-wgm-sw-progress-step .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 40px;
+}
+
+.wps-wgm-sw-progress-step.completed .wps-wgm-sw-step-number .dashicons {
+	display: none;
+}
+
+.wps-wgm-sw-progress-compact {
+	display: none;
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+/* Visible keyboard focus (WCAG 2.4.7). */
+.wps-wgm-sw-progress-step:focus-visible,
+.wps-wgm-sw-btn:focus-visible,
+.wps-wgm-sw-skip-wizard:focus-visible,
+.wps-wgm-sw-help-links a:focus-visible,
+.wps-wgm-sw-pro-cta a:focus-visible {
+	outline: 2px solid #1d4ed8;
+	outline-offset: 2px;
+}
+
+.wps-wgm-sw-switch input:focus-visible + .wps-wgm-sw-slider {
+	outline: 2px solid #1d4ed8;
+	outline-offset: 3px;
+}
+
+.wps-wgm-sw-template-card:focus-within {
+	border-color: #1d4ed8;
+	box-shadow: 0 0 0 2px #1d4ed8;
+}
+
+.wps-wgm-sw-input:focus,
+.wps-wgm-sw-select:focus,
+.wps-wgm-sw-textarea:focus {
+	border-color: #1d4ed8;
+	box-shadow: 0 0 0 2px #1d4ed8;
+	outline: 2px solid transparent;
+}
+
+.wps-wgm-sw-wizard-step h2:focus {
+	outline: none;
+}
+
+/* Message area above the card (replaces the floating toast). */
+.wps-wgm-sw-message {
+	margin: 0 0 20px;
+	padding: 14px 18px;
+	border-radius: 8px;
+	border-left: 4px solid #3b82f6;
+	background: #eff6ff;
+	color: #1e3a8a;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.wps-wgm-sw-message[hidden] {
+	display: none;
+}
+
+.wps-wgm-sw-message.is-error {
+	border-left-color: #dc2626;
+	background: #fef2f2;
+	color: #991b1b;
+}
+
+.wps-wgm-sw-message.is-success {
+	border-left-color: #059669;
+	background: #ecfdf5;
+	color: #065f46;
+}
+
+/* Field errors. */
+.wps-wgm-sw-input-error {
+	border-color: #dc2626 !important;
+}
+
+.wps-wgm-sw-field-error {
+	margin: 6px 0 0;
+	font-size: 13px;
+	font-weight: 500;
+	color: #b91c1c;
+}
+
+/* Radio groups as fieldsets. */
+.wps-wgm-sw-fieldset {
+	border: 0;
+	margin: 0 0 24px;
+	padding: 0;
+	min-width: 0;
+}
+
+.wps-wgm-sw-fieldset legend {
+	display: block;
+	margin-bottom: 8px;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: #374151;
+}
+
+/* Dashicons instead of emoji. */
+.wps-wgm-sw-template-icon .dashicons,
+.wps-wgm-sw-summary-icon .dashicons {
+	font-size: 36px;
+	width: 36px;
+	height: 36px;
+	color: #4f46e5;
+}
+
+.wps-wgm-sw-hero-icon .dashicons {
+	font-size: 44px;
+	width: 44px;
+	height: 44px;
+	color: #fff;
+}
+
+.wps-wgm-sw-pro-item .dashicons {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+	color: #fff;
+}
+
+.wps-wgm-sw-next-box h3 .dashicons {
+	color: #667eea;
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+}
+
+.wps-wgm-sw-help-links .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	vertical-align: text-bottom;
+}
+
+.wps-wgm-sw-summary-detail {
+	margin: 4px 0 0;
+}
+
+.wps-wgm-sw-summary-detail .is-off {
+	color: #6b7280;
+}
+
+/* Last step: summary sits inside the step; navigation below it. */
+.wps-wgm-sw-wizard-step[data-step-key="complete"] .wps-wgm-sw-hero {
+	margin-top: 0;
+}
+
+/* While saving: nothing can be clicked. */
+.wps-wgm-sw-setup-wizard-wrap.is-saving .wps-wgm-sw-skip-wizard,
+.wps-wgm-sw-setup-wizard-wrap.is-saving .wps-wgm-sw-progress-step,
+.wps-wgm-sw-setup-wizard-wrap.is-saving .wps-wgm-sw-template-card {
+	pointer-events: none;
+	opacity: 0.6;
+}
+
+/* Phones: compact "Step 2 of 5" instead of six wrapping bubbles. */
+@media (max-width: 768px) {
+	.wps-wgm-sw-progress-compact {
+		display: block;
+	}
+
+	.wps-wgm-sw-progress-steps {
+		display: none;
+	}
+
+	.wps-wgm-sw-wizard-navigation {
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.wps-wgm-sw-wizard-navigation .wps-wgm-sw-btn {
+		flex: 1 1 auto;
+	}
+}

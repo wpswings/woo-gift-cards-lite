@@ -15,23 +15,23 @@ $wps_wgm_sw_symbol   = get_woocommerce_currency_symbol();
 $wps_wgm_sw_has_card = Wps_Wgm_Setup_Wizard::has_gift_card_product();
 $wps_wgm_sw_pricing  = array(
 	'wps_wgm_default_price'  => array(
-		'icon'        => '💳',
+		'icon'        => 'dashicons-tag',
 		'label'       => __( 'Fixed Price', 'woo-gift-cards-lite' ),
 		'description' => __( 'One amount, for example 50.', 'woo-gift-cards-lite' ),
 	),
 	'wps_wgm_selected_price' => array(
-		'icon'        => '🔢',
+		'icon'        => 'dashicons-editor-ol',
 		'label'       => __( 'Selected Prices', 'woo-gift-cards-lite' ),
 		'description' => __( 'The buyer picks one of your amounts.', 'woo-gift-cards-lite' ),
 	),
 	'wps_wgm_range_price'    => array(
-		'icon'        => '↔️',
+		'icon'        => 'dashicons-leftright',
 		'label'       => __( 'Price Range', 'woo-gift-cards-lite' ),
 		'description' => __( 'The buyer enters any amount in a range.', 'woo-gift-cards-lite' ),
 	),
 );
 ?>
-<h2><?php esc_html_e( 'Step 4: Your First Gift Card', 'woo-gift-cards-lite' ); ?></h2>
+<h2><?php esc_html_e( 'Step 5: Your First Gift Card', 'woo-gift-cards-lite' ); ?></h2>
 <p class="wps-wgm-sw-step-description"><?php esc_html_e( 'Create a gift card product that is ready to sell. You can change it, or add more, from Products at any time.', 'woo-gift-cards-lite' ); ?></p>
 
 <div class="wps-wgm-sw-form-group">
@@ -51,22 +51,22 @@ $wps_wgm_sw_pricing  = array(
 		<input type="text" id="wps_wgm_sw_product_name" name="product[name]" value="<?php esc_attr_e( 'Gift Card', 'woo-gift-cards-lite' ); ?>" maxlength="200" class="wps-wgm-sw-input" required>
 	</div>
 
-	<div class="wps-wgm-sw-form-group">
-		<label><?php esc_html_e( 'Pricing', 'woo-gift-cards-lite' ); ?></label>
+	<fieldset class="wps-wgm-sw-form-group wps-wgm-sw-fieldset">
+		<legend><?php esc_html_e( 'Pricing', 'woo-gift-cards-lite' ); ?></legend>
 		<div class="wps-wgm-sw-template-grid">
 			<?php foreach ( $wps_wgm_sw_pricing as $wps_wgm_sw_id => $wps_wgm_sw_info ) : ?>
 				<?php $wps_wgm_sw_selected = 'wps_wgm_default_price' === $wps_wgm_sw_id; ?>
 				<label class="wps-wgm-sw-template-card<?php echo $wps_wgm_sw_selected ? ' wps-wgm-sw-template-selected' : ''; ?>">
 					<input type="radio" name="product[pricing]" value="<?php echo esc_attr( $wps_wgm_sw_id ); ?>" <?php checked( $wps_wgm_sw_selected ); ?>>
 					<div class="wps-wgm-sw-template-preview">
-						<div class="wps-wgm-sw-template-icon"><?php echo esc_html( $wps_wgm_sw_info['icon'] ); ?></div>
+						<div class="wps-wgm-sw-template-icon"><span class="dashicons <?php echo esc_attr( $wps_wgm_sw_info['icon'] ); ?>" aria-hidden="true"></span></div>
 						<span><?php echo esc_html( $wps_wgm_sw_info['label'] ); ?></span>
 						<p class="wps-wgm-sw-field-description"><?php echo esc_html( $wps_wgm_sw_info['description'] ); ?></p>
 					</div>
 				</label>
 			<?php endforeach; ?>
 		</div>
-	</div>
+	</fieldset>
 
 	<!-- Fixed price -->
 	<div class="wps-wgm-sw-form-group wps-wgm-sw-pricing-group" data-pricing="wps_wgm_default_price">
@@ -80,7 +80,7 @@ $wps_wgm_sw_pricing  = array(
 	<!-- Selected prices -->
 	<div class="wps-wgm-sw-form-group wps-wgm-sw-pricing-group" data-pricing="wps_wgm_selected_price">
 		<label for="wps_wgm_sw_prices"><?php esc_html_e( 'Amounts to Choose From', 'woo-gift-cards-lite' ); ?></label>
-		<input type="text" id="wps_wgm_sw_prices" name="product[prices]" value="25|50|100" pattern="\s*\d+(\.\d+)?(\s*\|\s*\d+(\.\d+)?)*\s*" class="wps-wgm-sw-input" required>
+		<input type="text" id="wps_wgm_sw_prices" name="product[prices]" value="25|50|100" pattern="\s*\d+(\.\d+)?(\s*\|\s*\d+(\.\d+)?)*\s*" data-error="<?php esc_attr_e( 'Enter amounts separated by |, for example 25|50|100 (numbers only).', 'woo-gift-cards-lite' ); ?>" class="wps-wgm-sw-input" required>
 		<p class="wps-wgm-sw-field-description"><?php esc_html_e( 'Separate the amounts with |, for example 25|50|100.', 'woo-gift-cards-lite' ); ?></p>
 	</div>
 

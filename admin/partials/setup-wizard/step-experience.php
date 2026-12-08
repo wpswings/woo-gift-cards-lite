@@ -18,7 +18,7 @@ $wps_wgm_sw_is_on = static function ( $key, $recommended ) use ( $wps_wgm_sw_gen
 	return Wps_Wgm_Setup_Wizard::toggle_default( $wps_wgm_sw_general, $key, $recommended );
 };
 ?>
-<h2><?php esc_html_e( 'Step 3: Customer Experience', 'woo-gift-cards-lite' ); ?></h2>
+<h2><?php esc_html_e( 'Step 4: Customer Experience', 'woo-gift-cards-lite' ); ?></h2>
 <p class="wps-wgm-sw-step-description"><?php esc_html_e( 'Choose where customers find gift cards and how they are priced.', 'woo-gift-cards-lite' ); ?></p>
 
 <div class="wps-wgm-sw-form-group">

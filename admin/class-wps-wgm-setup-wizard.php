@@ -252,8 +252,26 @@ class Wps_Wgm_Setup_Wizard {
 					'saving'           => __( 'Saving...', 'woo-gift-cards-lite' ),
 					'success'          => __( 'Settings saved successfully!', 'woo-gift-cards-lite' ),
 					'error'            => __( 'Failed to save settings. Please try again.', 'woo-gift-cards-lite' ),
-					'validation_error' => __( 'Please check the highlighted fields.', 'woo-gift-cards-lite' ),
+					'validation_error' => __( 'Please fix the highlighted fields.', 'woo-gift-cards-lite' ),
+					'required'         => __( 'This field is required.', 'woo-gift-cards-lite' ),
+					/* translators: 1: minimum, 2: maximum. */
+					'range'            => __( 'Enter a number from %1$s to %2$s.', 'woo-gift-cards-lite' ),
+					/* translators: %s: minimum. */
+					'min'              => __( 'Enter %s or more.', 'woo-gift-cards-lite' ),
+					'whole_number'     => __( 'Enter a whole number.', 'woo-gift-cards-lite' ),
+					'number'           => __( 'Enter a valid number.', 'woo-gift-cards-lite' ),
+					'invalid'          => __( 'Please check this value.', 'woo-gift-cards-lite' ),
+					/* translators: 1: current step number, 2: number of steps, 3: step name. */
+					'step_of'          => __( 'Step %1$s of %2$s: %3$s', 'woo-gift-cards-lite' ),
+					'review'           => __( 'Review and save', 'woo-gift-cards-lite' ),
+					/* translators: %s: amount. */
+					'pricing_fixed'    => __( 'Fixed price: %s', 'woo-gift-cards-lite' ),
+					/* translators: %s: list of amounts. */
+					'pricing_selected' => __( 'Amounts: %s', 'woo-gift-cards-lite' ),
+					/* translators: 1: from amount, 2: to amount. */
+					'pricing_range'    => __( 'Any amount from %1$s to %2$s', 'woo-gift-cards-lite' ),
 				),
+				'currency'     => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
 			)
 		);
 	}
@@ -563,12 +581,12 @@ class Wps_Wgm_Setup_Wizard {
 	public static function get_delivery_methods() {
 		$methods = array(
 			'Mail to recipient' => array(
-				'icon'        => '📧',
+				'icon'        => 'dashicons-email-alt',
 				'label'       => __( 'Email to Recipient', 'woo-gift-cards-lite' ),
 				'description' => __( 'The gift card is emailed to the recipient the buyer enters.', 'woo-gift-cards-lite' ),
 			),
 			'Downloadable'      => array(
-				'icon'        => '📥',
+				'icon'        => 'dashicons-download',
 				'label'       => __( 'Downloadable', 'woo-gift-cards-lite' ),
 				'description' => __( 'The buyer downloads the gift card and gives it in person.', 'woo-gift-cards-lite' ),
 			),
