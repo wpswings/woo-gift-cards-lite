@@ -119,6 +119,9 @@ class Wps_Wgm_Transactions_Admin {
 			<a href="<?php echo esc_url( $export_url ); ?>" class="page-title-action"><?php esc_html_e( 'Export CSV', 'woo-gift-cards-lite' ); ?></a>
 			<hr class="wp-header-end">
 			<p><?php esc_html_e( 'Every change to a gift card balance: issue, redemption, restore, admin edit, recharge and expiry.', 'woo-gift-cards-lite' ); ?></p>
+			<?php if ( Wps_Wgm_Transactions::is_reversed_range( $filters ) ) : ?>
+				<div class="notice notice-error inline"><p><?php esc_html_e( 'The From date is after the To date, so the date filter was not applied. Please choose a valid date range.', 'woo-gift-cards-lite' ); ?></p></div>
+			<?php endif; ?>
 			<form method="get" action="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
 				<input type="hidden" name="post_type" value="giftcard" />
 				<input type="hidden" name="page" value="<?php echo esc_attr( self::PAGE ); ?>" />
@@ -146,6 +149,8 @@ class Wps_Wgm_Transactions_Admin {
 		header( 'Content-Disposition: attachment; filename=gift-card-transactions-' . gmdate( 'Y-m-d' ) . '.csv' );
 
 		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+		// UTF-8 byte order mark, so Excel shows ₹ and accented letters correctly (#302).
+		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
 		fputcsv(
 			$out,
 			array(
@@ -193,7 +198,7 @@ class Wps_Wgm_Transactions_Admin {
 						$row->order_id ? $row->order_id : '',
 						$user ? self::csv_safe( $user->user_login ) : '',
 						self::csv_safe( Wps_Wgm_Transactions::label( $row->source, 'source' ) ),
-						self::csv_safe( (string) $row->note ),
+						self::csv_safe( Wps_Wgm_Transactions::display_note( (string) $row->note ) ),
 					)
 				);
 			}
