@@ -54,6 +54,10 @@ class Wps_Wgm_Polylang {
 
 		// Classic checkout: the order object is saved right after this hook.
 		add_action( 'woocommerce_checkout_create_order', array( __CLASS__, 'save_order_lang' ), 10, 1 );
+		// Remember the shopper's language on the gift card in the cart: Cart and Checkout often have
+		// no language without Polylang for WooCommerce, and the language cookie may be missing.
+		add_filter( 'woocommerce_add_cart_item_data', array( __CLASS__, 'add_cart_item_lang' ), 20, 3 );
+		add_filter( 'woocommerce_get_cart_item_from_session', array( __CLASS__, 'restore_cart_item_lang' ), 20, 2 );
 		// Block (Store API) checkout.
 		add_action( 'woocommerce_store_api_checkout_update_order_meta', array( __CLASS__, 'save_order_lang_and_persist' ), 10, 1 );
 
@@ -411,7 +415,7 @@ class Wps_Wgm_Polylang {
 			return false;
 		}
 
-		$lang = self::get_checkout_lang();
+		$lang = self::get_checkout_lang( $order );
 		if ( '' === $lang ) {
 			return false;
 		}
@@ -442,7 +446,15 @@ class Wps_Wgm_Polylang {
 	 *
 	 * @return string Language slug, or '' when unknown.
 	 */
-	private static function get_checkout_lang() {
+	private static function get_checkout_lang( $order = null ) {
+		// 1. The language the gift card was added to the cart in (#289, #292).
+		// 2. The language of the gift card product in the order.
+		$lang = self::get_gift_card_lang( $order );
+		if ( '' !== $lang ) {
+			return $lang;
+		}
+
+		// 3. The request language / Polylang's language cookie.
 		$cookie_name  = defined( 'PLL_COOKIE' ) && PLL_COOKIE ? PLL_COOKIE : '';
 		$cookie_lang  = ( '' !== $cookie_name && isset( $_COOKIE[ $cookie_name ] ) ) ? sanitize_key( wp_unslash( $_COOKIE[ $cookie_name ] ) ) : '';
 		$request_lang = self::get_current_lang();
@@ -452,6 +464,103 @@ class Wps_Wgm_Polylang {
 		foreach ( $candidates as $lang ) {
 			if ( self::is_valid_lang( $lang ) ) {
 				return $lang;
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Whether a product is a gift card product.
+	 *
+	 * @param int $product_id Product ID.
+	 * @return bool
+	 */
+	private static function is_gift_card_product( $product_id ) {
+		$product = $product_id ? wc_get_product( $product_id ) : false;
+		return $product && 'wgm_gift_card' === $product->get_type();
+	}
+
+	/**
+	 * Language the shopper is browsing in: the request language, or Polylang's cookie.
+	 *
+	 * @return string
+	 */
+	private static function get_browsing_lang() {
+		$lang = self::get_current_lang();
+		if ( self::is_valid_lang( $lang ) ) {
+			return $lang;
+		}
+		$cookie_name = defined( 'PLL_COOKIE' ) && PLL_COOKIE ? PLL_COOKIE : '';
+		$cookie_lang = ( '' !== $cookie_name && isset( $_COOKIE[ $cookie_name ] ) ) ? sanitize_key( wp_unslash( $_COOKIE[ $cookie_name ] ) ) : '';
+		return self::is_valid_lang( $cookie_lang ) ? $cookie_lang : '';
+	}
+
+	/**
+	 * Save the language a gift card is added to the cart in.
+	 *
+	 * @param array $cart_item_data Cart item data.
+	 * @param int   $product_id     Product ID.
+	 * @param int   $variation_id   Variation ID.
+	 * @return array
+	 */
+	public static function add_cart_item_lang( $cart_item_data, $product_id, $variation_id = 0 ) {
+		if ( ! self::is_active() || ! is_array( $cart_item_data ) || ! self::is_gift_card_product( $product_id ) ) {
+			return $cart_item_data;
+		}
+		$lang = self::get_browsing_lang();
+		if ( '' === $lang ) {
+			$lang = pll_get_post_language( $product_id );
+		}
+		if ( self::is_valid_lang( $lang ) ) {
+			$cart_item_data['wps_wgm_lang'] = $lang;
+		}
+		return $cart_item_data;
+	}
+
+	/**
+	 * Keep the saved language when the cart is loaded from the session.
+	 *
+	 * @param array $cart_item Cart item.
+	 * @param array $values    Session values.
+	 * @return array
+	 */
+	public static function restore_cart_item_lang( $cart_item, $values ) {
+		if ( isset( $values['wps_wgm_lang'] ) ) {
+			$cart_item['wps_wgm_lang'] = sanitize_key( $values['wps_wgm_lang'] );
+		}
+		return $cart_item;
+	}
+
+	/**
+	 * Language of the gift card being bought: the language saved on the gift card cart item,
+	 * otherwise the Polylang language of the gift card product in the order (or cart).
+	 *
+	 * @param WC_Order|null $order Order being created (optional).
+	 * @return string Language slug, or ''.
+	 */
+	private static function get_gift_card_lang( $order = null ) {
+		$cart = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart() : array();
+		foreach ( $cart as $item ) {
+			if ( ! empty( $item['wps_wgm_lang'] ) && self::is_valid_lang( $item['wps_wgm_lang'] ) && self::is_gift_card_product( isset( $item['product_id'] ) ? $item['product_id'] : 0 ) ) {
+				return $item['wps_wgm_lang'];
+			}
+		}
+
+		$product_ids = array();
+		if ( $order instanceof WC_Order ) {
+			foreach ( $order->get_items() as $line ) {
+				$product_ids[] = (int) $line->get_product_id();
+			}
+		}
+		foreach ( $cart as $item ) {
+			$product_ids[] = isset( $item['product_id'] ) ? (int) $item['product_id'] : 0;
+		}
+		foreach ( array_unique( array_filter( $product_ids ) ) as $product_id ) {
+			if ( self::is_gift_card_product( $product_id ) ) {
+				$lang = pll_get_post_language( $product_id );
+				if ( self::is_valid_lang( $lang ) ) {
+					return $lang;
+				}
 			}
 		}
 		return '';
