@@ -352,8 +352,9 @@ if ( ! class_exists( 'Woocommerce_Gift_Cards_Common_Function' ) ) {
 						$expirydate = $wps_wgm_extra_data['expiry_date'];
 					} else {
 						$todaydate = date_i18n( 'Y-m-d' );
-						if ( 0 < $expiry_date || 0 === $expiry_date ) {
-							$expirydate = date_i18n( 'Y-m-d', strtotime( "$todaydate +$expiry_date day" ) );
+						// 0 (number or text) or empty means "never expires".
+						if ( (int) $expiry_date > 0 ) {
+							$expirydate = date_i18n( 'Y-m-d', strtotime( "$todaydate +" . (int) $expiry_date . ' day' ) );
 
 						} else {
 							$expirydate = '';

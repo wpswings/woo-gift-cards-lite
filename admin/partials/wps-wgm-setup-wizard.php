@@ -30,7 +30,7 @@ $wps_wgm_sw_count   = count( $wps_wgm_sw_steps ) - 1; // Steps before "Complete"
 				?>
 			</p>
 		</div>
-		<a href="<?php echo esc_url( Wps_Wgm_Setup_Wizard::skip_url() ); ?>" class="wps-wgm-sw-skip-wizard">
+		<a href="<?php echo esc_url( Wps_Wgm_Setup_Wizard::skip_url() ); ?>" class="wps-wgm-sw-skip-wizard" data-confirm="<?php esc_attr_e( 'Skip the setup wizard? Nothing will be changed. You can run it later from Gift Cards → Settings (Run Setup Wizard).', 'woo-gift-cards-lite' ); ?>">
 			<?php esc_html_e( 'Skip Setup', 'woo-gift-cards-lite' ); ?>
 		</a>
 	</div>

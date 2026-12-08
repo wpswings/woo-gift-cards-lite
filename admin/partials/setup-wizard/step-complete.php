@@ -18,7 +18,7 @@ $wps_wgm_sw_on  = __( 'Enabled ✓', 'woo-gift-cards-lite' );
 $wps_wgm_sw_off = __( 'Disabled', 'woo-gift-cards-lite' );
 ?>
 <!-- Hero -->
-<div class="wps-wgm-sw-hero">
+<div class="wps-wgm-sw-hero" data-hero-disabled-title="<?php esc_attr_e( 'Your Settings Are Ready', 'woo-gift-cards-lite' ); ?>" data-hero-disabled-text="<?php esc_attr_e( 'Gift cards are switched off. Click "Complete Setup" to save your choices; enable gift cards when you are ready.', 'woo-gift-cards-lite' ); ?>">
 	<div class="wps-wgm-sw-hero-icon">🎉</div>
 	<h2><?php esc_html_e( 'Congratulations! Your Gift Cards Are Ready!', 'woo-gift-cards-lite' ); ?></h2>
 	<p><?php esc_html_e( 'Review your choices below and click "Complete Setup" to save them.', 'woo-gift-cards-lite' ); ?></p>

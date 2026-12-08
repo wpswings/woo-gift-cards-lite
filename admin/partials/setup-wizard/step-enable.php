@@ -27,6 +27,11 @@ $wps_wgm_sw_enabled = Wps_Wgm_Setup_Wizard::toggle_default( $wps_wgm_sw_general,
 	<label for="wps_wgm_sw_plugin_enable"><strong><?php esc_html_e( 'Enable Ultimate Gift Cards for WooCommerce', 'woo-gift-cards-lite' ); ?></strong></label>
 </div>
 
+<div class="wps-wgm-sw-info-box wps-wgm-sw-warning-box" id="wps-wgm-sw-disabled-warning" role="status" <?php echo $wps_wgm_sw_enabled ? 'hidden' : ''; ?>>
+	<strong><?php esc_html_e( 'Gift cards will stay disabled', 'woo-gift-cards-lite' ); ?></strong>
+	<p><?php esc_html_e( 'You can still go through the next steps: your choices are saved, and gift cards start working as soon as you enable them under Gift Cards → Settings → General.', 'woo-gift-cards-lite' ); ?></p>
+</div>
+
 <div class="wps-wgm-sw-info-box">
 	<strong><?php esc_html_e( 'What happens when enabled?', 'woo-gift-cards-lite' ); ?></strong>
 	<ul>

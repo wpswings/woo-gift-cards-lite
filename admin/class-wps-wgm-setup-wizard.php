@@ -54,12 +54,33 @@ class Wps_Wgm_Setup_Wizard {
 		$this->version = $version;
 
 		add_action( 'admin_menu', array( $this, 'register_wizard_menu' ), 99 );
+		add_action( 'admin_head', array( $this, 'hide_wizard_menu_item' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_wizard_assets' ) );
 		add_action( 'wp_ajax_' . self::AJAX_ACTION, array( $this, 'save_wizard_settings' ) );
+		add_action( 'admin_init', array( $this, 'redirect_old_wizard_url' ), 1 );
 		add_action( 'admin_init', array( $this, 'maybe_redirect_to_wizard' ) );
 		add_action( 'admin_init', array( $this, 'handle_skip_wizard' ) );
+		add_action( 'admin_init', array( $this, 'handle_dismiss_wizard_notice' ) );
 		add_action( 'admin_notices', array( $this, 'show_completed_notice' ) );
+		add_action( 'admin_notices', array( $this, 'show_setup_notice' ) );
+		add_filter( 'wps_helper_valid_frontend_screens', array( $this, 'hold_back_signup_popup' ), 99 );
 	}
+
+	/** Option: the "finish setting up" notice was dismissed. */
+	const OPTION_NOTICE_DISMISSED = 'wps_wgm_wizard_notice_dismissed';
+
+	/** Parent menu the wizard page is registered under (hidden from the menu). */
+	const PARENT = 'edit.php?post_type=giftcard';
+
+	/** Screen id / page hook of the wizard page. */
+	const SCREEN = 'giftcard_page_wps-wgm-setup-wizard';
+
+	/**
+	 * Whether the "setup complete" notice was shown in this request.
+	 *
+	 * @var bool
+	 */
+	private static $completed_notice_shown = false;
 
 	/**
 	 * Wizard page URL.
@@ -67,7 +88,7 @@ class Wps_Wgm_Setup_Wizard {
 	 * @return string
 	 */
 	public static function wizard_url() {
-		return admin_url( 'admin.php?page=' . self::PAGE );
+		return admin_url( self::PARENT . '&page=' . self::PAGE );
 	}
 
 	/**
@@ -145,14 +166,39 @@ class Wps_Wgm_Setup_Wizard {
 	 * @return void
 	 */
 	public function register_wizard_menu() {
+		// Registered under Gift Cards (so the page has a title and the menu is highlighted),
+		// then removed from the visible submenu in hide_wizard_menu_item().
 		add_submenu_page(
-			'',
+			self::PARENT,
 			__( 'Gift Cards Setup Wizard', 'woo-gift-cards-lite' ),
 			__( 'Gift Cards Setup Wizard', 'woo-gift-cards-lite' ),
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render_wizard_page' )
 		);
+	}
+
+	/**
+	 * Hide the wizard from the Gift Cards submenu. Runs on admin_head: after the page title
+	 * has been worked out and before the menu is printed.
+	 *
+	 * @return void
+	 */
+	public function hide_wizard_menu_item() {
+		remove_submenu_page( self::PARENT, self::PAGE );
+	}
+
+	/**
+	 * Old wizard links (admin.php?page=wps-wgm-setup-wizard) go to the current URL.
+	 *
+	 * @return void
+	 */
+	public function redirect_old_wizard_url() {
+		global $pagenow;
+		if ( 'admin.php' === $pagenow && isset( $_GET['page'] ) && self::PAGE === $_GET['page'] && ! wp_doing_ajax() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			wp_safe_redirect( self::wizard_url() );
+			exit;
+		}
 	}
 
 	/**
@@ -188,7 +234,7 @@ class Wps_Wgm_Setup_Wizard {
 	 * @return void
 	 */
 	public function enqueue_wizard_assets( $hook ) {
-		if ( 'admin_page_' . self::PAGE !== $hook ) {
+		if ( self::SCREEN !== $hook ) {
 			return;
 		}
 
@@ -278,16 +324,18 @@ class Wps_Wgm_Setup_Wizard {
 		if ( isset( $wizard_data['rules'] ) && is_array( $wizard_data['rules'] ) ) {
 			$rules = $wizard_data['rules'];
 			if ( isset( $rules['expiry'] ) ) {
-				$general['wps_wgm_general_setting_giftcard_expiry'] = max( 0, (int) $rules['expiry'] );
+				// Saved as text, like the settings page does ("0" = never expires).
+				$general['wps_wgm_general_setting_giftcard_expiry'] = (string) max( 0, (int) $rules['expiry'] );
 			}
 			if ( isset( $rules['prefix'] ) ) {
-				$general['wps_wgm_general_setting_giftcard_prefix'] = substr( preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $rules['prefix'] ), 0, 10 );
+				// Same rules as the settings page (sanitized text, no other limits).
+				$general['wps_wgm_general_setting_giftcard_prefix'] = trim( (string) $rules['prefix'] );
 			}
 			if ( isset( $rules['length'] ) ) {
-				$general['wps_wgm_general_setting_giftcard_coupon_length'] = min( 10, max( 5, (int) $rules['length'] ) );
+				$general['wps_wgm_general_setting_giftcard_coupon_length'] = (string) min( 10, max( 5, (int) $rules['length'] ) );
 			}
 			if ( isset( $rules['usage'] ) ) {
-				$general['wps_wgm_general_setting_giftcard_use'] = max( 0, (int) $rules['usage'] );
+				$general['wps_wgm_general_setting_giftcard_use'] = (string) max( 0, (int) $rules['usage'] );
 			}
 			$general['wps_wgm_general_setting_giftcard_individual_use'] = self::is_on( $rules, 'individual_use' ) ? 'on' : '';
 			$general['wps_wgm_general_setting_giftcard_freeshipping']   = self::is_on( $rules, 'free_shipping' ) ? 'on' : '';
@@ -380,6 +428,7 @@ class Wps_Wgm_Setup_Wizard {
 		$product->set_status( self::is_on( $data, 'publish' ) ? 'publish' : 'draft' );
 		$product->set_regular_price( $default );
 		$product->set_price( $default );
+		$product->set_virtual( true );
 		$product_id = $product->save();
 		if ( ! $product_id ) {
 			return new WP_Error( 'wps_wgm_wizard_product', __( 'The gift card product could not be created. Please try again.', 'woo-gift-cards-lite' ) );
@@ -429,14 +478,21 @@ class Wps_Wgm_Setup_Wizard {
 	 * @return int Template id, 0 when there is none.
 	 */
 	public static function get_default_template_id() {
-		$templates = get_posts(
-			array(
-				'post_type'      => 'giftcard',
-				'post_status'    => 'publish',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-			)
+		$args = array(
+			'post_type'      => 'giftcard',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
 		);
+		// Polylang: always pick from the default language, not from the language being viewed in the admin.
+		if ( function_exists( 'pll_default_language' ) && pll_default_language() ) {
+			$args['lang'] = pll_default_language();
+		}
+		$templates = get_posts( $args );
+		if ( empty( $templates ) && isset( $args['lang'] ) ) {
+			$args['lang'] = '';
+			$templates    = get_posts( $args );
+		}
 		$pro_templates = get_option( 'wps_uwgc_templateid', array() );
 		if ( ! wps_uwgc_pro_active() && is_array( $pro_templates ) && ! empty( $pro_templates ) ) {
 			$templates = array_values( array_diff( $templates, array_map( 'intval', $pro_templates ) ) );
@@ -457,6 +513,7 @@ class Wps_Wgm_Setup_Wizard {
 			return;
 		}
 		delete_transient( $key );
+		self::$completed_notice_shown = true;
 
 		$product_id = isset( $notice['product_id'] ) ? absint( $notice['product_id'] ) : 0;
 		$product    = $product_id ? wc_get_product( $product_id ) : false;
@@ -495,7 +552,7 @@ class Wps_Wgm_Setup_Wizard {
 		if ( isset( $settings[ $key ] ) && 'on' === $settings[ $key ] ) {
 			return true;
 		}
-		return self::is_completed() ? false : (bool) $recommended;
+		return ( self::is_completed() || self::is_existing_store() ) ? false : (bool) $recommended;
 	}
 
 	/**
@@ -571,6 +628,76 @@ class Wps_Wgm_Setup_Wizard {
 		update_option( self::OPTION_SKIPPED, true );
 
 		wp_safe_redirect( self::settings_url() );
+		exit;
+	}
+
+	/**
+	 * Don't show the WP Swings sign-up popup on top of the "setup complete" notice,
+	 * nor on the wizard page itself.
+	 *
+	 * @param array $screens Screen ids the popup may show on.
+	 * @return array
+	 */
+	public function hold_back_signup_popup( $screens ) {
+		if ( ! is_array( $screens ) ) {
+			return $screens;
+		}
+		$pending = self::$completed_notice_shown || false !== get_transient( 'wps_wgm_wizard_notice_' . get_current_user_id() );
+		$remove  = $pending ? array( 'giftcard_page_wps-wgc-setting-lite', self::SCREEN ) : array( self::SCREEN );
+		return array_values( array_diff( $screens, $remove ) );
+	}
+
+	/**
+	 * Whether the "finish setting up" notice should be shown: a new store that has not
+	 * completed, skipped or dismissed the wizard (for example after a bulk activation).
+	 *
+	 * @return bool
+	 */
+	public static function needs_setup_notice() {
+		return ! self::is_completed() && ! get_option( self::OPTION_NOTICE_DISMISSED ) && ! self::is_existing_store();
+	}
+
+	/**
+	 * "Finish setting up gift cards" notice on the dashboard, plugins and Gift Cards screens.
+	 *
+	 * @return void
+	 */
+	public function show_setup_notice() {
+		if ( ! current_user_can( 'manage_options' ) || ! self::needs_setup_notice() ) {
+			return;
+		}
+		$screen = get_current_screen();
+		$id     = $screen ? $screen->id : '';
+		if ( self::SCREEN === $id || ! ( in_array( $id, array( 'dashboard', 'plugins' ), true ) || ( $screen && 'giftcard' === $screen->post_type ) ) ) {
+			return;
+		}
+		$dismiss = wp_nonce_url( add_query_arg( 'wps_wgm_dismiss_wizard_notice', '1' ), 'wps_wgm_dismiss_wizard_notice' );
+		?>
+		<div class="notice notice-info wps-wgm-sw-setup-notice">
+			<p>
+				<strong><?php esc_html_e( 'Ultimate Gift Cards for WooCommerce is not set up yet.', 'woo-gift-cards-lite' ); ?></strong>
+				<?php esc_html_e( 'The setup wizard takes about two minutes and can create your first gift card product.', 'woo-gift-cards-lite' ); ?>
+			</p>
+			<p>
+				<a class="button button-primary" href="<?php echo esc_url( self::wizard_url() ); ?>"><?php esc_html_e( 'Run the setup wizard', 'woo-gift-cards-lite' ); ?></a>
+				<a class="button-link" href="<?php echo esc_url( $dismiss ); ?>" style="margin-left:8px;"><?php esc_html_e( 'Dismiss', 'woo-gift-cards-lite' ); ?></a>
+			</p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Dismiss the "finish setting up" notice. The wizard stays reachable from the settings page.
+	 *
+	 * @return void
+	 */
+	public function handle_dismiss_wizard_notice() {
+		if ( ! isset( $_GET['wps_wgm_dismiss_wizard_notice'] ) || ! current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+		check_admin_referer( 'wps_wgm_dismiss_wizard_notice' );
+		update_option( self::OPTION_NOTICE_DISMISSED, true );
+		wp_safe_redirect( remove_query_arg( array( 'wps_wgm_dismiss_wizard_notice', '_wpnonce' ) ) );
 		exit;
 	}
 

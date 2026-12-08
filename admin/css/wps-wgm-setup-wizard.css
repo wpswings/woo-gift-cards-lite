@@ -821,3 +821,22 @@
 .wps-wgm-sw-pro-cta a:hover {
 	color: #764ba2;
 }
+
+/* Warning (gift cards switched off) */
+.wps-wgm-sw-warning-box {
+	background: #fffbeb;
+	border-left-color: #d97706;
+}
+
+.wps-wgm-sw-warning-box strong,
+.wps-wgm-sw-warning-box p {
+	color: #92400e;
+}
+
+.wps-wgm-sw-warning-box[hidden] {
+	display: none;
+}
+
+.wps-wgm-sw-hero.is-disabled {
+	background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+}
