@@ -2471,112 +2471,115 @@ class Woocommerce_Gift_Cards_Lite_Public {
 	 * @return void
 	 */
 	public function wps_wgm_manage_coupon_amount_on_refund( $order_id, $old_status, $new_status ) {
-		$order       = new WC_Order( $order_id );
-		$coupon_code = $order->get_coupon_codes();
+		$order = wc_get_order( $order_id );
+		if ( ! $order ) {
+			return;
+		}
 
-		if ( ! empty( $coupon_code ) ) {
-			$the_coupon = new WC_Coupon( $coupon_code[0] );
+		$restore_statuses = apply_filters( 'wps_wgm_restore_gift_card_statuses', array( 'cancelled', 'failed', 'refunded' ), $order );
+		$active_statuses  = array( 'pending', 'processing', 'on-hold', 'completed' );
+		$legacy_used      = wps_wgm_hpos_get_meta_data( $order_id, 'coupon_used', true );
+		$first            = true;
+
+		// Every gift card used in the order, each with its own amount (#291).
+		foreach ( $order->get_items( 'coupon' ) as $item ) {
+			$the_coupon = new WC_Coupon( $item->get_code() );
 			$coupon_id  = $the_coupon->get_id();
-			$orderid    = get_post_meta( $coupon_id, 'wps_wgm_giftcard_coupon', true );
-			if ( isset( $orderid ) && ! empty( $orderid ) ) {
-				if ( apply_filters( 'wps_wgm_subscription_renewal_order_coupon', false, $order_id, $the_coupon ) ) {
-					return;
-				}
-				if ( ! wps_wgm_hpos_get_meta_data( $order_id, 'coupon_used', true ) ) {
-					$coupon_used = 'yes';
-					wps_wgm_hpos_update_meta_data( $order_id, 'coupon_used', $coupon_used );
+			$is_first   = $first;
+			$first      = false;
+			if ( ! $coupon_id || '' === (string) get_post_meta( $coupon_id, 'wps_wgm_giftcard_coupon', true ) ) {
+				continue;
+			}
+			if ( apply_filters( 'wps_wgm_subscription_renewal_order_coupon', false, $order_id, $the_coupon ) ) {
+				continue;
+			}
 
-				} else {
-					$coupon_used = wps_wgm_hpos_get_meta_data( $order_id, 'coupon_used', true );
-				}
+			// Per card: "yes" = the order has used the balance, "no" = it was given back.
+			// Orders from before this change kept one flag for the first card only.
+			$state_key = 'wps_wgm_gc_used_' . $coupon_id;
+			$used      = wps_wgm_hpos_get_meta_data( $order_id, $state_key, true );
+			if ( '' === (string) $used ) {
+				$used = ( $is_first && 'no' === $legacy_used ) ? 'no' : 'yes';
+				wps_wgm_hpos_update_meta_data( $order_id, $state_key, $used );
+			}
 
-				if ( ( 'cancelled' == $new_status || 'failed' == $new_status ) && 'yes' == $coupon_used ) {
-
-					$amount         = get_post_meta( $coupon_id, 'coupon_amount', true );
-					$total_discount = $order->get_discount_total();
-					if ( wc_prices_include_tax() ) {
-						$total_discount = $total_discount + $order->get_discount_tax();
+			if ( in_array( $new_status, (array) $restore_statuses, true ) && 'yes' === $used ) {
+				// Give back exactly what this order took from this card (#291), never more.
+				$restore = class_exists( 'Wps_Wgm_Transactions' ) ? Wps_Wgm_Transactions::net_deducted( $coupon_id, $order_id ) : null;
+				if ( null === $restore ) {
+					$restore = $this->wps_wgm_order_giftcard_amount_in_base( $order, $item, $coupon_id );
+					$original = (float) get_post_meta( $coupon_id, 'wps_wgm_coupon_amount', true );
+					$balance  = (float) get_post_meta( $coupon_id, 'coupon_amount', true );
+					if ( $original > 0 ) {
+						$restore = min( $restore, max( 0, $original - $balance ) );
 					}
+				}
 
-					// Multi-currency: the discount is in the order currency; the balance is in base.
-					$wps_mc_discount = wps_wgm_mc_convert(
-						$total_discount,
-						'to_base',
-						'restore',
-						array(
-							'currency'  => wps_wgm_get_order_currency( $order_id ),
-							'order_id'  => $order_id,
-							'coupon_id' => $coupon_id,
-						)
-					);
-					if ( null !== $wps_mc_discount ) {
-						$total_discount = $wps_mc_discount;
-					} elseif ( function_exists( 'wps_mmcsfw_admin_fetch_currency_rates_to_base_currency' ) ) {
-						$from_currency  = wps_wgm_get_order_currency( $order_id );
-						$total_discount = wps_mmcsfw_admin_fetch_currency_rates_to_base_currency( $from_currency, $total_discount );
-					}
-
-					$remaining_amount = $amount + $total_discount;
-					$remaining_amount = round( $remaining_amount, 2 );
+				if ( $restore > 0 ) {
+					$balance = (float) get_post_meta( $coupon_id, 'coupon_amount', true );
 					$this->wps_wgm_update_amount_with_context(
 						$coupon_id,
-						$remaining_amount,
-						'cancelled_restore',
+						round( $balance + $restore, 2 ),
+						'refunded' === $new_status ? 'refund_restore' : 'cancelled_restore', // #290: refunds restore too.
 						array(
 							'order_id' => $order_id,
 							'source'   => 'order',
 							'note'     => sprintf( 'Order %s', $new_status ),
 						)
 					);
-					$coupon_used = 'no';
-					wps_wgm_hpos_update_meta_data( $order_id, 'coupon_used', $coupon_used );
-
-				} elseif ( ( 'pending' == $new_status || 'processing' == $new_status || 'on-hold' == $new_status || 'completed' == $new_status ) && 'no' == $coupon_used ) {
-					$amount         = get_post_meta( $coupon_id, 'coupon_amount', true );
-					$total_discount = $order->get_discount_total();
-					if ( wc_prices_include_tax() ) {
-						$total_discount = $total_discount + $order->get_discount_tax();
-					}
-
-					// Multi-currency: the discount is in the order currency; the balance is in base.
-					$wps_mc_discount = wps_wgm_mc_convert(
-						$total_discount,
-						'to_base',
-						'restore',
-						array(
-							'currency'  => wps_wgm_get_order_currency( $order_id ),
-							'order_id'  => $order_id,
-							'coupon_id' => $coupon_id,
-						)
-					);
-					if ( null !== $wps_mc_discount ) {
-						$total_discount = $wps_mc_discount;
-					} elseif ( function_exists( 'wps_mmcsfw_admin_fetch_currency_rates_to_base_currency' ) ) {
-						$from_currency  = wps_wgm_get_order_currency( $order_id );
-						$total_discount = wps_mmcsfw_admin_fetch_currency_rates_to_base_currency( $from_currency, $total_discount );
-					}
-
-					if ( $amount < $total_discount ) {
-						$remaining_amount = 0;
-					} else {
-						$remaining_amount = $amount - $total_discount;
-						$remaining_amount = round( $remaining_amount, 2 );
-					}
-					$this->wps_wgm_update_amount_with_context(
-						$coupon_id,
-						$remaining_amount,
-						'redeemed',
-						array(
-							'order_id' => $order_id,
-							'source'   => 'order',
-							'note'     => sprintf( 'Order reinstated as %s', $new_status ),
-						)
-					);
-					$coupon_used = 'yes';
-					wps_wgm_hpos_update_meta_data( $order_id, 'coupon_used', $coupon_used );
 				}
+				wps_wgm_hpos_update_meta_data( $order_id, $state_key, 'no' );
+
+			} elseif ( in_array( $new_status, $active_statuses, true ) && 'no' === $used ) {
+				// Order reinstated: take this card's amount again (never more than its balance).
+				$balance = (float) get_post_meta( $coupon_id, 'coupon_amount', true );
+				$take    = min( $balance, $this->wps_wgm_order_giftcard_amount_in_base( $order, $item, $coupon_id ) );
+				$this->wps_wgm_update_amount_with_context(
+					$coupon_id,
+					round( $balance - $take, 2 ),
+					'redeemed',
+					array(
+						'order_id' => $order_id,
+						'source'   => 'order',
+						'note'     => sprintf( 'Order reinstated as %s', $new_status ),
+					)
+				);
+				wps_wgm_hpos_update_meta_data( $order_id, $state_key, 'yes' );
 			}
 		}
+	}
+
+	/**
+	 * Amount one gift card covered in an order (its own coupon line), in the store's base currency.
+	 *
+	 * @param WC_Order             $order     Order.
+	 * @param WC_Order_Item_Coupon $item      Coupon line.
+	 * @param int                  $coupon_id Coupon ID.
+	 * @return float
+	 */
+	private function wps_wgm_order_giftcard_amount_in_base( $order, $item, $coupon_id ) {
+		$amount = (float) $item->get_discount();
+		if ( wc_prices_include_tax() ) {
+			$amount += (float) $item->get_discount_tax();
+		}
+
+		// Multi-currency: the discount is in the order currency; the balance is in base.
+		$converted = wps_wgm_mc_convert(
+			$amount,
+			'to_base',
+			'restore',
+			array(
+				'currency'  => wps_wgm_get_order_currency( $order ),
+				'order_id'  => $order->get_id(),
+				'coupon_id' => $coupon_id,
+			)
+		);
+		if ( null !== $converted ) {
+			$amount = (float) $converted;
+		} elseif ( function_exists( 'wps_mmcsfw_admin_fetch_currency_rates_to_base_currency' ) ) {
+			$amount = (float) wps_mmcsfw_admin_fetch_currency_rates_to_base_currency( wps_wgm_get_order_currency( $order ), $amount );
+		}
+		return max( 0, round( $amount, 4 ) );
 	}
 
 	/**
@@ -3545,14 +3548,33 @@ class Woocommerce_Gift_Cards_Lite_Public {
 				return;
 			}
 
-			foreach ( $order->get_items() as $item_id => $item ) {
-				$giftcoupon = wps_wgm_hpos_get_meta_data( $order_id, "$order_id#$item_id", true );
-				if ( isset( $giftcoupon ) && ! empty( $giftcoupon ) ) {
-					foreach ( $giftcoupon as $key => $value ) {
-						$coupon_data = new WC_Coupon( $value );
-						$coupon_id   = $coupon_data->get_id();
-						update_post_meta( $coupon_id, '_wps_giftcard_enabled', 'no' );
+			// Label the transaction log rows written when the cards are disabled (#295).
+			$wps_wgm_tx = class_exists( 'Wps_Wgm_Transactions' );
+			if ( $wps_wgm_tx ) {
+				Wps_Wgm_Transactions::set_context(
+					'disabled',
+					array(
+						'order_id' => $order_id,
+						'source'   => 'order',
+						/* translators: %s: order status. */
+						'note'     => sprintf( 'Purchase order %s: gift card disabled', $order->get_status() ),
+					)
+				);
+			}
+			try {
+				foreach ( $order->get_items() as $item_id => $item ) {
+					$giftcoupon = wps_wgm_hpos_get_meta_data( $order_id, "$order_id#$item_id", true );
+					if ( isset( $giftcoupon ) && ! empty( $giftcoupon ) ) {
+						foreach ( $giftcoupon as $key => $value ) {
+							$coupon_data = new WC_Coupon( $value );
+							$coupon_id   = $coupon_data->get_id();
+							update_post_meta( $coupon_id, '_wps_giftcard_enabled', 'no' );
+						}
 					}
+				}
+			} finally {
+				if ( $wps_wgm_tx ) {
+					Wps_Wgm_Transactions::clear_context();
 				}
 			}
 		}
