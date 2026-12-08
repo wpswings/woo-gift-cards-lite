@@ -392,6 +392,9 @@ $dashboard_top_notice = apply_filters( 'wps_uwgc_dashboard_top_notice', $dashboa
 								<div class="wps_wgm_sidebar_card">
 									<h3><?php esc_html_e( 'Need help with this plugin?', 'woo-gift-cards-lite' ); ?></h3>
 									<div class="wps_wgm_sidebar_links">
+										<?php if ( class_exists( 'Wps_Wgm_Setup_Wizard' ) && current_user_can( 'manage_options' ) ) : ?>
+											<a class="wps_wgm_sidebar_link wps_wgm_sidebar_link_wizard" href="<?php echo esc_url( Wps_Wgm_Setup_Wizard::wizard_url() ); ?>"><?php esc_html_e( 'Run Setup Wizard', 'woo-gift-cards-lite' ); ?></a>
+										<?php endif; ?>
 										<a class="wps_wgm_sidebar_link" href="<?php echo esc_url( $help_links[0]['url'] ); ?>" target="_blank"><?php echo esc_html( $help_links[0]['label'] ); ?></a>
 										<a class="wps_wgm_sidebar_link" href="<?php echo esc_url( $help_links[1]['url'] ); ?>" target="_blank"><?php echo esc_html( $help_links[1]['label'] ); ?></a>
 										<a class="wps_wgm_sidebar_link" href="<?php echo esc_url( $help_links[2]['url'] ); ?>" target="_blank"><?php echo esc_html__( 'Support', 'woo-gift-cards-lite' ); ?></a>

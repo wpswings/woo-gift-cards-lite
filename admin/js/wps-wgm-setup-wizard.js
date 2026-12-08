@@ -30,6 +30,20 @@
 			$( this ).closest( '.wps-wgm-sw-template-card' ).addClass( 'wps-wgm-sw-template-selected' );
 		} );
 
+		// Skip Setup: confirm first.
+		$( '.wps-wgm-sw-skip-wizard' ).on( 'click', function ( e ) {
+			var message = $( this ).data( 'confirm' );
+			if ( message && ! window.confirm( message ) ) {
+				e.preventDefault();
+			}
+		} );
+
+		// Master Enable off: warn on step 0 and change the last step's heading.
+		var $hero = $( '.wps-wgm-sw-hero' );
+		$hero.data( 'title', $hero.find( 'h2' ).text() ).data( 'text', $hero.find( 'p' ).text() );
+		$( '#wps_wgm_sw_plugin_enable' ).on( 'change', updateEnabledState );
+		updateEnabledState();
+
 		// Product step: show the price fields of the chosen pricing type.
 		$( document ).on( 'change', 'input[name="product[pricing]"]', togglePricingFields );
 		togglePricingFields();
@@ -55,6 +69,19 @@
 	function toggleDependents() {
 		var $toggle = $( this );
 		$( $toggle.data( 'wps-wgm-sw-toggles' ) ).toggle( $toggle.is( ':checked' ) );
+	}
+
+	/**
+	 * Gift cards switched off: show the warning and use the "settings ready" heading.
+	 */
+	function updateEnabledState() {
+		var enabled = $( '#wps_wgm_sw_plugin_enable' ).is( ':checked' );
+		var $hero   = $( '.wps-wgm-sw-hero' );
+
+		$( '#wps-wgm-sw-disabled-warning' ).prop( 'hidden', enabled );
+		$hero.toggleClass( 'is-disabled', ! enabled );
+		$hero.find( 'h2' ).text( enabled ? $hero.data( 'title' ) : $hero.data( 'hero-disabled-title' ) );
+		$hero.find( 'p' ).text( enabled ? $hero.data( 'text' ) : $hero.data( 'hero-disabled-text' ) );
 	}
 
 	/**
