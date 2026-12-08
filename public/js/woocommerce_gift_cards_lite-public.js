@@ -608,18 +608,33 @@
 jQuery(document).ready(function () {
 
 	jQuery('#wps_wgm_send_giftcard1').prop('checked', true)
-	
-	jQuery('#wps_wgm_price_preview').append(jQuery('#wps_wgm_price').val());
+
+	/**
+	 * Amount for the gift card preview. For a dropdown, use the number the shopper sees in the
+	 * selected option (already converted by a currency switcher), not the option value, which is
+	 * the base-currency amount. The currency symbol is printed around the preview already.
+	 */
+	function wpsWgmPreviewAmount( $field ) {
+		$field = $field && $field.length ? $field : jQuery('#wps_wgm_price');
+		if ( $field.is('select') ) {
+			var text  = jQuery.trim( $field.find('option:selected').text() );
+			var match = text.match( /\d[\d.,\s\u00a0']*\d|\d/ );
+			return match ? jQuery.trim( match[0] ) : $field.val();
+		}
+		return $field.val();
+	}
+
+	jQuery('#wps_wgm_price_preview').text( wpsWgmPreviewAmount() );
 
 	jQuery("#wps_wgm_price").keyup(function () {
-		jQuery('#wps_wgm_price_preview').html(jQuery('#wps_wgm_price').val());
+		jQuery('#wps_wgm_price_preview').text( wpsWgmPreviewAmount( jQuery(this) ) );
 	});
 
 	jQuery(document).on('click','.wps_uwgc_price_button', function(){
-		jQuery('#wps_wgm_price_preview').html(jQuery('.wps_wgm_price').val());
+		jQuery('#wps_wgm_price_preview').text( wpsWgmPreviewAmount( jQuery('.wps_wgm_price') ) );
 	})
 	jQuery(document).on('change', '#wps_wgm_price', function () {
-		jQuery('#wps_wgm_price_preview').html(jQuery('#wps_wgm_price').val());
+		jQuery('#wps_wgm_price_preview').text( wpsWgmPreviewAmount( jQuery(this) ) );
 	});
 	jQuery("#wps_wgm_from_name").keyup(function () {
 		jQuery("#wps_from_preview").text( jQuery('#wps_wgm_from_name').val());

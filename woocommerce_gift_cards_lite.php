@@ -680,6 +680,21 @@ if ( $activated ) {
 		return $meta_value;
 	}
 
+	if ( ! function_exists( 'wps_wgm_get_order_currency' ) ) {
+		/**
+		 * Currency an order was placed in. Uses WC_Order::get_currency(), because reading the
+		 * internal "_order_currency" key as meta triggers a WooCommerce notice with HPOS.
+		 *
+		 * @since 3.3.0
+		 * @param int|WC_Order $order Order or order id.
+		 * @return string
+		 */
+		function wps_wgm_get_order_currency( $order ) {
+			$order = $order instanceof WC_Order ? $order : wc_get_order( $order );
+			return $order ? (string) $order->get_currency() : '';
+		}
+	}
+
 	/**
 	 * This function is used to update meta data.
 	 *

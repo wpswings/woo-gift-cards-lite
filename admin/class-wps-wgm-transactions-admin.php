@@ -114,6 +114,7 @@ class Wps_Wgm_Transactions_Admin {
 		);
 		?>
 		<div class="wrap">
+			<style>.wps-wgm-transactions-table .column-coupon_code code, .column-coupon_code code { white-space: nowrap; }</style>
 			<h1 class="wp-heading-inline"><?php esc_html_e( 'Gift Card Transactions', 'woo-gift-cards-lite' ); ?></h1>
 			<a href="<?php echo esc_url( $export_url ); ?>" class="page-title-action"><?php esc_html_e( 'Export CSV', 'woo-gift-cards-lite' ); ?></a>
 			<hr class="wp-header-end">
