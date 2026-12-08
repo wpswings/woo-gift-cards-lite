@@ -583,9 +583,8 @@ class Wps_Wgm_Transactions {
 		}
 
 		if ( null === $amount ) {
-			/* translators: %s: currency code, e.g. USD. */
 			return array(
-				'note' => sprintf( __( 'Order currency: %s', 'woo-gift-cards-lite' ), $currency ),
+				'note' => sprintf( 'Order currency: %s', $currency ), // Stored in English; translated by display_note().
 				'meta' => array( 'order_currency' => $currency ),
 			);
 		}
@@ -595,8 +594,7 @@ class Wps_Wgm_Transactions {
 		$display = $symbol . number_format( $amount, wc_get_price_decimals(), wc_get_price_decimal_separator(), wc_get_price_thousand_separator() );
 
 		return array(
-			/* translators: 1: currency code, 2: amount with symbol, e.g. $45.00. */
-			'note' => sprintf( __( 'Paid in %1$s: %2$s', 'woo-gift-cards-lite' ), $currency, $display ),
+			'note' => sprintf( 'Paid in %1$s: %2$s', $currency, $display ), // Stored in English; translated by display_note().
 			'meta' => array(
 				'order_currency' => $currency,
 				'order_amount'   => round( $amount, 4 ),
@@ -1194,8 +1192,11 @@ class Wps_Wgm_Transactions {
 			$values   = array_merge( $values, $codes );
 		}
 		if ( ! empty( $filters['code'] ) ) {
-			$where[]  = 'coupon_code LIKE %s';
-			$values[] = '%' . $wpdb->esc_like( wc_format_coupon_code( $filters['code'] ) ) . '%';
+			// Match the code stored on the row, or the card's current code (renamed cards keep their history).
+			$like     = '%' . $wpdb->esc_like( wc_format_coupon_code( $filters['code'] ) ) . '%';
+			$where[]  = "( coupon_code LIKE %s OR coupon_id IN ( SELECT ID FROM {$wpdb->posts} WHERE post_type = 'shop_coupon' AND post_title LIKE %s ) )";
+			$values[] = $like;
+			$values[] = $like;
 		}
 		if ( ! empty( $filters['type'] ) ) {
 			$where[]  = 'type = %s';
@@ -1213,6 +1214,9 @@ class Wps_Wgm_Transactions {
 		if ( ! empty( $filters['order_id'] ) ) {
 			$where[]  = 'order_id = %d';
 			$values[] = absint( $filters['order_id'] );
+		}
+		if ( self::is_reversed_range( $filters ) ) {
+			unset( $filters['date_from'], $filters['date_to'] );
 		}
 		if ( ! empty( $filters['date_from'] ) && strtotime( $filters['date_from'] ) ) {
 			$where[]  = 'created_at >= %s';
@@ -1300,6 +1304,28 @@ class Wps_Wgm_Transactions {
 		}
 		return $dates;
 	}
+	/**
+	 * First log date per gift card, by coupon id (keeps working after a card's code is renamed).
+	 *
+	 * @param int[] $coupon_ids Coupon IDs.
+	 * @return array coupon_id => first created_at (GMT)
+	 */
+	public static function first_dates_by_id( $coupon_ids ) {
+		global $wpdb;
+		$coupon_ids = array_values( array_filter( array_map( 'absint', (array) $coupon_ids ) ) );
+		if ( empty( $coupon_ids ) || ! self::is_ready() ) {
+			return array();
+		}
+		$table = self::table_name();
+		$in    = implode( ', ', array_fill( 0, count( $coupon_ids ), '%d' ) );
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT coupon_id, MIN(created_at) AS first_at FROM {$table} WHERE coupon_id IN ( {$in} ) GROUP BY coupon_id", $coupon_ids ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		$dates = array();
+		foreach ( $rows as $row ) {
+			$dates[ (int) $row->coupon_id ] = $row->first_at;
+		}
+		return $dates;
+	}
+
 
 	/**
 	 * Row date in the store time zone.
@@ -1355,17 +1381,27 @@ class Wps_Wgm_Transactions {
 	public static function export_personal_data( $email_address, $page = 1 ) {
 		global $wpdb;
 
-		$user = get_user_by( 'email', $email_address );
-		if ( ! $user || ! self::is_ready() ) {
+		if ( ! self::is_ready() || ! is_email( $email_address ) ) {
 			return array(
 				'data' => array(),
 				'done' => true,
 			);
 		}
 
-		$limit = 100;
-		$table = self::table_name();
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE user_id = %d ORDER BY id ASC LIMIT %d OFFSET %d", $user->ID, $limit, ( max( 1, (int) $page ) - 1 ) * $limit ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// Rows the person made, plus rows about their orders and their gift cards, whoever wrote
+		// them (an admin, a payment webhook, a guest checkout).
+		list( $where, $values ) = self::personal_data_where( $email_address );
+		if ( ! $where ) {
+			return array(
+				'data' => array(),
+				'done' => true,
+			);
+		}
+
+		$limit  = 100;
+		$table  = self::table_name();
+		$values = array_merge( $values, array( $limit, ( max( 1, (int) $page ) - 1 ) * $limit ) );
+		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE {$where} ORDER BY id ASC LIMIT %d OFFSET %d", $values ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 
 		$data = array();
 		foreach ( $rows as $row ) {
@@ -1398,6 +1434,168 @@ class Wps_Wgm_Transactions {
 			'data' => $data,
 			'done' => count( $rows ) < $limit,
 		);
+	}
+
+	/**
+	 * WHERE clause for a person's rows: made by their account, on their orders (customer or
+	 * billing email, guest orders included) or on their gift cards (bought in their orders, sent to
+	 * their email, or linked to their account as recipient).
+	 *
+	 * @param string $email_address Email.
+	 * @return array{0:string,1:array}
+	 */
+	private static function personal_data_where( $email_address ) {
+		global $wpdb;
+
+		$user  = get_user_by( 'email', $email_address );
+		$parts = array();
+		$vals  = array();
+
+		if ( $user ) {
+			$parts[] = 'user_id = %d';
+			$vals[]  = $user->ID;
+		}
+
+		$order_ids = function_exists( 'wc_get_orders' ) ? wc_get_orders(
+			array(
+				'billing_email' => $email_address,
+				'return'        => 'ids',
+				'limit'         => -1,
+			)
+		) : array();
+		if ( $user && function_exists( 'wc_get_orders' ) ) {
+			$order_ids = array_merge(
+				$order_ids,
+				wc_get_orders(
+					array(
+						'customer_id' => $user->ID,
+						'return'      => 'ids',
+						'limit'       => -1,
+					)
+				)
+			);
+		}
+		$order_ids = array_values( array_unique( array_map( 'absint', $order_ids ) ) );
+
+		$coupon_ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'wps_wgm_giftcard_coupon_mail_to' AND meta_value = %s", $email_address ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( $user ) {
+			$coupon_ids = array_merge( $coupon_ids, $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'wps_wgm_giftcard_coupon_recipient_user_id' AND meta_value = %s", (string) $user->ID ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+		if ( $order_ids ) {
+			$in         = implode( ', ', array_fill( 0, count( $order_ids ), '%s' ) );
+			$coupon_ids = array_merge( $coupon_ids, $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'wps_wgm_giftcard_coupon' AND meta_value IN ( {$in} )", array_map( 'strval', $order_ids ) ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		}
+		$coupon_ids = array_values( array_unique( array_map( 'absint', $coupon_ids ) ) );
+
+		if ( $order_ids ) {
+			$parts[] = 'order_id IN ( ' . implode( ', ', array_fill( 0, count( $order_ids ), '%d' ) ) . ' )';
+			$vals    = array_merge( $vals, $order_ids );
+		}
+		if ( $coupon_ids ) {
+			$parts[] = 'coupon_id IN ( ' . implode( ', ', array_fill( 0, count( $coupon_ids ), '%d' ) ) . ' )';
+			$vals    = array_merge( $vals, $coupon_ids );
+		}
+
+		return array( $parts ? '( ' . implode( ' OR ', $parts ) . ' )' : '', $vals );
+	}
+
+	/**
+	 * Whether a From date after the To date was given.
+	 *
+	 * @param array $filters Filters.
+	 * @return bool
+	 */
+	public static function is_reversed_range( $filters ) {
+		return ! empty( $filters['date_from'] ) && ! empty( $filters['date_to'] )
+			&& strtotime( $filters['date_from'] ) && strtotime( $filters['date_to'] )
+			&& strtotime( $filters['date_from'] ) > strtotime( $filters['date_to'] );
+	}
+
+	/**
+	 * A note as shown in the admin, in the admin's language. Notes are stored in English
+	 * (stable data); each known phrase, separated by " · ", is translated here.
+	 *
+	 * @param string $note Stored note.
+	 * @return string
+	 */
+	public static function display_note( $note ) {
+		$note = (string) $note;
+		if ( '' === $note ) {
+			return '';
+		}
+		$parts = array();
+		foreach ( explode( ' · ', $note ) as $part ) {
+			$parts[] = self::translate_note_part( $part );
+		}
+		return apply_filters( 'wps_wgm_transaction_display_note', implode( ' · ', $parts ), $note );
+	}
+
+	/**
+	 * Translate one stored note phrase.
+	 *
+	 * @param string $part Phrase.
+	 * @return string
+	 */
+	private static function translate_note_part( $part ) {
+		$fixed = array(
+			'Expiry removed'           => __( 'Expiry removed', 'woo-gift-cards-lite' ),
+			'Gift card disabled'       => __( 'Gift card disabled', 'woo-gift-cards-lite' ),
+			'Gift card enabled again'  => __( 'Gift card enabled again', 'woo-gift-cards-lite' ),
+			'ThankYou coupon'          => __( 'ThankYou coupon', 'woo-gift-cards-lite' ),
+			'Bonus gift card'          => __( 'Bonus gift card', 'woo-gift-cards-lite' ),
+		);
+		if ( isset( $fixed[ $part ] ) ) {
+			return $fixed[ $part ];
+		}
+
+		$status = function ( $slug ) {
+			return function_exists( 'wc_get_order_status_name' ) ? wc_get_order_status_name( $slug ) : $slug;
+		};
+		$date   = function ( $ymd ) {
+			$ts = strtotime( $ymd . ' 12:00:00' );
+			return $ts ? date_i18n( get_option( 'date_format', 'Y-m-d' ), $ts ) : $ymd;
+		};
+
+		$patterns = array(
+			'/^Order reinstated as ([a-z0-9_-]+)$/' => function ( $m ) use ( $status ) {
+				/* translators: %s: order status. */
+				return sprintf( __( 'Order reinstated as %s', 'woo-gift-cards-lite' ), $status( $m[1] ) );
+			},
+			'/^Purchase order ([a-z0-9_-]+): gift card disabled$/' => function ( $m ) use ( $status ) {
+				/* translators: %s: order status. */
+				return sprintf( __( 'Purchase order %s: gift card disabled', 'woo-gift-cards-lite' ), $status( $m[1] ) );
+			},
+			'/^Bonus order ([a-z0-9_-]+)$/'         => function ( $m ) use ( $status ) {
+				/* translators: %s: order status. */
+				return sprintf( __( 'Bonus order %s', 'woo-gift-cards-lite' ), $status( $m[1] ) );
+			},
+			'/^Order ([a-z0-9_-]+)$/'               => function ( $m ) use ( $status ) {
+				/* translators: %s: order status, e.g. Cancelled. */
+				return sprintf( __( 'Order %s', 'woo-gift-cards-lite' ), $status( $m[1] ) );
+			},
+			'/^Expired on (\d{4}-\d{2}-\d{2})$/' => function ( $m ) use ( $date ) {
+				/* translators: %s: date. */
+				return sprintf( __( 'Expired on %s', 'woo-gift-cards-lite' ), $date( $m[1] ) );
+			},
+			'/^New expiry: (\d{4}-\d{2}-\d{2})$/' => function ( $m ) use ( $date ) {
+				/* translators: %s: date. */
+				return sprintf( __( 'New expiry: %s', 'woo-gift-cards-lite' ), $date( $m[1] ) );
+			},
+			'/^Paid in ([A-Z]{3}): (.+)$/'          => function ( $m ) {
+				/* translators: 1: currency code, 2: amount, e.g. $45.00. */
+				return sprintf( __( 'Paid in %1$s: %2$s', 'woo-gift-cards-lite' ), $m[1], $m[2] );
+			},
+			'/^Order currency: ([A-Z]{3})$/'        => function ( $m ) {
+				/* translators: %s: currency code. */
+				return sprintf( __( 'Order currency: %s', 'woo-gift-cards-lite' ), $m[1] );
+			},
+		);
+		foreach ( $patterns as $regex => $callback ) {
+			if ( preg_match( $regex, $part, $m ) ) {
+				return $callback( $m );
+			}
+		}
+		return $part;
 	}
 
 	/**

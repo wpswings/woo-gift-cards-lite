@@ -134,8 +134,18 @@ $wps_wgm_sorts   = array(
 			$wps_wgm_is_sent = 'sent' === $wps_wgm_card['type'];
 			$wps_wgm_party   = $wps_wgm_is_sent ? $wps_wgm_card['mail_to'] : $wps_wgm_card['from'];
 			$wps_wgm_percent = $wps_wgm_card['original'] > 0 ? max( 0, min( 100, round( $wps_wgm_card['balance'] / $wps_wgm_card['original'] * 100 ) ) ) : 0;
-			$wps_wgm_uses    = count( $wps_wgm_card['history'] );
 			$wps_wgm_entries = isset( $wps_wgm_card['transactions'] ) ? $wps_wgm_card['transactions'] : $wps_wgm_card['history'];
+			// "Used X times" = the redemptions listed in the usage history below (#299).
+			$wps_wgm_uses = isset( $wps_wgm_card['transactions'] )
+				? count(
+					array_filter(
+						$wps_wgm_entries,
+						function ( $entry ) {
+							return isset( $entry['type'] ) && 'redeemed' === $entry['type'];
+						}
+					)
+				)
+				: count( $wps_wgm_card['history'] );
 			$wps_wgm_search  = array( $wps_wgm_card['code'], $wps_wgm_card['from'], $wps_wgm_card['mail_to'] );
 			if ( $wps_wgm_card['order'] ) {
 				$wps_wgm_search[] = '#' . $wps_wgm_card['order']->get_order_number();

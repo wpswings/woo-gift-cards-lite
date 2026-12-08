@@ -136,6 +136,29 @@ class Wps_Wgm_Transactions_List extends WP_List_Table {
 				<input type="hidden" name="coupon_id" value="<?php echo esc_attr( $f['coupon_id'] ); ?>" />
 			<?php endif; ?>
 			<?php submit_button( __( 'Filter', 'woo-gift-cards-lite' ), '', 'filter_action', false ); ?>
+			<span class="wps-wgm-tx-date-error" role="alert" style="display:none;color:#b32d2e;margin-left:6px;"><?php esc_html_e( 'The From date must be on or before the To date.', 'woo-gift-cards-lite' ); ?></span>
+			<script>
+			( function () {
+				var from = document.getElementById( 'wps-wgm-tx-from' ), to = document.getElementById( 'wps-wgm-tx-to' );
+				if ( ! from || ! to ) { return; }
+				var error = from.parentNode.querySelector( '.wps-wgm-tx-date-error' );
+				function sync() {
+					to.min   = from.value || '';
+					from.max = to.value || '';
+					var bad  = from.value && to.value && from.value > to.value;
+					error.style.display = bad ? 'inline' : 'none';
+					from.setAttribute( 'aria-invalid', bad ? 'true' : 'false' );
+					to.setAttribute( 'aria-invalid', bad ? 'true' : 'false' );
+					return ! bad;
+				}
+				from.addEventListener( 'change', sync );
+				to.addEventListener( 'change', sync );
+				from.form.addEventListener( 'submit', function ( e ) {
+					if ( ! sync() ) { e.preventDefault(); to.focus(); }
+				} );
+				sync();
+			} )();
+			</script>
 			<?php if ( ! empty( $f ) ) : ?>
 				<a class="button-link" href="<?php echo esc_url( Wps_Wgm_Transactions_Admin::page_url() ); ?>"><?php esc_html_e( 'Reset', 'woo-gift-cards-lite' ); ?></a>
 			<?php endif; ?>
@@ -171,7 +194,7 @@ class Wps_Wgm_Transactions_List extends WP_List_Table {
 			case 'source':
 				return esc_html( Wps_Wgm_Transactions::label( $item->source, 'source' ) );
 			case 'note':
-				return esc_html( (string) $item->note );
+				return esc_html( Wps_Wgm_Transactions::display_note( (string) $item->note ) );
 		}
 		return '';
 	}

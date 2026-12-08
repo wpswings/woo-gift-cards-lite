@@ -294,7 +294,7 @@ class Wps_Wgm_My_Gift_Cards {
 		}
 
 		$history      = $this->wps_wgm_get_usage_history( wp_list_pluck( $cards, 'code' ), $user_id );
-		$transactions = $this->wps_wgm_get_transaction_history( wp_list_pluck( $cards, 'code' ), $user_id, $history );
+		$transactions = $this->wps_wgm_get_transaction_history( wp_list_pluck( $cards, 'code' ), $user_id, $history, wp_list_pluck( $cards, 'id', 'code' ) );
 		foreach ( $cards as &$card ) {
 			$key                  = strtolower( $card['code'] );
 			$card['history']      = isset( $history[ $key ] ) ? $history[ $key ] : array();
@@ -457,15 +457,30 @@ class Wps_Wgm_My_Gift_Cards {
 	 * @return array Entries keyed by lowercase code, newest first. Each has date, amount (positive),
 	 *               sign ('+' or '-'), label, currency, order_number and order_url.
 	 */
-	public function wps_wgm_get_transaction_history( $codes, $user_id, $history ) {
+	public function wps_wgm_get_transaction_history( $codes, $user_id, $history, $coupon_ids = array() ) {
 		$result = array();
 		$codes  = array_values( array_unique( array_filter( array_map( 'wc_format_coupon_code', $codes ) ) ) );
 		if ( empty( $codes ) ) {
 			return $result;
 		}
 
+		// Look cards up by id when known, so a renamed card keeps its whole history (#296).
+		$id_to_key = array();
+		foreach ( (array) $coupon_ids as $code => $id ) {
+			if ( $id ) {
+				$id_to_key[ (int) $id ] = strtolower( wc_format_coupon_code( $code ) );
+			}
+		}
+
 		$has_log = class_exists( 'Wps_Wgm_Transactions' ) && Wps_Wgm_Transactions::is_ready();
-		$first   = $has_log ? Wps_Wgm_Transactions::first_dates( $codes ) : array();
+		$first   = array();
+		if ( $has_log && $id_to_key ) {
+			foreach ( Wps_Wgm_Transactions::first_dates_by_id( array_keys( $id_to_key ) ) as $id => $date ) {
+				$first[ $id_to_key[ $id ] ] = $date;
+			}
+		} elseif ( $has_log ) {
+			$first = Wps_Wgm_Transactions::first_dates( $codes );
+		}
 		$label   = $has_log ? Wps_Wgm_Transactions::label( 'redeemed' ) : __( 'Redeemed', 'woo-gift-cards-lite' );
 
 		// Order-based uses from before the card's first log row.
@@ -477,16 +492,19 @@ class Wps_Wgm_My_Gift_Cards {
 				}
 				$use['sign']      = '-';
 				$use['label']     = $label;
+				$use['type']      = 'redeemed';
 				$result[ $key ][] = $use;
 			}
 		}
 
 		if ( $has_log && ! empty( $first ) ) {
 			$rows   = Wps_Wgm_Transactions::query(
-				array(
-					'codes'         => $codes,
-					'exclude_types' => array( 'opening_balance', 'issued' ),
-					'per_page'      => 0,
+				array_merge(
+					$id_to_key ? array( 'coupon_ids' => array_keys( $id_to_key ) ) : array( 'codes' => $codes ),
+					array(
+						'exclude_types' => array( 'opening_balance', 'issued' ),
+						'per_page'      => 0,
+					)
 				)
 			);
 			$orders = array();
@@ -506,7 +524,9 @@ class Wps_Wgm_My_Gift_Cards {
 						$order_url    = $order->get_view_order_url();
 					}
 				}
-				$result[ strtolower( $row->coupon_code ) ][] = array(
+				$key              = isset( $id_to_key[ (int) $row->coupon_id ] ) ? $id_to_key[ (int) $row->coupon_id ] : strtolower( $row->coupon_code );
+				$result[ $key ][] = array(
+					'type'         => $row->type,
 					'date'         => Wps_Wgm_Transactions::row_date( $row ),
 					'amount'       => abs( (float) $row->amount_change ),
 					'sign'         => (float) $row->amount_change > 0 ? '+' : '-',
