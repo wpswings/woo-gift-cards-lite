@@ -82,6 +82,21 @@ class Wps_Wgm_Transactions {
 	private static $expiry_before = array();
 
 	/**
+	 * Coupon edit screen: balance changes held back while an expired card is being saved,
+	 * so a "reactivated" row can be written before them (see after_admin_coupon_save()).
+	 *
+	 * @var array coupon_id => list of row args
+	 */
+	private static $deferred = array();
+
+	/**
+	 * Coupon edit screen: cards whose last row was "expired" when the save started.
+	 *
+	 * @var array coupon_id => true
+	 */
+	private static $was_expired = array();
+
+	/**
 	 * Whether the table exists at the current schema version (cached per request).
 	 *
 	 * @var bool|null
@@ -108,6 +123,15 @@ class Wps_Wgm_Transactions {
 		// Balance listener: snapshot the old value, then log the change.
 		add_filter( 'update_post_metadata', array( __CLASS__, 'snapshot_balance' ), PHP_INT_MAX, 5 );
 		add_action( 'updated_post_meta', array( __CLASS__, 'balance_updated' ), 10, 4 );
+
+		// Expiry date changed anywhere (REST API, imports, Pro expiry-extension product, code).
+		add_action( 'added_post_meta', array( __CLASS__, 'expiry_changed' ), 10, 4 );
+		add_action( 'updated_post_meta', array( __CLASS__, 'expiry_changed' ), 10, 4 );
+		add_action( 'deleted_post_meta', array( __CLASS__, 'expiry_changed' ), 10, 4 );
+
+		// Card disabled / enabled again (purchase order refunded or cancelled, admin, AI assistant).
+		add_action( 'added_post_meta', array( __CLASS__, 'enabled_changed' ), 10, 4 );
+		add_action( 'updated_post_meta', array( __CLASS__, 'enabled_changed' ), 10, 4 );
 
 		// Admin edits on the coupon screen. WooCommerce saves the coupon at priority 10.
 		add_action( 'woocommerce_process_shop_coupon_meta', array( __CLASS__, 'before_admin_coupon_save' ), 1 );
@@ -262,6 +286,7 @@ class Wps_Wgm_Transactions {
 				'recharge'          => __( 'Recharge', 'woo-gift-cards-lite' ),
 				'expired'           => __( 'Expired', 'woo-gift-cards-lite' ),
 				'reactivated'       => __( 'Reactivated', 'woo-gift-cards-lite' ),
+				'disabled'          => __( 'Disabled', 'woo-gift-cards-lite' ),
 				'adjustment'        => __( 'Adjustment', 'woo-gift-cards-lite' ),
 			)
 		);
@@ -458,6 +483,18 @@ class Wps_Wgm_Transactions {
 		// The first row for a card that existed before the log carries its starting balance.
 		if ( ! in_array( $type, array( 'issued', 'opening_balance' ), true ) && ! self::has_rows( $coupon_id ) ) {
 			self::insert_opening_balance( $coupon_id, $before );
+		}
+
+		// Coupon edit screen on an expired card: hold the row until the save is finished.
+		if ( isset( self::$was_expired[ $coupon_id ] ) && ! in_array( $type, array( 'expired', 'reactivated' ), true ) && empty( $args['_flush'] ) ) {
+			self::$deferred[ $coupon_id ][] = $args;
+			return true;
+		}
+
+		// A change to a card whose last row is "expired" while the card is valid again
+		// (expiry extended outside the coupon screen): log the reactivation first.
+		if ( ! in_array( $type, array( 'issued', 'opening_balance', 'expired', 'reactivated', 'disabled' ), true ) ) {
+			self::maybe_log_reactivation( $coupon_id, $before, ! empty( $args['source'] ) ? $args['source'] : '' );
 		}
 
 		$code = isset( $args['coupon_code'] ) ? $args['coupon_code'] : get_the_title( $coupon_id );
@@ -759,6 +796,10 @@ class Wps_Wgm_Transactions {
 			return;
 		}
 		self::$expiry_before[ $post_id ] = (int) get_post_meta( $post_id, 'date_expires', true );
+		$last = self::get_last_row( $post_id );
+		if ( $last && 'expired' === $last->type ) {
+			self::$was_expired[ $post_id ] = true;
+		}
 		self::set_context(
 			'admin_edit',
 			array(
@@ -781,29 +822,192 @@ class Wps_Wgm_Transactions {
 		self::clear_context();
 		unset( self::$expiry_before[ $post_id ] );
 
-		global $wpdb;
-		$suppress = $wpdb->suppress_errors( true );
-		$last     = self::get_last_row( $post_id );
-		$wpdb->suppress_errors( $suppress );
-		if ( ! $last || 'expired' !== $last->type ) {
-			return;
-		}
+		$was_expired = isset( self::$was_expired[ $post_id ] );
+		$deferred    = isset( self::$deferred[ $post_id ] ) ? self::$deferred[ $post_id ] : array();
+		unset( self::$was_expired[ $post_id ], self::$deferred[ $post_id ] );
 
 		clean_post_cache( $post_id );
-		$expiry  = (int) get_post_meta( $post_id, 'date_expires', true );
-		$balance = (float) self::read_balance( $post_id );
-		if ( ( 0 === $expiry || $expiry > time() ) && $balance > 0 ) {
-			self::log(
-				array(
-					'coupon_id'      => $post_id,
-					'type'           => 'reactivated',
-					'balance_before' => 0,
-					'balance_after'  => $balance,
-					'source'         => 'admin',
-					'note'           => $expiry ? sprintf( 'New expiry: %s', gmdate( 'Y-m-d', $expiry ) ) : 'Expiry removed',
-				)
-			);
+		if ( $was_expired && self::is_valid_now( $post_id ) ) {
+			// Balance the card had before this save's changes.
+			$balance = $deferred ? (float) $deferred[0]['balance_before'] : (float) self::read_balance( $post_id );
+			if ( $balance > 0 ) {
+				self::log( self::reactivation_args( $post_id, $balance, 'admin' ) );
+			}
 		}
+
+		// Then the changes made in this save, in order.
+		foreach ( $deferred as $args ) {
+			$args['_flush'] = true;
+			self::write_row( $args );
+		}
+	}
+
+	/**
+	 * Whether a card can be used now: not expired, not disabled.
+	 *
+	 * @param int $coupon_id Coupon ID.
+	 * @return bool
+	 */
+	private static function is_valid_now( $coupon_id ) {
+		global $wpdb;
+		$expiry = (int) $wpdb->get_var( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = 'date_expires' LIMIT 1", $coupon_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$off    = 'no' === $wpdb->get_var( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = '_wps_giftcard_enabled' LIMIT 1", $coupon_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return ! $off && ( 0 === $expiry || $expiry > time() );
+	}
+
+	/**
+	 * Row for a reactivation (0 → balance).
+	 *
+	 * @param int    $coupon_id Coupon ID.
+	 * @param float  $balance   Balance owed again.
+	 * @param string $source    Source.
+	 * @return array
+	 */
+	private static function reactivation_args( $coupon_id, $balance, $source = '' ) {
+		global $wpdb;
+		$expiry = (int) $wpdb->get_var( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = 'date_expires' LIMIT 1", $coupon_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$args   = array(
+			'coupon_id'      => $coupon_id,
+			'type'           => 'reactivated',
+			'balance_before' => 0,
+			'balance_after'  => $balance,
+			'note'           => $expiry ? sprintf( 'New expiry: %s', gmdate( 'Y-m-d', $expiry ) ) : 'Expiry removed',
+		);
+		if ( $source ) {
+			$args['source'] = $source;
+		}
+		return $args;
+	}
+
+	/**
+	 * If the card's last row is "expired" but the card is valid again, log the reactivation.
+	 *
+	 * @param int        $coupon_id Coupon ID.
+	 * @param float|null $balance   Balance owed again (defaults to the stored balance).
+	 * @param string     $source    Source.
+	 * @return void
+	 */
+	private static function maybe_log_reactivation( $coupon_id, $balance = null, $source = '' ) {
+		if ( isset( self::$was_expired[ $coupon_id ] ) ) {
+			return; // The coupon edit screen handles it when the save is finished.
+		}
+		$last = self::get_last_row( $coupon_id );
+		if ( ! $last || 'expired' !== $last->type || ! self::is_valid_now( $coupon_id ) ) {
+			return;
+		}
+		$balance = null === $balance ? (float) self::read_balance( $coupon_id ) : (float) $balance;
+		if ( $balance > 0 ) {
+			self::write_row( self::reactivation_args( $coupon_id, $balance, $source ) );
+		}
+	}
+
+	/**
+	 * Expiry date of a gift card changed outside the coupon screen: log a reactivation when an
+	 * expired card becomes valid again (REST API, import, Pro expiry-extension product, code).
+	 *
+	 * @param int    $meta_id   Meta ID(s).
+	 * @param int    $object_id Post ID.
+	 * @param string $meta_key  Meta key.
+	 * @param mixed  $value     Meta value.
+	 * @return void
+	 */
+	public static function expiry_changed( $meta_id, $object_id, $meta_key, $value ) {
+		if ( 'date_expires' !== $meta_key || ! self::is_ready() || isset( self::$expiry_before[ $object_id ] ) ) {
+			return;
+		}
+		if ( 'shop_coupon' !== get_post_type( $object_id ) || ! self::is_gift_card( $object_id ) ) {
+			return;
+		}
+		try {
+			self::maybe_log_reactivation( $object_id );
+		} catch ( Throwable $e ) {
+			return;
+		}
+	}
+
+	/**
+	 * A gift card was disabled (for example its purchase order was refunded or cancelled) or
+	 * enabled again: log it, so the history and the liability show the value is (not) usable.
+	 *
+	 * @param int    $meta_id   Meta ID(s).
+	 * @param int    $object_id Post ID.
+	 * @param string $meta_key  Meta key.
+	 * @param mixed  $value     Meta value.
+	 * @return void
+	 */
+	public static function enabled_changed( $meta_id, $object_id, $meta_key, $value ) {
+		if ( '_wps_giftcard_enabled' !== $meta_key || ! self::is_ready() ) {
+			return;
+		}
+		if ( 'shop_coupon' !== get_post_type( $object_id ) || ! self::is_gift_card( $object_id ) ) {
+			return;
+		}
+		try {
+			$last    = self::get_last_row( $object_id );
+			$balance = (float) self::read_balance( $object_id );
+			$context = self::get_context( $object_id );
+			unset( $context['coupon_id'], $context['type'] );
+
+			if ( 'no' === $value ) {
+				if ( $balance <= 0 || ( $last && in_array( $last->type, array( 'disabled', 'expired' ), true ) ) ) {
+					return;
+				}
+				self::log(
+					array_merge(
+						array( 'note' => 'Gift card disabled' ),
+						$context,
+						array(
+							'coupon_id'      => $object_id,
+							'type'           => 'disabled',
+							'balance_before' => $balance,
+							'balance_after'  => 0,
+						)
+					)
+				);
+			} elseif ( $last && 'disabled' === $last->type && $balance > 0 && self::is_valid_now( $object_id ) ) {
+				self::log(
+					array_merge(
+						$context,
+						array(
+							'coupon_id'      => $object_id,
+							'type'           => 'reactivated',
+							'balance_before' => 0,
+							'balance_after'  => $balance,
+							'note'           => 'Gift card enabled again',
+						)
+					)
+				);
+			}
+		} catch ( Throwable $e ) {
+			return;
+		}
+	}
+
+	/**
+	 * Net amount taken from a gift card by an order, from the log: redemptions minus restores.
+	 * Null when the log has no redemption of this card for this order.
+	 *
+	 * @param int $coupon_id Coupon ID.
+	 * @param int $order_id  Order ID.
+	 * @return float|null
+	 */
+	public static function net_deducted( $coupon_id, $order_id ) {
+		global $wpdb;
+		if ( ! self::is_ready() ) {
+			return null;
+		}
+		$table = self::table_name();
+		$row   = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				"SELECT SUM( CASE WHEN type = 'redeemed' THEN 1 ELSE 0 END ) AS redemptions, SUM( amount_change ) AS net FROM {$table} WHERE coupon_id = %d AND order_id = %d AND type IN ( 'redeemed', 'cancelled_restore', 'refund_restore' )", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$coupon_id,
+				$order_id
+			)
+		);
+		if ( ! $row || ! (int) $row->redemptions ) {
+			return null;
+		}
+		return max( 0, round( -1 * (float) $row->net, 4 ) );
 	}
 
 	/*
@@ -870,7 +1074,8 @@ class Wps_Wgm_Transactions {
 				AND e.meta_value <> '' AND CAST( e.meta_value AS UNSIGNED ) BETWEEN 1 AND %d
 				AND CAST( a.meta_value AS DECIMAL(19,4) ) > 0
 				AND EXISTS ( SELECT 1 FROM {$wpdb->postmeta} g WHERE g.post_id = p.ID AND g.meta_key IN ( {$in} ) AND g.meta_value <> '' )
-				AND COALESCE( ( SELECT t.type FROM {$table} t WHERE t.coupon_id = p.ID ORDER BY t.id DESC LIMIT 1 ), '' ) <> 'expired'
+				AND COALESCE( ( SELECT t.type FROM {$table} t WHERE t.coupon_id = p.ID ORDER BY t.id DESC LIMIT 1 ), '' ) NOT IN ( 'expired', 'disabled' )
+				AND NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} d WHERE d.post_id = p.ID AND d.meta_key = '_wps_giftcard_enabled' AND d.meta_value = 'no' )
 				ORDER BY p.ID ASC
 				LIMIT %d",
 				array_merge( array( time() ), $keys, array( $limit ) )
