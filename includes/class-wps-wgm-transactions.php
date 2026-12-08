@@ -481,6 +481,16 @@ class Wps_Wgm_Transactions {
 			'created_at'     => ! empty( $args['created_at'] ) ? $args['created_at'] : current_time( 'mysql', true ),
 		);
 
+		// Order paid in another currency: say so, so the row can be matched to the order.
+		if ( $row['order_id'] ) {
+			$order_currency = self::order_currency_details( $row['order_id'], $row['coupon_code'], $type );
+			if ( $order_currency ) {
+				$row['note'] = trim( $row['note'] . ( '' !== $row['note'] ? ' · ' : '' ) . $order_currency['note'] );
+				$meta_arr    = $meta ? json_decode( $meta, true ) : array();
+				$row['meta'] = wp_json_encode( array_merge( is_array( $meta_arr ) ? $meta_arr : array(), $order_currency['meta'] ) );
+			}
+		}
+
 		$row = apply_filters( 'wps_wgm_transaction_row', $row, $args );
 		if ( empty( $row ) ) {
 			return false;
@@ -502,6 +512,59 @@ class Wps_Wgm_Transactions {
 		do_action( 'wps_wgm_transaction_logged', $row['id'], $row );
 
 		return $row['id'];
+	}
+
+	/**
+	 * When an order was placed in a currency other than the store's base currency, the note for
+	 * its log row: "Paid in USD: $45.00" for a redemption or restore (the gift card's discount in
+	 * that order), otherwise "Order currency: USD". Balances themselves stay in the base currency.
+	 *
+	 * @param int    $order_id Order id.
+	 * @param string $code     Gift card code.
+	 * @param string $type     Row type.
+	 * @return array|null { note, meta }
+	 */
+	private static function order_currency_details( $order_id, $code, $type ) {
+		$order = function_exists( 'wc_get_order' ) ? wc_get_order( $order_id ) : false;
+		if ( ! $order || ! is_callable( array( $order, 'get_currency' ) ) ) {
+			return null;
+		}
+		$currency = strtoupper( (string) $order->get_currency() );
+		$base     = strtoupper( (string) get_option( 'woocommerce_currency', '' ) );
+		if ( '' === $currency || $currency === $base ) {
+			return null;
+		}
+
+		$amount = null;
+		if ( in_array( $type, array( 'redeemed', 'cancelled_restore', 'refund_restore' ), true ) ) {
+			foreach ( $order->get_items( 'coupon' ) as $item ) {
+				if ( wc_format_coupon_code( $item->get_code() ) === wc_format_coupon_code( $code ) ) {
+					$amount = (float) $item->get_discount() + ( wc_prices_include_tax() ? (float) $item->get_discount_tax() : 0.0 );
+					break;
+				}
+			}
+		}
+
+		if ( null === $amount ) {
+			/* translators: %s: currency code, e.g. USD. */
+			return array(
+				'note' => sprintf( __( 'Order currency: %s', 'woo-gift-cards-lite' ), $currency ),
+				'meta' => array( 'order_currency' => $currency ),
+			);
+		}
+
+		$symbols = get_woocommerce_currency_symbols();
+		$symbol  = isset( $symbols[ $currency ] ) ? html_entity_decode( $symbols[ $currency ], ENT_QUOTES, 'UTF-8' ) : $currency . ' ';
+		$display = $symbol . number_format( $amount, wc_get_price_decimals(), wc_get_price_decimal_separator(), wc_get_price_thousand_separator() );
+
+		return array(
+			/* translators: 1: currency code, 2: amount with symbol, e.g. $45.00. */
+			'note' => sprintf( __( 'Paid in %1$s: %2$s', 'woo-gift-cards-lite' ), $currency, $display ),
+			'meta' => array(
+				'order_currency' => $currency,
+				'order_amount'   => round( $amount, 4 ),
+			),
+		);
 	}
 
 	/**

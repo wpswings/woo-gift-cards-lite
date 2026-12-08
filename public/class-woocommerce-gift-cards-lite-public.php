@@ -2118,7 +2118,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 							'to_base',
 							'redeem',
 							array(
-								'currency'  => wps_wgm_hpos_get_meta_data( $order_id, '_order_currency', true ),
+								'currency'  => wps_wgm_get_order_currency( $order_id ),
 								'order_id'  => $order_id,
 								'coupon_id' => $coupon_id,
 							)
@@ -2129,7 +2129,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 							$total_discount = $total_discount / $rate;
 
 							if ( function_exists( 'wps_mmcsfw_admin_fetch_currency_rates_to_base_currency' ) ) {
-								$from_currency  = wps_wgm_hpos_get_meta_data( $order_id, '_order_currency', true );
+								$from_currency  = wps_wgm_get_order_currency( $order_id );
 								$total_discount = wps_mmcsfw_admin_fetch_currency_rates_to_base_currency( $from_currency, $total_discount );
 							}
 						}
@@ -2504,7 +2504,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 						'to_base',
 						'restore',
 						array(
-							'currency'  => wps_wgm_hpos_get_meta_data( $order_id, '_order_currency', true ),
+							'currency'  => wps_wgm_get_order_currency( $order_id ),
 							'order_id'  => $order_id,
 							'coupon_id' => $coupon_id,
 						)
@@ -2512,7 +2512,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 					if ( null !== $wps_mc_discount ) {
 						$total_discount = $wps_mc_discount;
 					} elseif ( function_exists( 'wps_mmcsfw_admin_fetch_currency_rates_to_base_currency' ) ) {
-						$from_currency  = wps_wgm_hpos_get_meta_data( $order_id, '_order_currency', true );
+						$from_currency  = wps_wgm_get_order_currency( $order_id );
 						$total_discount = wps_mmcsfw_admin_fetch_currency_rates_to_base_currency( $from_currency, $total_discount );
 					}
 
@@ -2544,7 +2544,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 						'to_base',
 						'restore',
 						array(
-							'currency'  => wps_wgm_hpos_get_meta_data( $order_id, '_order_currency', true ),
+							'currency'  => wps_wgm_get_order_currency( $order_id ),
 							'order_id'  => $order_id,
 							'coupon_id' => $coupon_id,
 						)
@@ -2552,7 +2552,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 					if ( null !== $wps_mc_discount ) {
 						$total_discount = $wps_mc_discount;
 					} elseif ( function_exists( 'wps_mmcsfw_admin_fetch_currency_rates_to_base_currency' ) ) {
-						$from_currency  = wps_wgm_hpos_get_meta_data( $order_id, '_order_currency', true );
+						$from_currency  = wps_wgm_get_order_currency( $order_id );
 						$total_discount = wps_mmcsfw_admin_fetch_currency_rates_to_base_currency( $from_currency, $total_discount );
 					}
 
