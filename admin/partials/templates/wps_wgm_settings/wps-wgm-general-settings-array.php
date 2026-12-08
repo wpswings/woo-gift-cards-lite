@@ -148,3 +148,13 @@ $wps_wgm_general_setting = array(
 	),
 );
 $wps_wgm_general_setting = apply_filters( 'wps_wgm_general_setting', $wps_wgm_general_setting );
+
+// Kept last so it sits at the bottom of the General tab, after any Pro fields.
+$wps_wgm_general_setting[] = array(
+	'title'    => esc_html__( 'Delete Data on Uninstall', 'woo-gift-cards-lite' ),
+	'id'       => 'wps_wgm_general_setting_delete_data_on_uninstall',
+	'type'     => 'checkbox',
+	'class'    => 'input-text',
+	'desc_tip' => esc_html__( 'When the plugin is deleted from the Plugins screen, remove its settings, gift card designs, the Gift Card Balance page, the transaction log and the failure log. Gift card coupons, products and orders are always kept, so cards already sold keep working. Nothing is removed while Ultimate Gift Cards (Pro) is installed.', 'woo-gift-cards-lite' ),
+	'desc'     => esc_html__( 'Remove all plugin data (including the transaction log) when the plugin is deleted', 'woo-gift-cards-lite' ),
+);

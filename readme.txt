@@ -307,6 +307,18 @@ Yes. You can modify the Gift card email template from the "Gift Card" menu where
 = Does the WooCommerce Gift card plugin support multiple languages? = 
 Yes, the plugin supports multiple languages and is compatible with WPML and Polylang. You can also use the Loco Translate plugin to translate the strings into another language.
 
+= How do I set up gift cards with Polylang (without Polylang for WooCommerce)? =
+Polylang for WooCommerce is not required. Set it up once:
+1. Languages → Settings → Custom post types and Taxonomies: tick Products and Product categories so they can be translated (gift card designs are added automatically).
+2. Translate each gift card product (Products → the language columns, "+" to add a translation). Product settings such as pricing and templates are copied to the translation.
+3. Give your existing gift card designs (Gift Cards → templates) a language, and translate them if needed.
+4. Translate the plugin's email texts and settings under Languages → Translations (group "Gift Cards").
+5. For the plugin's built-in texts, install the WordPress language pack for each language (Settings → General → Site Language, or Dashboard → Updates) and a translation of the plugin (.mo file, for example with Loco Translate).
+The gift card email, the expiry reminder and the "gift card used" email are sent in the language the gift card was bought in. Gift card codes work on every language version of the store.
+
+= What happens to my data when I delete the plugin? =
+By default everything is kept, including the gift card transaction log, so you have a full history if you install the plugin again. To remove the plugin's data when you delete it, tick "Delete Data on Uninstall" in Gift Cards → Settings → General before deleting. This removes the plugin's settings, gift card designs, the Gift Card Balance page, the transaction log and the failure log. Gift card coupons, gift card products and orders are always kept, so gift cards you have already sold keep working. Nothing is removed while Ultimate Gift Cards (Pro) is still installed.
+
 = Does the WordPress Gift card plugin support Price Based on Country for WooCommerce plugin? = 
 Yes. The Gift cards plugin is compatible with the Price with Price Based on Country for WooCommerce plugin which enables customers to place an order in their own currency.
 
