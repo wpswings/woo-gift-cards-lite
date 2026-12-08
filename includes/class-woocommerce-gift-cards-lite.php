@@ -214,6 +214,10 @@ class Woocommerce_Gift_Cards_Lite {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'wps_wgm_enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'wps_wgm_enqueue_scripts' );
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'wps_wgm_admin_menu', 10, 2 );
+		$this->loader->add_action( 'admin_init', $plugin_admin, 'wps_wgm_redirect_old_premium_page' );
+		// The old page is no longer registered, so WordPress refuses it before admin_init: redirect there too.
+		$this->loader->add_action( 'admin_page_access_denied', $plugin_admin, 'wps_wgm_redirect_old_premium_page' );
+		$this->loader->add_filter( 'submenu_file', $plugin_admin, 'wps_wgm_highlight_free_vs_pro_menu' );
 		$this->loader->add_filter( 'product_type_selector', $plugin_admin, 'wps_wgm_gift_card_product' );
 		$this->loader->add_action( 'woocommerce_product_options_general_product_data', $plugin_admin, 'wps_wgm_woocommerce_product_options_general_product_data' );
 		$this->loader->add_action( 'save_post', $plugin_admin, 'wps_wgm_save_post' );

@@ -105,6 +105,8 @@
 
 .wps-free-vs-pro__feature-cell {
 	padding: 15px;
+	text-align: left;
+	font-weight: 400;
 }
 
 .wps-free-vs-pro__feature-cell strong {
@@ -133,11 +135,11 @@
 }
 
 .wps-free-vs-pro__icon--yes {
-	color: #4caf50;
+	color: #2e7d32; /* 5.1:1 on white (WCAG 1.4.11 needs 3:1) */
 }
 
 .wps-free-vs-pro__icon--no {
-	color: #ccc;
+	color: #6b6b6b; /* 5.3:1 on white */
 }
 
 .wps-free-vs-pro__cta {

@@ -322,7 +322,8 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 
 		add_submenu_page( 'edit.php?post_type=giftcard', __( 'Settings', 'woo-gift-cards-lite' ), __( 'Settings', 'woo-gift-cards-lite' ), 'manage_options', 'wps-wgc-setting-lite', array( $this, 'wps_wgm_admin_setting' ) );
 		if ( ! wps_uwgc_pro_active() ) {
-			add_submenu_page( 'edit.php?post_type=giftcard', __( 'Premium Plugin', 'woo-gift-cards-lite' ), __( 'Premium Plugin', 'woo-gift-cards-lite' ), 'manage_options', 'wps-wgc-premium-plugin', array( $this, 'wps_wgm_premium_features' ) );
+			// Opens the in-plugin comparison (Settings → Free vs Pro); the upgrade links there open in a new tab.
+			add_submenu_page( 'edit.php?post_type=giftcard', __( 'Free vs Pro', 'woo-gift-cards-lite' ), __( 'Free vs Pro', 'woo-gift-cards-lite' ), 'manage_options', 'edit.php?post_type=giftcard&page=wps-wgc-setting-lite&tab=free_vs_pro' );
 		}
 		// hooks to add sub menu.
 		do_action( 'wps_wgm_admin_sub_menu' );
@@ -356,10 +357,34 @@ class Woocommerce_Gift_Cards_Lite_Admin {
 				wp_die( esc_html__( 'Nonce Not verified', 'woo-gift-cards-lite' ) );
 		}
 		if ( isset( $_GET['page'] ) && 'wps-wgc-premium-plugin' == $_GET['page'] ) {
-			$wps_premium_page = esc_url_raw( 'https://wpswings.com/product/gift-cards-for-woocommerce-pro/?utm_source=wpswings-giftcards-pro&utm_medium=giftcards-org-backend&utm_campaign=go-pro' );
-			wp_redirect( $wps_premium_page );
+			wp_safe_redirect( admin_url( 'edit.php?post_type=giftcard&page=wps-wgc-setting-lite&tab=free_vs_pro' ) );
 			exit;
 		}
+	}
+
+	/**
+	 * Old "Premium Plugin" menu links (page=wps-wgc-premium-plugin) open the Free vs Pro tab.
+	 *
+	 * @return void
+	 */
+	public function wps_wgm_redirect_old_premium_page() {
+		if ( isset( $_GET['page'] ) && 'wps-wgc-premium-plugin' === $_GET['page'] && current_user_can( 'manage_options' ) && ! wp_doing_ajax() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			wp_safe_redirect( admin_url( 'edit.php?post_type=giftcard&page=wps-wgc-setting-lite&tab=free_vs_pro' ) );
+			exit;
+		}
+	}
+
+	/**
+	 * Highlight "Free vs Pro" (not "Settings") in the Gift Cards menu while that tab is open.
+	 *
+	 * @param string|null $submenu_file Current submenu file.
+	 * @return string|null
+	 */
+	public function wps_wgm_highlight_free_vs_pro_menu( $submenu_file ) {
+		if ( isset( $_GET['page'], $_GET['tab'] ) && 'wps-wgc-setting-lite' === $_GET['page'] && in_array( $_GET['tab'], array( 'free_vs_pro', 'premium_plugin' ), true ) && ! wps_uwgc_pro_active() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return 'edit.php?post_type=giftcard&page=wps-wgc-setting-lite&tab=free_vs_pro';
+		}
+		return $submenu_file;
 	}
 
 	/**
