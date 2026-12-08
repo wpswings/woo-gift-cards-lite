@@ -71,7 +71,7 @@ $wps_wgm_fvp_sections = array(
 			array( __( 'WPML & Polylang', 'woo-gift-cards-lite' ), __( 'Translate gift cards and send emails in the customer\'s language', 'woo-gift-cards-lite' ), true, true ),
 			array( __( 'AI Assistant', 'woo-gift-cards-lite' ), __( 'Ask questions about your gift cards and get setup help (WordPress 7.0+)', 'woo-gift-cards-lite' ), true, true ),
 			array( __( 'Multi-Currency (FOX Currency Switcher)', 'woo-gift-cards-lite' ), __( 'Sell and redeem gift cards in the shopper\'s currency', 'woo-gift-cards-lite' ), false, true ),
-			array( __( 'REST API', 'woo-gift-cards-lite' ), __( 'Manage gift cards from other systems through the REST API', 'woo-gift-cards-lite' ), false, true ),
+			array( __( 'REST API', 'woo-gift-cards-lite' ), __( 'Connect gift cards to other systems such as a POS or an app', 'woo-gift-cards-lite' ), __( 'Gifting portal endpoints: redeem, recharge and look up', 'woo-gift-cards-lite' ), __( 'Also create and send gift cards from other systems', 'woo-gift-cards-lite' ) ),
 		),
 	),
 );
@@ -83,13 +83,15 @@ $wps_wgm_fvp_sections = apply_filters( 'wps_wgm_free_vs_pro_features', $wps_wgm_
  * @param bool|string $value True, false or a short text.
  * @return void
  */
-$wps_wgm_fvp_cell = static function ( $value ) {
+$wps_wgm_fvp_cell = static function ( $value, $column ) {
 	if ( true === $value ) {
-		echo '<span class="wps-free-vs-pro__icon wps-free-vs-pro__icon--yes dashicons dashicons-yes-alt" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Included', 'woo-gift-cards-lite' ) . '</span>';
+		/* translators: %s: Free or Pro. */
+		echo '<span class="wps-free-vs-pro__icon wps-free-vs-pro__icon--yes dashicons dashicons-yes-alt" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html( sprintf( __( '%s: included', 'woo-gift-cards-lite' ), $column ) ) . '</span>';
 	} elseif ( false === $value || '' === $value ) {
-		echo '<span class="wps-free-vs-pro__icon wps-free-vs-pro__icon--no dashicons dashicons-minus" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Not included', 'woo-gift-cards-lite' ) . '</span>';
+		/* translators: %s: Free or Pro. */
+		echo '<span class="wps-free-vs-pro__icon wps-free-vs-pro__icon--no dashicons dashicons-minus" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html( sprintf( __( '%s: not included', 'woo-gift-cards-lite' ), $column ) ) . '</span>';
 	} else {
-		echo '<span class="wps-free-vs-pro__icon wps-free-vs-pro__icon--yes dashicons dashicons-yes-alt" aria-hidden="true"></span><span class="wps-free-vs-pro__limit">' . esc_html( $value ) . '</span>';
+		echo '<span class="wps-free-vs-pro__icon wps-free-vs-pro__icon--yes dashicons dashicons-yes-alt" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html( $column ) . ': </span><span class="wps-free-vs-pro__limit">' . esc_html( $value ) . '</span>';
 	}
 };
 ?>
@@ -132,12 +134,12 @@ $wps_wgm_fvp_cell = static function ( $value ) {
 						<?php foreach ( $wps_wgm_fvp_section['features'] as $wps_wgm_fvp_feature ) : ?>
 							<?php list( $wps_wgm_fvp_name, $wps_wgm_fvp_desc, $wps_wgm_fvp_free, $wps_wgm_fvp_pro ) = $wps_wgm_fvp_feature; ?>
 							<tr class="<?php echo false === $wps_wgm_fvp_free ? 'wps-free-vs-pro__row--pro-only' : ''; ?>">
-								<td class="wps-free-vs-pro__feature-cell">
+								<th class="wps-free-vs-pro__feature-cell" scope="row">
 									<strong><?php echo esc_html( $wps_wgm_fvp_name ); ?></strong>
 									<span class="wps-free-vs-pro__feature-desc"><?php echo esc_html( $wps_wgm_fvp_desc ); ?></span>
-								</td>
-								<td class="wps-free-vs-pro__status-cell"><?php $wps_wgm_fvp_cell( $wps_wgm_fvp_free ); ?></td>
-								<td class="wps-free-vs-pro__status-cell"><?php $wps_wgm_fvp_cell( $wps_wgm_fvp_pro ); ?></td>
+								</th>
+								<td class="wps-free-vs-pro__status-cell"><?php $wps_wgm_fvp_cell( $wps_wgm_fvp_free, __( 'Free', 'woo-gift-cards-lite' ) ); ?></td>
+								<td class="wps-free-vs-pro__status-cell"><?php $wps_wgm_fvp_cell( $wps_wgm_fvp_pro, __( 'Pro', 'woo-gift-cards-lite' ) ); ?></td>
 							</tr>
 						<?php endforeach; ?>
 					</tbody>
