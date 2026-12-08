@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // On by default on a new store.
 $wps_wgm_sw_enabled = Wps_Wgm_Setup_Wizard::toggle_default( $wps_wgm_sw_general, 'wps_wgm_general_setting_enable', true );
 ?>
-<h2><?php esc_html_e( 'Welcome! Enable Gift Cards', 'woo-gift-cards-lite' ); ?></h2>
+<h2><?php esc_html_e( 'Step 1: Enable Gift Cards', 'woo-gift-cards-lite' ); ?></h2>
 <p class="wps-wgm-sw-step-description"><?php esc_html_e( 'Enable gift cards for your WooCommerce store.', 'woo-gift-cards-lite' ); ?></p>
 
 <div class="wps-wgm-sw-form-group wps-wgm-sw-master-enable">

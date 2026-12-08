@@ -17,7 +17,7 @@ $wps_wgm_sw_value = static function ( $key, $fallback ) use ( $wps_wgm_sw_genera
 	return ( isset( $wps_wgm_sw_general[ $key ] ) && '' !== $wps_wgm_sw_general[ $key ] ) ? $wps_wgm_sw_general[ $key ] : $fallback;
 };
 ?>
-<h2><?php esc_html_e( 'Step 1: Gift Card Rules', 'woo-gift-cards-lite' ); ?></h2>
+<h2><?php esc_html_e( 'Step 2: Gift Card Rules', 'woo-gift-cards-lite' ); ?></h2>
 <p class="wps-wgm-sw-step-description"><?php esc_html_e( 'Decide how long gift cards last, what their codes look like and how they can be used.', 'woo-gift-cards-lite' ); ?></p>
 
 <div class="wps-wgm-sw-form-group">

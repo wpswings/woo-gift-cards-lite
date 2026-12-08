@@ -35,30 +35,43 @@ $wps_wgm_sw_count   = count( $wps_wgm_sw_steps ) - 1; // Steps before "Complete"
 		</a>
 	</div>
 
-	<!-- Progress Bar -->
-	<div class="wps-wgm-sw-wizard-progress">
-		<div class="wps-wgm-sw-progress-bar">
+	<!-- Progress -->
+	<nav class="wps-wgm-sw-wizard-progress" aria-label="<?php esc_attr_e( 'Setup steps', 'woo-gift-cards-lite' ); ?>">
+		<div class="wps-wgm-sw-progress-bar" aria-hidden="true">
 			<div class="wps-wgm-sw-progress-fill" style="width: 0%"></div>
 		</div>
-		<div class="wps-wgm-sw-progress-steps">
+		<p class="wps-wgm-sw-progress-compact"></p>
+		<ol class="wps-wgm-sw-progress-steps">
 			<?php
 			$wps_wgm_sw_index = 0;
-			foreach ( $wps_wgm_sw_steps as $wps_wgm_sw_label ) :
+			foreach ( $wps_wgm_sw_steps as $wps_wgm_sw_key => $wps_wgm_sw_label ) :
+				$wps_wgm_sw_is_last = 'complete' === $wps_wgm_sw_key;
 				?>
-				<div class="wps-wgm-sw-progress-step" data-step="<?php echo esc_attr( $wps_wgm_sw_index ); ?>">
-					<span class="wps-wgm-sw-step-number"><?php echo esc_html( $wps_wgm_sw_index ); ?></span>
-					<span class="wps-wgm-sw-step-name"><?php echo esc_html( $wps_wgm_sw_label ); ?></span>
-				</div>
+				<li>
+					<button type="button" class="wps-wgm-sw-progress-step" data-step="<?php echo esc_attr( $wps_wgm_sw_index ); ?>" data-label="<?php echo esc_attr( $wps_wgm_sw_label ); ?>" <?php disabled( 0 !== $wps_wgm_sw_index ); ?>>
+						<span class="wps-wgm-sw-step-number" aria-hidden="true">
+							<?php if ( $wps_wgm_sw_is_last ) : ?>
+								<span class="dashicons dashicons-flag"></span>
+							<?php else : ?>
+								<?php echo esc_html( $wps_wgm_sw_index + 1 ); ?>
+							<?php endif; ?>
+						</span>
+						<span class="wps-wgm-sw-step-name"><?php echo esc_html( $wps_wgm_sw_label ); ?></span>
+					</button>
+				</li>
 				<?php
 				++$wps_wgm_sw_index;
 			endforeach;
 			?>
-		</div>
-	</div>
+		</ol>
+	</nav>
+
+	<!-- Messages (announced to screen readers) -->
+	<div class="wps-wgm-sw-message" role="alert" aria-live="assertive" hidden></div>
 
 	<!-- Wizard Content -->
 	<div class="wps-wgm-sw-wizard-content">
-		<form id="wps-wgm-sw-wizard-form" method="post">
+		<form id="wps-wgm-sw-wizard-form" method="post" novalidate>
 			<?php
 			$wps_wgm_sw_index = 0;
 			foreach ( $wps_wgm_sw_steps as $wps_wgm_sw_key => $wps_wgm_sw_label ) :
@@ -66,12 +79,10 @@ $wps_wgm_sw_count   = count( $wps_wgm_sw_steps ) - 1; // Steps before "Complete"
 				?>
 				<div class="wps-wgm-sw-wizard-step<?php echo 0 === $wps_wgm_sw_index ? ' wps-wgm-sw-wizard-step-active' : ''; ?>" data-step="<?php echo esc_attr( $wps_wgm_sw_index ); ?>" data-step-key="<?php echo esc_attr( $wps_wgm_sw_key ); ?>">
 					<?php
-					if ( 'complete' !== $wps_wgm_sw_key ) {
-						if ( file_exists( $wps_wgm_sw_file ) ) {
-							include $wps_wgm_sw_file;
-						}
-						do_action( 'wps_wgm_wizard_step_' . $wps_wgm_sw_key, $wps_wgm_sw_general );
+					if ( file_exists( $wps_wgm_sw_file ) ) {
+						include $wps_wgm_sw_file;
 					}
+					do_action( 'wps_wgm_wizard_step_' . $wps_wgm_sw_key, $wps_wgm_sw_general );
 					?>
 				</div>
 				<?php
@@ -79,7 +90,7 @@ $wps_wgm_sw_count   = count( $wps_wgm_sw_steps ) - 1; // Steps before "Complete"
 			endforeach;
 			?>
 
-			<!-- Wizard Navigation -->
+			<!-- Wizard Navigation (below every step, the summary included) -->
 			<div class="wps-wgm-sw-wizard-navigation">
 				<button type="button" class="wps-wgm-sw-btn wps-wgm-sw-btn-secondary wps-wgm-sw-btn-prev" style="display: none;">
 					<?php esc_html_e( 'Previous', 'woo-gift-cards-lite' ); ?>
@@ -90,11 +101,6 @@ $wps_wgm_sw_count   = count( $wps_wgm_sw_steps ) - 1; // Steps before "Complete"
 				<button type="submit" class="wps-wgm-sw-btn wps-wgm-sw-btn-success wps-wgm-sw-btn-finish" style="display: none;">
 					<?php esc_html_e( 'Complete Setup', 'woo-gift-cards-lite' ); ?>
 				</button>
-			</div>
-
-			<!-- Summary: shown on the last step only -->
-			<div class="wps-wgm-sw-wizard-info-section" style="display: none;">
-				<?php include WPS_WGC_DIRPATH . 'admin/partials/setup-wizard/step-complete.php'; ?>
 			</div>
 		</form>
 	</div>
