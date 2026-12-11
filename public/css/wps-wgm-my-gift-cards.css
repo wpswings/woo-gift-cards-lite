@@ -260,7 +260,8 @@
 }
 .wps-wgm-mgc-status-used .wps-wgm-mgc-face,
 .wps-wgm-mgc-status-expired .wps-wgm-mgc-face,
-.wps-wgm-mgc-status-disabled .wps-wgm-mgc-face {
+.wps-wgm-mgc-status-disabled .wps-wgm-mgc-face,
+.wps-wgm-mgc-status-voided .wps-wgm-mgc-face {
 	background: linear-gradient(135deg, #6b7280, #3f4451);
 }
 .wps-wgm-mgc-face-top {
@@ -645,7 +646,8 @@
 }
 .wps-wgm-mgc-detail-card.wps-wgm-mgc-status-used,
 .wps-wgm-mgc-detail-card.wps-wgm-mgc-status-expired,
-.wps-wgm-mgc-detail-card.wps-wgm-mgc-status-disabled {
+.wps-wgm-mgc-detail-card.wps-wgm-mgc-status-disabled,
+.wps-wgm-mgc-detail-card.wps-wgm-mgc-status-voided {
 	background: linear-gradient(135deg, #6b7280, #3f4451);
 }
 .wps-wgm-mgc-detail-card .wps-wgm-mgc-code-row {

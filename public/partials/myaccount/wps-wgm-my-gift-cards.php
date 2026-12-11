@@ -20,11 +20,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$wps_wgm_status_labels = array(
-	'active'   => __( 'Active', 'woo-gift-cards-lite' ),
-	'used'     => __( 'Redeemed', 'woo-gift-cards-lite' ),
-	'expired'  => __( 'Expired', 'woo-gift-cards-lite' ),
-	'disabled' => __( 'Disabled', 'woo-gift-cards-lite' ),
+$wps_wgm_status_labels = apply_filters(
+	'wps_wgm_my_gift_cards_status_labels',
+	array(
+		'active'   => __( 'Active', 'woo-gift-cards-lite' ),
+		'used'     => __( 'Redeemed', 'woo-gift-cards-lite' ),
+		'expired'  => __( 'Expired', 'woo-gift-cards-lite' ),
+		'disabled' => __( 'Disabled', 'woo-gift-cards-lite' ),
+		'voided'   => __( 'Voided', 'woo-gift-cards-lite' ),
+	)
 );
 
 $wps_wgm_icon_gift   = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>';
@@ -163,7 +167,7 @@ $wps_wgm_sorts   = array(
 				<div class="wps-wgm-mgc-face">
 					<div class="wps-wgm-mgc-face-top">
 						<span class="wps-wgm-mgc-brand"><?php echo wp_kses( $wps_wgm_icon_gift, $wps_wgm_svg_tags ); ?><?php echo $wps_wgm_is_sent ? esc_html__( 'Sent', 'woo-gift-cards-lite' ) : esc_html__( 'Received', 'woo-gift-cards-lite' ); ?></span>
-						<span class="wps-wgm-mgc-badge"><?php echo esc_html( $wps_wgm_status_labels[ $wps_wgm_card['status'] ] ); ?></span>
+						<span class="wps-wgm-mgc-badge"><?php echo esc_html( isset( $wps_wgm_status_labels[ $wps_wgm_card['status'] ] ) ? $wps_wgm_status_labels[ $wps_wgm_card['status'] ] : ucfirst( $wps_wgm_card['status'] ) ); ?></span>
 					</div>
 					<div class="wps-wgm-mgc-balance">
 						<span class="wps-wgm-mgc-amount"><?php echo wp_kses_post( wc_price( $wps_wgm_card['balance'] ) ); ?></span>
@@ -253,7 +257,7 @@ $wps_wgm_sorts   = array(
 								<span class="screen-reader-text"><?php esc_html_e( 'gift card code', 'woo-gift-cards-lite' ); ?></span>
 							</button>
 						</div>
-						<span class="wps-wgm-mgc-badge"><?php echo esc_html( $wps_wgm_status_labels[ $wps_wgm_card['status'] ] ); ?></span>
+						<span class="wps-wgm-mgc-badge"><?php echo esc_html( isset( $wps_wgm_status_labels[ $wps_wgm_card['status'] ] ) ? $wps_wgm_status_labels[ $wps_wgm_card['status'] ] : ucfirst( $wps_wgm_card['status'] ) ); ?></span>
 					</div>
 
 					<div class="wps-wgm-mgc-detail-stats">
