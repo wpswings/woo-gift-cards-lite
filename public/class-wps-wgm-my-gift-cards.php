@@ -316,15 +316,23 @@ class Wps_Wgm_My_Gift_Cards {
 		$limit   = $coupon->get_usage_limit();
 
 		if ( 'no' === get_post_meta( $coupon->get_id(), '_wps_giftcard_enabled', true ) ) {
-			return 'disabled';
+			$status = 'disabled';
+		} elseif ( $expires && $expires->getTimestamp() < time() ) {
+			$status = 'expired';
+		} elseif ( (float) $coupon->get_amount() <= 0 || ( $limit && $coupon->get_usage_count() >= $limit ) ) {
+			$status = 'used';
+		} else {
+			$status = 'active';
 		}
-		if ( $expires && $expires->getTimestamp() < time() ) {
-			return 'expired';
-		}
-		if ( (float) $coupon->get_amount() <= 0 || ( $limit && $coupon->get_usage_count() >= $limit ) ) {
-			return 'used';
-		}
-		return 'active';
+
+		/**
+		 * Filter a card's status in My Gift Cards (for example 'voided' for a cancelled reward).
+		 * Add a label for any new status with 'wps_wgm_my_gift_cards_status_labels'.
+		 *
+		 * @param string    $status Status key.
+		 * @param WC_Coupon $coupon Gift card coupon.
+		 */
+		return (string) apply_filters( 'wps_wgm_my_gift_cards_card_status', $status, $coupon );
 	}
 
 	/**

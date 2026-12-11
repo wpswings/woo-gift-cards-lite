@@ -629,6 +629,24 @@ class Wps_Wgm_Transactions {
 	}
 
 	/**
+	 * Where a new card comes from when the caller does not say (giftware#669):
+	 * a scheduled task (cron), a shop manager working in wp-admin (including admin AJAX
+	 * such as "Send mail forcefully"), or otherwise the checkout.
+	 *
+	 * @return string Source key.
+	 */
+	public static function detect_issue_source() {
+		if ( wp_doing_cron() ) {
+			$source = 'cron';
+		} elseif ( is_admin() && current_user_can( 'edit_shop_orders' ) ) {
+			$source = 'admin';
+		} else {
+			$source = 'checkout';
+		}
+		return (string) apply_filters( 'wps_wgm_transactions_issue_source', $source );
+	}
+
+	/**
 	 * Log a newly created gift card.
 	 *
 	 * @param int    $coupon_id Coupon ID.
@@ -640,7 +658,7 @@ class Wps_Wgm_Transactions {
 		return self::log(
 			array_merge(
 				array(
-					'source' => 'checkout',
+					'source' => self::detect_issue_source(),
 				),
 				$args,
 				array(
