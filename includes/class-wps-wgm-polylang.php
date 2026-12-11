@@ -626,6 +626,22 @@ class Wps_Wgm_Polylang {
 	}
 
 	/**
+	 * WooCommerce order a gift card was bought in, for its email language. Offline gift cards
+	 * store the offline record id in the same meta, which is not an order, so they get 0
+	 * (site default language).
+	 *
+	 * @since 3.3.0
+	 * @param int $coupon_id Coupon id.
+	 * @return int
+	 */
+	public static function get_coupon_order_id( $coupon_id ) {
+		if ( 'offline' === get_post_meta( $coupon_id, 'wps_wgm_giftcard_coupon_unique', true ) ) {
+			return 0;
+		}
+		return absint( get_post_meta( $coupon_id, 'wps_wgm_giftcard_coupon', true ) );
+	}
+
+	/**
 	 * Language the customer placed the order in.
 	 *
 	 * Checks our own order meta first, then Polylang for WooCommerce (if it is

@@ -316,8 +316,9 @@ class Wps_Wgm_Expiry_Reminder {
 				continue;
 			}
 
-			// Remind in the language the card was bought in (Polylang). Falls back to the site default.
-			Wps_Wgm_Polylang::switch_lang( Wps_Wgm_Polylang::get_order_lang( absint( get_post_meta( $coupon_id, 'wps_wgm_giftcard_coupon', true ) ) ) );
+			// Remind in the language the card was bought in (Polylang). Falls back to the site default,
+			// also for offline cards, whose stored id is an offline record, not an order (giftware#670).
+			Wps_Wgm_Polylang::switch_lang( Wps_Wgm_Polylang::get_order_lang( Wps_Wgm_Polylang::get_coupon_order_id( $coupon_id ) ) );
 
 			// Read the templates after switching so their translated strings are used.
 			$card_settings    = get_option( 'wps_wgm_mail_settings', array() );
