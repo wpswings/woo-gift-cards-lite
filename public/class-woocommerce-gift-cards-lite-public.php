@@ -2141,6 +2141,9 @@ class Woocommerce_Gift_Cards_Lite_Public {
 							$remaining_amount = round( $remaining_amount, 2 );
 						}
 						update_post_meta( $coupon_id, 'coupon_amount', $remaining_amount );
+						// Remember exactly what was taken, in base currency, so a cancel or refund gives
+						// back the same amount whatever the exchange rate is by then (giftware#724).
+						wc_update_order_item_meta( $item_id, '_wps_wgm_base_deducted', wc_format_decimal( max( 0, $amount - $remaining_amount ), 4 ) );
 						do_action( 'wps_wgm_send_mail_remaining_amount', $coupon_id, $remaining_amount );
 						do_action( 'wps_wgm_send_mail_to_sender', $coupon_code, $the_coupon, $order_id );
 					} else {
@@ -2534,6 +2537,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 				// Order reinstated: take this card's amount again (never more than its balance).
 				$balance = (float) get_post_meta( $coupon_id, 'coupon_amount', true );
 				$take    = min( $balance, $this->wps_wgm_order_giftcard_amount_in_base( $order, $item, $coupon_id ) );
+				wc_update_order_item_meta( $item->get_id(), '_wps_wgm_base_deducted', wc_format_decimal( max( 0, $take ), 4 ) );
 				$this->wps_wgm_update_amount_with_context(
 					$coupon_id,
 					round( $balance - $take, 2 ),
@@ -2558,6 +2562,13 @@ class Woocommerce_Gift_Cards_Lite_Public {
 	 * @return float
 	 */
 	private function wps_wgm_order_giftcard_amount_in_base( $order, $item, $coupon_id ) {
+		// The base amount stored when the card was redeemed: no new conversion, so a later
+		// exchange-rate change cannot inflate or drain the card (giftware#724).
+		$stored = $item->get_meta( '_wps_wgm_base_deducted', true );
+		if ( '' !== (string) $stored ) {
+			return max( 0, round( (float) $stored, 4 ) );
+		}
+
 		$amount = (float) $item->get_discount();
 		if ( wc_prices_include_tax() ) {
 			$amount += (float) $item->get_discount_tax();
