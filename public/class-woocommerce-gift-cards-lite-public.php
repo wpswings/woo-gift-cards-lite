@@ -234,6 +234,11 @@ class Woocommerce_Gift_Cards_Lite_Public {
 			if ( 'wgm_gift_card' === $product_type || ( isset( $sell_as_a_giftcard[0] ) && 'yes' === $sell_as_a_giftcard[0] ) ) {
 					// for price based on country.
 					$wps_wgm_pricing = get_post_meta( $product_id, 'wps_wgm_pricing', true );
+					// Product flags for the JS, set before the currency branches so every branch has them.
+					$is_customizable         = get_post_meta( $product_id, 'woocommerce_customizable_giftware', true );
+					$genaral_settings        = get_option( 'wps_wgm_general_settings', array() );
+					$enable_sent_multiple_gc = $this->wps_common_fun->wps_wgm_get_template_data( $genaral_settings, 'wps_wgm_general_setting_enable_sent_multiple_giftcard' );
+					$is_imported_product     = get_post_meta( $product_id, 'is_imported', true );
 				if ( wps_wgm_mc_is_handled() ) {
 					// Multi-currency: the range is typed in the shopper's currency.
 					if ( isset( $wps_wgm_pricing['type'] ) && 'wps_wgm_range_price' === $wps_wgm_pricing['type'] ) {
@@ -270,16 +275,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 						}
 					}
 				} elseif ( class_exists( 'WCML_Multi_Currency_Prices' ) && is_plugin_active( 'gc-addon/gc-addon.php' ) ) {
-					$wps_wgm_pricing         = apply_filters( 'wps_wgm_pricing_wcml', $wps_wgm_pricing );
-					$is_customizable         = get_post_meta( $product_id, 'woocommerce_customizable_giftware', true );
-					$genaral_settings        = get_option( 'wps_wgm_general_settings', array() );
-					$enable_sent_multiple_gc = $this->wps_common_fun->wps_wgm_get_template_data( $genaral_settings, 'wps_wgm_general_setting_enable_sent_multiple_giftcard' );
-					$is_imported_product     = get_post_meta( $product_id, 'is_imported', true );
-				} else {
-					$is_customizable         = get_post_meta( $product_id, 'woocommerce_customizable_giftware', true );
-					$genaral_settings        = get_option( 'wps_wgm_general_settings', array() );
-					$enable_sent_multiple_gc = $this->wps_common_fun->wps_wgm_get_template_data( $genaral_settings, 'wps_wgm_general_setting_enable_sent_multiple_giftcard' );
-					$is_imported_product     = get_post_meta( $product_id, 'is_imported', true );
+					$wps_wgm_pricing = apply_filters( 'wps_wgm_pricing_wcml', $wps_wgm_pricing );
 				}
 				$wps_wgm['ajaxurl'] = admin_url( 'admin-ajax.php' );
 
