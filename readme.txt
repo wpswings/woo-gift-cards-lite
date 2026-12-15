@@ -322,6 +322,11 @@ Please visit [**WP Swings Gift cards Knowledge Base**](https://support.wpswings.
 
 == Changelog ==
 
+= 3.2.15 - Released on 15 Dec 2026 =
+* Fix: Improved sanitization and validation of gift card fields
+* Fix: Gift card report sorting now works across all pages
+* New: Compatibility with the latest WC ( 11.3.2 ) and WP ( 7.2 )
+
 = 3.2.14 - Released on 27 Nov 2026 =
 * Fix: Remove plugin banner offer strip from wp dashboard page
 * New: Compatibility with the latest WC ( 11.3.1 ) and WP ( 7.2 ) 
@@ -710,6 +715,7 @@ New: Email Template for Mother's Day
 
 == Upgrade Notice ==
 
-= 3.2.14 - Released on 27 Nov 2026 =
-* Fix: Remove plugin banner offer strip from wp dashboard page
-* New: Compatibility with the latest WC ( 11.3.1 ) and WP ( 7.2 ) 
+= 3.2.15 - Released on 15 Dec 2026 =
+* Fix: Improved sanitization and validation of gift card fields
+* Fix: Gift card report sorting now works across all pages
+* New: Compatibility with the latest WC ( 11.3.2 ) and WP ( 7.2 )
