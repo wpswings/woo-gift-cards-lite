@@ -761,16 +761,17 @@ class Woocommerce_Gift_Cards_Lite_Public {
 	}
 
 	/**
-	 * Clean customer-entered gift card text (To / From / Message / price description).
+	 * Sanitize customer-supplied gift card text (To / From / Message / Price description).
 	 *
-	 * These values are stored as visible order item meta, which WooCommerce prints with
-	 * wp_kses_post(). sanitize_text_field() alone lets text such as "< div ...>" through,
-	 * and kses then rebuilds it into real markup, so all angle brackets (raw or encoded)
-	 * are removed here.
+	 * The value is later stored as visible order item meta, which WooCommerce prints through
+	 * wp_kses_post(). sanitize_text_field() alone lets through fragments such as "< div ...>"
+	 * that kses turns back into real markup, so angle brackets (literal or entity-encoded)
+	 * are removed entirely.
 	 *
-	 * @param mixed $value      Raw (unslashed) value.
-	 * @param int   $max_length Optional maximum length; 0 means no limit.
-	 * @return string Plain text value.
+	 * @since 3.2.15
+	 * @param string $value      Raw (unslashed) value.
+	 * @param int    $max_length Optional maximum length. 0 for no limit.
+	 * @return string
 	 */
 	public function wps_wgm_sanitize_gift_text( $value, $max_length = 0 ) {
 		if ( ! is_scalar( $value ) ) {
@@ -780,23 +781,44 @@ class Woocommerce_Gift_Cards_Lite_Public {
 		$value = sanitize_text_field( $value );
 		$value = str_ireplace( array( '<', '>', '&lt;', '&gt;' ), '', $value );
 		$value = trim( $value );
-
-		$max_length = absint( $max_length );
-		if ( $max_length > 0 && mb_strlen( $value ) > $max_length ) {
-			$value = mb_substr( $value, 0, $max_length );
+		if ( $max_length > 0 ) {
+			$value = function_exists( 'mb_substr' ) ? mb_substr( $value, 0, $max_length ) : substr( $value, 0, $max_length );
 		}
 		return $value;
 	}
 
 	/**
-	 * Gift message length limit from the mail settings (default 300).
+	 * Get the configured gift card message length limit.
 	 *
+	 * @since 3.2.15
 	 * @return int
 	 */
 	public function wps_wgm_get_message_max_length() {
 		$mail_settings = get_option( 'wps_wgm_mail_settings', array() );
-		$length        = absint( $this->wps_common_fun->wps_wgm_get_template_data( $mail_settings, 'wps_wgm_mail_setting_giftcard_message_length' ) );
+		$length        = $this->wps_common_fun->wps_wgm_get_template_data( $mail_settings, 'wps_wgm_mail_setting_giftcard_message_length' );
+		$length        = absint( $length );
 		return $length > 0 ? $length : 300;
+	}
+
+	/**
+	 * Delivery methods a gift card can be sent with.
+	 *
+	 * @since 3.2.15
+	 * @return array
+	 */
+	public function wps_wgm_get_allowed_delivery_methods() {
+		return (array) apply_filters( 'wps_wgm_allowed_delivery_methods', array( 'Mail to recipient', 'Downloadable', 'shipping' ) );
+	}
+
+	/**
+	 * Check a delivery method against the allowlist.
+	 *
+	 * @since 3.2.15
+	 * @param mixed $method Delivery method.
+	 * @return bool
+	 */
+	public function wps_wgm_is_allowed_delivery_method( $method ) {
+		return is_string( $method ) && in_array( $method, $this->wps_wgm_get_allowed_delivery_methods(), true );
 	}
 
 	/**
@@ -890,7 +912,11 @@ class Woocommerce_Gift_Cards_Lite_Public {
 								$item_meta['wps_wgm_variable_price_description'] = $this->wps_wgm_sanitize_gift_text( wp_unslash( $_POST['wps_wgm_variable_price_description'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 							}
 							if ( isset( $_POST['wps_wgm_send_giftcard'] ) && ! empty( $_POST['wps_wgm_send_giftcard'] ) ) {
-								$item_meta['delivery_method'] = sanitize_text_field( wp_unslash( $_POST['wps_wgm_send_giftcard'] ) );
+								$wps_delivery_method = sanitize_text_field( wp_unslash( $_POST['wps_wgm_send_giftcard'] ) );
+								if ( ! $this->wps_wgm_is_allowed_delivery_method( $wps_delivery_method ) ) {
+									throw new Exception( esc_html__( 'Invalid gift card delivery method.', 'woo-gift-cards-lite' ) );
+								}
+								$item_meta['delivery_method'] = $wps_delivery_method;
 							}
 							if ( isset( $_POST['wps_wgm_price'] ) ) {
 
@@ -948,7 +974,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 								}
 							}
 							if ( isset( $_POST['wps_wgm_selected_temp'] ) ) {
-								$item_meta['wps_wgm_selected_temp'] = sanitize_text_field( wp_unslash( $_POST['wps_wgm_selected_temp'] ) );
+								$item_meta['wps_wgm_selected_temp'] = absint( wp_unslash( $_POST['wps_wgm_selected_temp'] ) );
 							}
 							$item_meta                      = apply_filters( 'wps_wgm_add_cart_item_data', $item_meta, $the_cart_data, $product_id, $variation_id );
 							$the_cart_data ['product_meta'] = array( 'meta_data' => $item_meta );
@@ -965,10 +991,10 @@ class Woocommerce_Gift_Cards_Lite_Public {
 		if ( get_option( 'contributor_product_id' ) == $product_id ) {
 			$recharge_code = WC()->session->get( 'gc_recharge_code' );
 			if ( isset( $_POST['wps_main_order_id'] ) ) {
-				$item_meta['wps_main_order_id'] = sanitize_text_field( wp_unslash( $_POST['wps_main_order_id'] ) );
+				$item_meta['wps_main_order_id'] = absint( wp_unslash( $_POST['wps_main_order_id'] ) );
 			}
 			if ( isset( $_POST['wps_main_prod_id'] ) ) {
-				$item_meta['wps_main_prod_id'] = sanitize_text_field( wp_unslash( $_POST['wps_main_prod_id'] ) );
+				$item_meta['wps_main_prod_id'] = absint( wp_unslash( $_POST['wps_main_prod_id'] ) );
 			}
 
 			$the_cart_data['product_meta'] = array( 'meta_data' => $item_meta );
@@ -1889,13 +1915,13 @@ class Woocommerce_Gift_Cards_Lite_Public {
 							$item->add_meta_data( 'Message', $this->wps_wgm_sanitize_gift_text( stripslashes( $val ), $this->wps_wgm_get_message_max_length() ) );
 						}
 						if ( 'wps_wgm_price' == $key ) {
-							$item->add_meta_data( 'Original Price', stripslashes( $val ) );
+							$item->add_meta_data( 'Original Price', wc_format_decimal( stripslashes( $val ) ) );
 						}
-						if ( 'delivery_method' == $key ) {
-							$item->add_meta_data( 'Delivery Method', stripslashes( $val ) );
+						if ( 'delivery_method' == $key && $this->wps_wgm_is_allowed_delivery_method( $val ) ) {
+							$item->add_meta_data( 'Delivery Method', $val );
 						}
 						if ( 'wps_wgm_selected_temp' == $key ) {
-							$item->add_meta_data( 'Selected Template', stripslashes( $val ) );
+							$item->add_meta_data( 'Selected Template', absint( $val ) );
 						}
 						if ( 'wps_wgm_variable_price_description' == $key ) {
 							$item->add_meta_data( 'Variable Price Description', $this->wps_wgm_sanitize_gift_text( stripslashes( $val ) ) );
@@ -1904,10 +1930,10 @@ class Woocommerce_Gift_Cards_Lite_Public {
 							$item->add_meta_data( 'Coupon code', stripslashes( $val ) );
 						}
 						if ( 'wps_main_order_id' == $key ) {
-							$item->add_meta_data( 'Main order id', stripslashes( $val ) );
+							$item->add_meta_data( 'Main order id', absint( $val ) );
 						}
 						if ( 'wps_main_prod_id' == $key ) {
-							$item->add_meta_data( 'Main Product id', stripslashes( $val ) );
+							$item->add_meta_data( 'Main Product id', absint( $val ) );
 						}
 						do_action( 'wps_wgm_checkout_create_order_line_item', $item, $key, $val );
 					}
