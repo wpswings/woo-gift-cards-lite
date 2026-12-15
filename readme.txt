@@ -5,8 +5,8 @@ Tags: gift, gift card, gift certificates, woocommerce gift cards, gift vouchers
 Requires at least: 6.9
 Tested up to: 7.2
 WC requires at least: 6.5
-WC tested up to: 11.3.1
-Stable tag:  3.2.14
+WC tested up to: 11.3.2
+Stable tag:  3.2.15
 Requires PHP: 7.4
 License: GPL-3.0+
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -321,6 +321,11 @@ Please visit [**WP Swings Gift cards Knowledge Base**](https://support.wpswings.
 
 
 == Changelog ==
+
+= 3.2.15 - Released on 15 Dec 2026 =
+* Fix: Improved sanitization and validation of gift card fields
+* Fix: Gift card report sorting now works across all pages
+* New: Compatibility with the latest WC ( 11.3.2 ) and WP ( 7.2 )
 
 = 3.2.14 - Released on 27 Nov 2026 =
 * Fix: Remove plugin banner offer strip from wp dashboard page
@@ -710,6 +715,7 @@ New: Email Template for Mother's Day
 
 == Upgrade Notice ==
 
-= 3.2.14 - Released on 27 Nov 2026 =
-* Fix: Remove plugin banner offer strip from wp dashboard page
-* New: Compatibility with the latest WC ( 11.3.1 ) and WP ( 7.2 ) 
+= 3.2.15 - Released on 15 Dec 2026 =
+* Fix: Improved sanitization and validation of gift card fields
+* Fix: Gift card report sorting now works across all pages
+* New: Compatibility with the latest WC ( 11.3.2 ) and WP ( 7.2 )
