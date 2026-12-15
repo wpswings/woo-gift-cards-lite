@@ -359,9 +359,12 @@ class Wps_WGM_Giftcard_Report_List extends WP_List_Table {
 		$current_page       = $this->get_pagenum();
 		$this->example_data = $this->wps_uwgc_giftcard_report_data();
 		$data               = is_array( $this->example_data ) ? $this->example_data : array();
+
+		// Sort the full result set first, then slice out the current page, so sorting applies across all pages.
 		usort( $data, array( $this, 'wps_uwgc_usort_reorder_report' ) );
-		$total_items = $this->wps_total_count;
-		$this->items = $data;
+		$total_items           = count( $data );
+		$this->wps_total_count = $total_items;
+		$this->items           = array_slice( $data, ( $current_page - 1 ) * $per_page, $per_page );
 		$this->set_pagination_args(
 			array(
 				'total_items' => $total_items,
@@ -372,20 +375,46 @@ class Wps_WGM_Giftcard_Report_List extends WP_List_Table {
 	}
 
 	/**
-	 * Search box.
+	 * Compare two report rows for usort() using the requested column and direction.
+	 *
+	 * Numbers are compared numerically and dates by timestamp ("No Expiry" counts as the latest date).
 	 *
 	 * @param  array $cloumna Column A.
 	 * @param  array $cloumnb Column B.
+	 * @return int
 	 */
 	public function wps_uwgc_usort_reorder_report( $cloumna, $cloumnb ) {
-		$secure_nonce      = wp_create_nonce( 'wps-gc-report-nonce' );
-		$id_nonce_verified = wp_verify_nonce( $secure_nonce, 'wps-gc-report-nonce' );
-		if ( ! $id_nonce_verified ) {
-			wp_die( esc_html__( 'Nonce Not verified', 'woo-gift-cards-lite' ) );
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only sort parameters from list table header links.
+		$allowed = array_keys( $this->get_sortable_columns() );
+		$orderby = isset( $_REQUEST['orderby'] ) ? sanitize_key( wp_unslash( $_REQUEST['orderby'] ) ) : 'order_id';
+		$orderby = in_array( $orderby, $allowed, true ) ? $orderby : 'order_id';
+		$order   = ( isset( $_REQUEST['order'] ) && 'asc' === strtolower( sanitize_key( wp_unslash( $_REQUEST['order'] ) ) ) ) ? 'asc' : 'desc';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+		switch ( $orderby ) {
+			case 'purchase_date':
+				$value_a = $cloumna['purchase_ts'];
+				$value_b = $cloumnb['purchase_ts'];
+				break;
+			case 'expiry_date':
+				$value_a = $cloumna['expiry_ts'];
+				$value_b = $cloumnb['expiry_ts'];
+				break;
+			case 'days_to_expiry':
+				$value_a = is_numeric( $cloumna['days_to_expiry'] ) ? (float) $cloumna['days_to_expiry'] : PHP_INT_MAX;
+				$value_b = is_numeric( $cloumnb['days_to_expiry'] ) ? (float) $cloumnb['days_to_expiry'] : PHP_INT_MAX;
+				break;
+			default: // order_id, initial_amount, coupon_amount, redemption_count.
+				$value_a = (float) $cloumna[ $orderby ];
+				$value_b = (float) $cloumnb[ $orderby ];
 		}
-		$orderby = ( ! empty( $_REQUEST['orderby'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['orderby'] ) ) : 'order_id';
-		$order   = ( ! empty( $_REQUEST['order'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['order'] ) ) : 'dsc';
-		$result  = strcmp( $cloumna[ $orderby ], $cloumnb[ $orderby ] );
+
+		$result = $value_a <=> $value_b;
+		if ( 0 === $result ) {
+			// Stable tie-break so rows with equal values keep a consistent order across pages.
+			$result = (int) $cloumna['coupon_id'] <=> (int) $cloumnb['coupon_id'];
+		}
+
 		return ( 'asc' === $order ) ? $result : -$result;
 	}
 
@@ -405,9 +434,6 @@ class Wps_WGM_Giftcard_Report_List extends WP_List_Table {
 	 */
 	public function wps_uwgc_giftcard_report_data() {
 		global $wpdb;
-		$current_page = isset( $_GET['paged'] ) ? sanitize_text_field( wp_unslash( $_GET['paged'] ) ) : 1;
-		$per_page     = 10;
-		$offset       = ( $current_page - 1 ) * $per_page;
 
 		// Full valid range by default. Comparing post_date against '' makes MySQL 8 throw "Incorrect DATETIME value" and return no rows.
 		$date_from = '1000-01-01 00:00:00';
@@ -426,16 +452,14 @@ class Wps_WGM_Giftcard_Report_List extends WP_List_Table {
 			$search = '%' . $wpdb->esc_like( sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) ) . '%';
 		}
 
-		$valid_offset = $offset;
-		$raw_offset   = 0;
-		$batch_size   = $per_page;
-		$skipped      = 0;
+		// Load every matching gift card in batches; sorting and paging happen in prepare_items().
+		$raw_offset = 0;
+		$batch_size = 200;
 
-		$offline_giftcard    = get_option( 'wps_wgm_offline_giftcard', false );
-		$wps_uwgc_data       = array();
-		$wps_uwgc_data_count = 0;
+		$offline_giftcard = get_option( 'wps_wgm_offline_giftcard', false );
+		$wps_uwgc_data    = array();
 
-		while ( $wps_uwgc_data_count < $per_page ) {
+		while ( true ) {
 			$results = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT p.ID, p.post_title
@@ -514,11 +538,6 @@ class Wps_WGM_Giftcard_Report_List extends WP_List_Table {
 					continue;
 				}
 
-				if ( $skipped < $valid_offset ) {
-					++$skipped;
-					continue;
-				}
-
 				if ( ! empty( $order ) ) {
 					$user_email = $order->get_billing_email();
 				} elseif ( isset( $giftresults[0] ) ) {
@@ -591,7 +610,9 @@ class Wps_WGM_Giftcard_Report_List extends WP_List_Table {
 					'coupon_amount'    => $coupon_amount,
 					'redemption_count' => $usage_count,
 					'purchase_date'    => $purchase_date,
+					'purchase_ts'      => (int) get_post_time( 'U', true, $coupon_id ),
 					'expiry_date'      => $expiry_date,
+					'expiry_ts'        => $expiry_date_obj ? $expiry_date_obj->getTimestamp() : PHP_INT_MAX,
 					'days_to_expiry'   => $days_to_expiry,
 					'is_expiring_soon' => $is_expiring_soon,
 					'buyer_email'      => $user_email,
@@ -599,98 +620,8 @@ class Wps_WGM_Giftcard_Report_List extends WP_List_Table {
 					'status_label'     => $status_label,
 					'status_class'     => $status_class,
 				);
-				++$wps_uwgc_data_count;
-
-				if ( count( $wps_uwgc_data ) >= $per_page ) {
-					break 2;
-				}
 			}
 		}
-
-		// Count total number of matching gift card coupon codes.
-		$args2 = array(
-			'posts_per_page' => -1,
-			'post_type'      => 'shop_coupon',
-			'post_status'    => 'publish',
-			'fields'         => 'ids',
-		);
-
-		if ( ! empty( $_POST['wps_gc_date_filter_1'] ) && ! empty( $_POST['wps_gc_date_filter_2'] ) ) {
-			$nonce = isset( $_POST['wps_wgm_report_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_wgm_report_nonce'] ) ) : '';
-			if ( ! wp_verify_nonce( $nonce, 'wps_wgm_report_filter' ) ) {
-				return array();
-			}
-			$gc_date_1 = sanitize_text_field( wp_unslash( $_POST['wps_gc_date_filter_1'] ) );
-			$gc_date_2 = sanitize_text_field( wp_unslash( $_POST['wps_gc_date_filter_2'] ) );
-
-			$args2['date_query'] = array(
-				array(
-					'after'     => $gc_date_1,
-					'before'    => $gc_date_2,
-					'inclusive' => true,
-				),
-			);
-		}
-
-		if ( ! empty( $_REQUEST['s'] ) ) {
-			$search_coupon = sanitize_text_field( wp_unslash( $_REQUEST['s'] ) );
-			$args2['s']    = $search_coupon;
-		}
-
-		$coupon_ids = get_posts( $args2 );
-
-		$total_count = 0;
-
-		$offline_giftcard = get_option( 'wps_wgm_offline_giftcard', false );
-
-		if ( ! empty( $coupon_ids ) ) {
-			foreach ( $coupon_ids as $coupon_id ) {
-				$content     = get_post_field( 'post_content', $coupon_id );
-				$is_giftcard = strpos( $content, 'GIFTCARD ORDER #' ) !== false
-					|| ( strpos( $content, 'Imported Coupon' ) !== false
-						&& get_post_meta( $coupon_id, 'wps_wgm_imported_coupon', true ) === 'purchased' );
-
-				if ( ! $is_giftcard ) {
-					continue;
-				}
-
-				$order_id = get_post_meta( $coupon_id, 'wps_wgm_giftcard_coupon', true );
-				if ( empty( $order_id ) ) {
-					continue;
-				}
-
-				$order_exists = false;
-				$order        = wc_get_order( $order_id );
-				if ( ! empty( $order ) ) {
-					$order_exists = true;
-				} elseif ( $offline_giftcard ) {
-					global $wpdb;
-					$cache_key   = 'wps_wgm_offline_giftcard_' . intval( $order_id );
-					$giftresults = wp_cache_get( $cache_key, 'wps_wgm' );
-
-					if ( false === $giftresults ) {
-						$giftresults = $wpdb->get_results(
-							$wpdb->prepare(
-								"SELECT id FROM {$wpdb->prefix}offline_giftcard WHERE `id` = %d",
-								intval( $order_id )
-							)
-						);
-
-						wp_cache_set( $cache_key, $giftresults, 'wps_wgm', HOUR_IN_SECONDS );
-					}
-
-					if ( ! empty( $giftresults ) ) {
-						$order_exists = true;
-					}
-				}
-
-				if ( $order_exists ) {
-					++$total_count;
-				}
-			}
-		}
-
-		$this->wps_total_count = $total_count;
 
 		return $wps_uwgc_data;
 	}
