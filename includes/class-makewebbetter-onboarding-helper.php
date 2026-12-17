@@ -136,7 +136,6 @@ class Makewebbetter_Onboarding_Helper {
 
 		// Ajax to Skip popup.
 		add_action( 'wp_ajax_skip_onboarding_popup', array( $this, 'skip_onboarding_popup' ) );
-		add_action( 'wp_ajax_nopriv_skip_onboarding_popup', array( $this, 'skip_onboarding_popup' ) );
 	}
 
 	/**
@@ -868,6 +867,12 @@ class Makewebbetter_Onboarding_Helper {
 	 * @link https://www.wpswings.com/
 	 */
 	public function skip_onboarding_popup() {
+
+		check_ajax_referer( 'wps_onboarding_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'woo-gift-cards-lite' ) ), 403 );
+		}
 
 		$get_skipped_timstamp = update_option( 'onboarding-data-skipped', time() );
 		echo wp_json_encode( 'true' );
