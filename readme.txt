@@ -341,6 +341,8 @@ Please visit [**WP Swings Gift cards Knowledge Base**](https://support.wpswings.
 * Fix: The gift card transaction log always records amounts in the store's base currency, even when a currency switcher is active.
 * New: Setup wizard: a 5-step guided setup that opens once after the plugin is activated on a new store. It covers enabling gift cards, gift card rules (expiry, code prefix and length, number of uses), the delivery method, My Account and shop page options, and creating your first gift card product. It can be skipped and does not appear on stores that already use gift cards.
 * New: "Free vs Pro" tab in Gift Cards → Settings comparing the free and Pro features side by side. It replaces the "Premium Features" tab and is shown only when Pro is not active.
+* Fix: Gift card balances stored with a currency symbol are read correctly when the card is used, instead of being set to 0.
+* Fix: Imported offline and ThankYou coupons (Giftware Pro) also get their balance back when an order fails, is cancelled or is refunded.
 
 = 3.2.13 - Released on 29 Oct 2026 =
 * New: My Account → "My Gift Cards" tab listing cards bought and received, with remaining balance, expiry date, usage history, and a resend-email button.
