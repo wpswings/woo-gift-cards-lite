@@ -790,7 +790,7 @@ class Wps_Wgm_Transactions {
 	}
 
 	/**
-	 * Convert a stored amount (which may use the store decimal separator) to a float.
+	 * Convert a stored amount (which may use the store's separators or a currency symbol) to a float.
 	 *
 	 * @param mixed $value Raw value.
 	 * @return float
@@ -799,8 +799,7 @@ class Wps_Wgm_Transactions {
 		if ( is_numeric( $value ) ) {
 			return (float) $value;
 		}
-		$separator = get_option( 'woocommerce_price_decimal_sep', '.' );
-		return (float) str_replace( $separator, '.', (string) $value );
+		return (float) wc_format_decimal( (string) $value );
 	}
 
 	/*

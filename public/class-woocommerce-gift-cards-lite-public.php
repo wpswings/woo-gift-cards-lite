@@ -2129,8 +2129,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 						$wps_wgm_discount     = $item->get_discount();
 						$wps_wgm_discount_tax = $item->get_discount_tax();
 						$amount               = get_post_meta( $coupon_id, 'coupon_amount', true );
-						$decimal_separator    = get_option( 'woocommerce_price_decimal_sep' );
-						$amount               = floatval( str_replace( $decimal_separator, '.', $amount ) );
+						$amount               = (float) wc_format_decimal( $amount ); // Same reading as WooCommerce's own coupon amount.
 
 						$total_discount = $this->wps_common_fun->wps_wgm_calculate_coupon_discount( $wps_wgm_discount, $wps_wgm_discount_tax );
 
@@ -2512,7 +2511,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 			$coupon_id  = $the_coupon->get_id();
 			$is_first   = $first;
 			$first      = false;
-			if ( ! $coupon_id || '' === (string) get_post_meta( $coupon_id, 'wps_wgm_giftcard_coupon', true ) ) {
+			if ( ! $coupon_id || ! $this->wps_wgm_order_used_giftcard_balance( $order, $item, $coupon_id ) ) {
 				continue;
 			}
 			if ( apply_filters( 'wps_wgm_subscription_renewal_order_coupon', false, $order_id, $the_coupon ) ) {
@@ -2573,6 +2572,33 @@ class Woocommerce_Gift_Cards_Lite_Public {
 				wps_wgm_hpos_update_meta_data( $order_id, $state_key, 'yes' );
 			}
 		}
+	}
+
+	/**
+	 * Whether an order took balance from a coupon. Purchased gift cards are known by their order
+	 * meta; Pro's imported, bulk and ThankYou cards by the amount recorded when they were redeemed.
+	 *
+	 * @param WC_Order             $order     Order.
+	 * @param WC_Order_Item_Coupon $item      Coupon line.
+	 * @param int                  $coupon_id Coupon ID.
+	 * @return bool
+	 */
+	private function wps_wgm_order_used_giftcard_balance( $order, $item, $coupon_id ) {
+		$used = '' !== (string) get_post_meta( $coupon_id, 'wps_wgm_giftcard_coupon', true )
+			|| '' !== (string) $item->get_meta( '_wps_wgm_base_deducted', true )
+			|| ( class_exists( 'Wps_Wgm_Transactions' ) && null !== Wps_Wgm_Transactions::net_deducted( $coupon_id, $order->get_id() ) );
+
+		/**
+		 * Filter whether an order took balance from a coupon, so it is given back when the order fails,
+		 * is cancelled or is refunded.
+		 *
+		 * @since 3.3.0
+		 * @param bool                 $used      Whether balance was taken.
+		 * @param int                  $coupon_id Coupon ID.
+		 * @param WC_Order             $order     Order.
+		 * @param WC_Order_Item_Coupon $item      Coupon line.
+		 */
+		return (bool) apply_filters( 'wps_wgm_order_used_gift_card_balance', $used, $coupon_id, $order, $item );
 	}
 
 	/**
