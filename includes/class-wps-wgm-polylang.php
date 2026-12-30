@@ -444,6 +444,7 @@ class Wps_Wgm_Polylang {
 	 * front-end page is checked first there. Classic checkout uses the request
 	 * language and falls back to the cookie.
 	 *
+	 * @param WC_Order|null $order Order being placed, if any.
 	 * @return string Language slug, or '' when unknown.
 	 */
 	private static function get_checkout_lang( $order = null ) {
