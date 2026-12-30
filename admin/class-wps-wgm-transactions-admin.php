@@ -27,7 +27,7 @@ class Wps_Wgm_Transactions_Admin {
 	const PAGE = 'wps-wgm-transactions';
 
 	/**
-	 * admin-post action and nonce for the CSV export.
+	 * Action (admin-post) and nonce for the CSV export.
 	 */
 	const EXPORT_ACTION = 'wps_wgm_export_transactions';
 
@@ -181,6 +181,7 @@ class Wps_Wgm_Transactions_Admin {
 					)
 				)
 			);
+			$row_count = count( $rows );
 			foreach ( $rows as $row ) {
 				$date = Wps_Wgm_Transactions::row_date( $row );
 				$user = $row->user_id ? get_userdata( $row->user_id ) : false;
@@ -203,7 +204,7 @@ class Wps_Wgm_Transactions_Admin {
 				);
 			}
 			++$page;
-		} while ( count( $rows ) === 500 );
+		} while ( 500 === $row_count );
 
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		exit;

@@ -343,6 +343,7 @@ Please visit [**WP Swings Gift cards Knowledge Base**](https://support.wpswings.
 * New: "Free vs Pro" tab in Gift Cards → Settings comparing the free and Pro features side by side. It replaces the "Premium Features" tab and is shown only when Pro is not active.
 * Fix: Gift card balances stored with a currency symbol are read correctly when the card is used, instead of being set to 0.
 * Fix: Imported offline and ThankYou coupons (Giftware Pro) also get their balance back when an order fails, is cancelled or is refunded.
+* Fix: Setup wizard: toggles and their labels are on one line, and the tick and card icons are centered.
 
 = 3.2.13 - Released on 29 Oct 2026 =
 * New: My Account → "My Gift Cards" tab listing cards bought and received, with remaining balance, expiry date, usage history, and a resend-email button.

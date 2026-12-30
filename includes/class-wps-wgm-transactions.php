@@ -432,20 +432,21 @@ class Wps_Wgm_Transactions {
 	/**
 	 * Write a transaction row.
 	 *
-	 * @param array $args {
-	 *     @type int    $coupon_id      Required.
-	 *     @type string $type           One of get_types().
-	 *     @type float  $balance_before Balance before the change.
-	 *     @type float  $balance_after  Balance after the change.
-	 *     @type float  $amount_change  Defaults to after minus before.
-	 *     @type int    $order_id       Related order.
-	 *     @type int    $user_id        Who made the change. Defaults to the current user.
-	 *     @type string $source         One of get_sources().
-	 *     @type string $note           Free text.
-	 *     @type array  $meta           Extra data, stored as JSON.
-	 *     @type string $currency       Defaults to the store currency.
-	 *     @type string $created_at     GMT datetime. Defaults to now.
-	 * }
+	 * Keys of $args:
+	 * - coupon_id (int): Required.
+	 * - type (string): One of get_types().
+	 * - balance_before (float): Balance before the change.
+	 * - balance_after (float): Balance after the change.
+	 * - amount_change (float): Defaults to after minus before.
+	 * - order_id (int): Related order.
+	 * - user_id (int): Who made the change. Defaults to the current user.
+	 * - source (string): One of get_sources().
+	 * - note (string): Free text.
+	 * - meta (array): Extra data, stored as JSON.
+	 * - currency (string): Defaults to the store currency.
+	 * - created_at (string): GMT datetime. Defaults to now.
+	 *
+	 * @param array $args Row data, see above.
 	 * @return int|false Row ID.
 	 */
 	public static function log( $args ) {
@@ -655,8 +656,8 @@ class Wps_Wgm_Transactions {
 	/**
 	 * Log a newly created gift card.
 	 *
-	 * @param int    $coupon_id Coupon ID.
-	 * @param array  $args      Optional order_id, source, note, meta.
+	 * @param int   $coupon_id Coupon ID.
+	 * @param array $args      Optional order_id, source, note, meta.
 	 * @return int|false
 	 */
 	public static function log_issued( $coupon_id, $args = array() ) {
@@ -1876,43 +1877,5 @@ class Wps_Wgm_Transactions {
 			'messages'       => array(),
 			'done'           => true,
 		);
-	}
-}
-
-if ( ! function_exists( 'wps_wgm_update_coupon_amount_with_context' ) ) {
-	/**
-	 * Update a gift card balance with a transaction-log label. Behaves exactly like
-	 * update_post_meta() on coupon_amount; the label only names the change in the log.
-	 *
-	 * @param int    $coupon_id Coupon ID.
-	 * @param mixed  $amount    New balance.
-	 * @param string $type      Transaction type.
-	 * @param string $source    Source.
-	 * @param array  $args      Optional order_id, note, meta.
-	 * @return void
-	 */
-	function wps_wgm_update_coupon_amount_with_context( $coupon_id, $amount, $type, $source = '', $args = array() ) {
-		$args['coupon_id'] = $coupon_id;
-		if ( $source ) {
-			$args['source'] = $source;
-		}
-		Wps_Wgm_Transactions::set_context( $type, $args );
-		try {
-			update_post_meta( $coupon_id, 'coupon_amount', $amount );
-		} finally {
-			Wps_Wgm_Transactions::clear_context();
-		}
-	}
-}
-
-if ( ! function_exists( 'wps_wgm_log_transaction' ) ) {
-	/**
-	 * Write a gift card transaction row. See Wps_Wgm_Transactions::log() for the arguments.
-	 *
-	 * @param array $args Row data.
-	 * @return int|false Row ID.
-	 */
-	function wps_wgm_log_transaction( $args ) {
-		return Wps_Wgm_Transactions::log( $args );
 	}
 }

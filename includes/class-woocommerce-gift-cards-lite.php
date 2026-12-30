@@ -160,6 +160,7 @@ class Woocommerce_Gift_Cards_Lite {
 		 * The class responsible for the gift card transaction log (balance audit trail).
 		 */
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-wgm-transactions.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/wps-wgm-transactions-functions.php';
 		Wps_Wgm_Transactions::init();
 		if ( is_admin() ) {
 			require_once plugin_dir_path( __DIR__ ) . 'admin/class-wps-wgm-transactions-admin.php';

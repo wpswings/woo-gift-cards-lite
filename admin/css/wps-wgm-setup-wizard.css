@@ -189,6 +189,14 @@
 	color: #374151;
 }
 
+/* A toggle's label sits on the same line as the toggle, its description below (#363). */
+.wps-wgm-sw-form-group > .wps-wgm-sw-switch + label:not(.wps-wgm-sw-switch):not(.wps-wgm-sw-template-card) {
+	display: inline-block;
+	max-width: calc(100% - 72px);
+	margin-bottom: 0;
+	vertical-align: middle;
+}
+
 .wps-wgm-sw-input,
 .wps-wgm-sw-select,
 .wps-wgm-sw-textarea {
@@ -230,7 +238,7 @@
 	display: inline-block;
 	width: 52px;
 	height: 28px;
-	margin-right: 12px;
+	margin-inline-end: 12px;
 	vertical-align: middle;
 }
 
@@ -309,6 +317,11 @@
 	margin-bottom: 12px;
 }
 
+.wps-wgm-sw-template-icon .dashicons {
+	margin-right: auto;
+	margin-left: auto;
+}
+
 .wps-wgm-sw-template-card span {
 	display: block;
 	font-size: 14px;
@@ -326,9 +339,12 @@
 	position: absolute;
 	top: 10px;
 	right: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	width: 24px;
 	height: 24px;
-	line-height: 24px;
+	line-height: 1;
 	background: #3b82f6;
 	color: white;
 	border-radius: 50%;
@@ -387,7 +403,8 @@
 }
 
 .wps-wgm-sw-info-box ul {
-	padding-left: 20px;
+	padding-inline-start: 20px;
+	list-style: disc;
 }
 
 .wps-wgm-sw-success-box {
@@ -636,7 +653,11 @@
 
 .wps-wgm-sw-master-enable label:last-child {
 	font-size: 18px;
-	margin-left: 15px;
+	margin-inline-start: 15px;
+}
+
+.wps-wgm-sw-form-group.wps-wgm-sw-master-enable > .wps-wgm-sw-switch-large + label:not(.wps-wgm-sw-switch):not(.wps-wgm-sw-template-card) {
+	max-width: calc(100% - 116px);
 }
 
 /* Complete step (same look as the Points and Rewards wizard, as classes instead of inline styles) */

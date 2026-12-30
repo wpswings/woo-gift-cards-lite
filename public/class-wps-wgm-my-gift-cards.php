@@ -459,9 +459,10 @@ class Wps_Wgm_My_Gift_Cards {
 	 * everything after comes from the log, so restores, recharges, admin edits and expiry
 	 * show too. With no log rows the result equals the order-based history.
 	 *
-	 * @param string[] $codes   Gift card codes.
-	 * @param int      $user_id Viewing user ID; order links are only shown for their own orders.
-	 * @param array    $history Order-based history keyed by lowercase code.
+	 * @param string[] $codes      Gift card codes.
+	 * @param int      $user_id    Viewing user ID; order links are only shown for their own orders.
+	 * @param array    $history    Order-based history keyed by lowercase code.
+	 * @param array    $coupon_ids Coupon IDs keyed by gift card code, if known.
 	 * @return array Entries keyed by lowercase code, newest first. Each has date, amount (positive),
 	 *               sign ('+' or '-'), label, currency, order_number and order_url.
 	 */
