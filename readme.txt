@@ -3,9 +3,9 @@ Contributors: wpswings
 Donate link:  https://wpswings.com/
 Tags: gift, gift card, gift certificates, woocommerce gift cards, gift vouchers
 Requires at least: 6.9
-Tested up to: 7.1.5
+Tested up to: 7.2
 WC requires at least: 6.5
-WC tested up to: 11.3.1
+WC tested up to: 11.4.2
 Stable tag:  3.3.0
 Requires PHP: 7.4
 License: GPL-3.0+
@@ -334,7 +334,7 @@ Please visit [**WP Swings Gift cards Knowledge Base**](https://support.wpswings.
 
 == Changelog ==
 
-= 3.3.0 - Released on 02 Jan 2027 =
+= 3.3.0 - Released on 01 Jan 2027 =
 * New: Gift card transaction log: every balance change is recorded with the balance before and after, order, user and source, viewable under Gift Cards → Transactions with filters and CSV export.
 * New: Polylang compatibility (Polylang for WooCommerce not required): gift card products, card designs and email settings can be translated, gift card emails are sent in the customer's order language, and gift card codes work on every language version of the store.
 * New: Multi-currency hooks so Giftware Pro can show gift card prices in the shopper's currency and keep balances in the base currency (used for FOX - Currency Switcher support).
