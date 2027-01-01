@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Gift Cards For WooCommerce 3.2.13\n"
-"POT-Creation-Date: 2026-10-29 11:49+0530\n"
-"PO-Revision-Date: 2026-10-29 11:49+0530\n"
+"Project-Id-Version: Ultimate Gift Cards For WooCommerce 3.3.0\n"
+"POT-Creation-Date: 2027-01-01 15:55+0530\n"
+"PO-Revision-Date: 2027-01-01 15:55+0530\n"
 "Last-Translator: \n"
 "Language-Team: WP Swings\n"
 "Language: en_US\n"
@@ -17,732 +17,752 @@ msgstr ""
 "__;_e;_n;_x;_ex;_nx;esc_attr__;esc_attr_e;esc_attr_x;esc_html;esc_html__;esc_html_e;esc_html_x;_n_noop;_nx_noop;translate_nooped_plural\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:171
-#: admin/class-woocommerce-gift-cards-lite-admin.php:347
-#: admin/class-woocommerce-gift-cards-lite-admin.php:829
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1542
+#: admin/class-woocommerce-gift-cards-lite-admin.php:175
+#: admin/class-woocommerce-gift-cards-lite-admin.php:357
+#: admin/class-woocommerce-gift-cards-lite-admin.php:863
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1576
 #: admin/partials/class-wps-wgm-giftcard-report-list.php:311
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:384
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:985
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:226
-#: includes/class-makewebbetter-onboarding-helper.php:890
-#: includes/class-woocommerce-gift-cards-common-function.php:640
-#: public/class-woocommerce-gift-cards-lite-public.php:2083
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:916
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:231
+#: includes/class-makewebbetter-onboarding-helper.php:895
+#: includes/class-woocommerce-gift-cards-common-function.php:678
+#: public/class-woocommerce-gift-cards-lite-public.php:2309
 msgid "Nonce Not verified"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:266
+#: admin/class-woocommerce-gift-cards-lite-admin.php:275
 #, php-format
 msgid "Please enter in decimal (%s) format without thousand separators."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:268
+#: admin/class-woocommerce-gift-cards-lite-admin.php:277
 #, php-format
 msgid ""
 "Please enter in monetary decimal (%s) format without thousand separators and "
 "currency symbols."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:269
+#: admin/class-woocommerce-gift-cards-lite-admin.php:278
 msgid "Please enter in country code with two capital letters."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:270
+#: admin/class-woocommerce-gift-cards-lite-admin.php:279
 msgid "Please enter in a value less than the regular price."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:274
+#: admin/class-woocommerce-gift-cards-lite-admin.php:283
+#: includes/class-wps-wgm-transactions.php:318
 msgid "Import"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:275
+#: admin/class-woocommerce-gift-cards-lite-admin.php:284
 msgid "Export"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:314
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:360
+#: admin/class-woocommerce-gift-cards-lite-admin.php:323
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:365
 #: woocommerce_gift_cards_lite.php:121
 msgid "Settings"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:316
-msgid "Premium Plugin"
+#: admin/class-woocommerce-gift-cards-lite-admin.php:326
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:117
+msgid "Free vs Pro"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:369
-#: admin/class-woocommerce-gift-cards-lite-admin.php:670
-#: admin/class-woocommerce-gift-cards-lite-admin.php:911
-#: admin/class-woocommerce-gift-cards-lite-admin.php:913
-#: public/class-woocommerce-gift-cards-lite-public.php:3933
-#: woocommerce_gift_cards_lite.php:253 woocommerce_gift_cards_lite.php:265
-#: woocommerce_gift_cards_lite.php:266
+#: admin/class-woocommerce-gift-cards-lite-admin.php:403
+#: admin/class-woocommerce-gift-cards-lite-admin.php:704
+#: admin/class-woocommerce-gift-cards-lite-admin.php:945
+#: admin/class-woocommerce-gift-cards-lite-admin.php:947
+#: admin/class-wps-wgm-setup-wizard.php:224
+#: admin/class-wps-wgm-setup-wizard.php:400
+#: admin/class-wps-wgm-setup-wizard.php:463
+#: admin/partials/setup-wizard/step-product.php:51
+#: public/class-woocommerce-gift-cards-lite-public.php:4018
+#: woocommerce_gift_cards_lite.php:379 woocommerce_gift_cards_lite.php:391
+#: woocommerce_gift_cards_lite.php:392
 msgid "Gift Card"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:384
-#: admin/class-woocommerce-gift-cards-lite-admin.php:460
+#: admin/class-woocommerce-gift-cards-lite-admin.php:418
+#: admin/class-woocommerce-gift-cards-lite-admin.php:494
 msgid "Default Price"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:385
+#: admin/class-woocommerce-gift-cards-lite-admin.php:419
+#: admin/partials/setup-wizard/step-product.php:29
 msgid "Price Range"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:386
+#: admin/class-woocommerce-gift-cards-lite-admin.php:420
 msgid "Selected Price"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:387
+#: admin/class-woocommerce-gift-cards-lite-admin.php:421
 msgid "User Price"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:388
+#: admin/class-woocommerce-gift-cards-lite-admin.php:422
 msgid "Variable Price"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:462
+#: admin/class-woocommerce-gift-cards-lite-admin.php:496
 msgid ""
 "Gift card default price. if you are using Price range pricing type then try "
 "to add default price in between from and to range"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:471
+#: admin/class-woocommerce-gift-cards-lite-admin.php:505
 msgid "Pricing type"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:481
+#: admin/class-woocommerce-gift-cards-lite-admin.php:515
 msgid "From Price"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:483
+#: admin/class-woocommerce-gift-cards-lite-admin.php:517
 msgid "Gift card price range start from."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:493
+#: admin/class-woocommerce-gift-cards-lite-admin.php:527
 msgid "To Price"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:495
+#: admin/class-woocommerce-gift-cards-lite-admin.php:529
 msgid "Gift card price range end to."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:505
-#: admin/class-woocommerce-gift-cards-lite-admin.php:530
+#: admin/class-woocommerce-gift-cards-lite-admin.php:539
+#: admin/class-woocommerce-gift-cards-lite-admin.php:564
 msgid "Price"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:507
+#: admin/class-woocommerce-gift-cards-lite-admin.php:541
 msgid "Enter price using separator |. Ex : (10 | 20)"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:516
+#: admin/class-woocommerce-gift-cards-lite-admin.php:550
 msgid "Set Minimum Price"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:518
+#: admin/class-woocommerce-gift-cards-lite-admin.php:552
 msgid "Leave Empty for No Minimum Gift card price."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:529
+#: admin/class-woocommerce-gift-cards-lite-admin.php:563
 msgid "Description"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:547
+#: admin/class-woocommerce-gift-cards-lite-admin.php:581
 msgid "Remove"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:554
+#: admin/class-woocommerce-gift-cards-lite-admin.php:588
 msgid "Add"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:560
-#: admin/class-woocommerce-gift-cards-lite-admin.php:565
+#: admin/class-woocommerce-gift-cards-lite-admin.php:594
+#: admin/class-woocommerce-gift-cards-lite-admin.php:599
 msgid "Instruction"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:561
+#: admin/class-woocommerce-gift-cards-lite-admin.php:595
 msgid "WooCommerce Product regular price is used as a gift card price."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:566
+#: admin/class-woocommerce-gift-cards-lite-admin.php:600
 msgid "Users can purchase any amount of Gift Card."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:578
+#: admin/class-woocommerce-gift-cards-lite-admin.php:612
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:39
 msgid "Email Template"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:861
+#: admin/class-woocommerce-gift-cards-lite-admin.php:895
 msgid "Gift Coupon"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:910
-#: admin/class-woocommerce-gift-cards-lite-admin.php:912
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2019
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2022
+#: admin/class-woocommerce-gift-cards-lite-admin.php:944
+#: admin/class-woocommerce-gift-cards-lite-admin.php:946
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2053
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2056
 #: admin/class-wps-wgm-ai-assistant.php:235
+#: admin/partials/setup-wizard/step-complete.php:34
 msgid "Gift Cards"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:914
+#: admin/class-woocommerce-gift-cards-lite-admin.php:948
 msgid "Add New"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:915
+#: admin/class-woocommerce-gift-cards-lite-admin.php:949
 msgid "Add New Gift Card"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:916
+#: admin/class-woocommerce-gift-cards-lite-admin.php:950
 msgid "New Gift Card"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:917
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2482
+#: admin/class-woocommerce-gift-cards-lite-admin.php:951
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2516
 msgid "Edit Gift Card"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:918
+#: admin/class-woocommerce-gift-cards-lite-admin.php:952
 msgid "View Gift Card"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:919
+#: admin/class-woocommerce-gift-cards-lite-admin.php:953
 msgid "Templates"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:920
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:993
+#: admin/class-woocommerce-gift-cards-lite-admin.php:954
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:924
 msgid "Search Gift Cards"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:921
+#: admin/class-woocommerce-gift-cards-lite-admin.php:955
 msgid "Parent Gift Cards:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:922
+#: admin/class-woocommerce-gift-cards-lite-admin.php:956
 msgid "No gift cards found."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:923
+#: admin/class-woocommerce-gift-cards-lite-admin.php:957
 msgid "No gift cards found in Trash."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:931
+#: admin/class-woocommerce-gift-cards-lite-admin.php:965
 msgid "Description."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:966
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1000
 msgid "Instruction for using Shortcode"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:970
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1004
 msgid "SHORTCODE"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:971
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1005
 msgid "DESCRIPTION."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:975
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1009
 msgid "Replace with the logo of the company on the email template."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:979
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1013
 msgid "Replace with the email of the user to which gift card send."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:983
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1017
 msgid "Replace with email/name of the user who sends the gift card."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:987
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1021
 msgid "Replace with Message of the user who sends the gift card."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:991
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1025
 msgid "Replace with Gift Card Amount."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:995
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1029
 msgid "Replace with Gift Card Coupon Code."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:999
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1033
 msgid "Replace with Default event image set on Setting."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1003
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1037
 msgid "Replace with Gift Card Expiry Date."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1007
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1041
 msgid "Replace with Disclaimer on Gift Card."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1011
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1045
 msgid "Replace with Gift Card Purchase Date."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1015
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1049
 msgid "Replaced with Variable Product Description."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1019
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1053
 msgid "Replaced with giftcard delivery method."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1311
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1345
 msgid "Preview"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1361
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1395
 msgid "from@example.com"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1362
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1396
 msgid "to@example.com"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1363
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1397
 msgid "Your gift message will appear here which you send to your receiver. "
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1411
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1445
 msgid "Demo"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1412
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:182
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1446
+#: admin/partials/setup-wizard/step-complete.php:152
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:187
 msgid "Documentation"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1413
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1447
 msgid "Video"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1414
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:392
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1448
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:400
 msgid "Support"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1415
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1449
 msgid "Services"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1627
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1661
 msgid "Welcome to Ultimate Gift Cards For WooCommerce"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1627
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1661
 msgid "– Create and sell multiple gift cards with ease."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1637
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1671
 msgid "Enable Gift Cards"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1714
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1748
 msgid "Import Templates"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1714
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1748
 msgid "Import Templates <span style=\"color:#00FF00;\">Pro</span>"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1769
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1803
 msgid "Import Gift Card Templates"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1774
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1808
 msgid "Filter Gift Card Templates"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1778
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1812
 msgid "Import All Gift Card Templates At Once"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1834
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1868
 msgid "Import this template."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1901
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1935
 msgid "Convert Coupon into Points"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1905
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1939
 msgid ""
 "By enabling this setting, users have the ability to redeem their coupons and "
 "convert them into points."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1906
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1940
 msgid "Enable this to convert coupons amount into points."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1909
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1943
 msgid "Enter Coupon redeem conversion rate"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1928
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1962
 msgid " Points "
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1948
-#: public/class-woocommerce-gift-cards-lite-public.php:3152
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1982
+#: public/class-woocommerce-gift-cards-lite-public.php:3499
 msgid "Gift Coupon Redeem Points"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1955
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1989
 msgid "Date & Time"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1958
-#: public/class-woocommerce-gift-cards-lite-public.php:3161
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1992
+#: public/class-woocommerce-gift-cards-lite-public.php:3508
 msgid "Point Status"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:1961
+#: admin/class-woocommerce-gift-cards-lite-admin.php:1995
 msgid "Coupon Name."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2001
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2035
 msgid "GC Reports"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2057
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2083
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3533
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2091
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2117
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3572
+#: admin/class-wps-wgm-setup-wizard.php:288
+#: includes/class-makewebbetter-onboarding-helper.php:874
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2088
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2122
 msgid "Invalid coupon ID."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2095
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2129
 msgid "Gift card email sent successfully!"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2114
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3528
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2148
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3567
 msgid "Security check failed."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2119
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2153
+#: admin/class-wps-wgm-transactions-admin.php:101
 msgid "You do not have permission to view this page."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2225
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2228
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2259
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2262
 #: admin/partials/class-wps-wgm-giftcard-report-list.php:210
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:541
-#: public/class-woocommerce-gift-cards-lite-public.php:3915
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:560
+#: public/class-woocommerce-gift-cards-lite-public.php:4000
 msgid "No Expiry"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2236
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2255
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3640
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2270
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2289
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3679
 #: admin/partials/class-wps-wgm-giftcard-report-list.php:212
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:560
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:26
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:63
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:579
+#: includes/class-wps-wgm-transactions.php:292
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:28
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:67
 msgid "Expired"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2240
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2244
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2274
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2278
 #, php-format
 msgid "%d days remaining"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2258
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:566
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2292
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:585
 msgid "Fully Redeemed"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2261
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:563
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2295
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:582
 msgid "Partially Used"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2264
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:569
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:24
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:62
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2298
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:588
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:26
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:66
 msgid "Active"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2279
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2359
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2313
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2393
 #: wps-wgc-lite-gdpr.php:89
 msgid "Gift Card Details"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2281
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3603
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2315
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3642
 msgid "Code:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2296
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2330
 msgid "Original Amount"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2303
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2337
 msgid "Used"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2310
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2344
 msgid "Remaining"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2318
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2352
 msgid "Usage"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2330
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2364
 msgid "Purchase Information"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2333
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2367
 msgid "Purchased Date"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2337
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2371
 msgid "Order ID"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2345
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2379
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:35
 msgid "Product"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2351
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2385
 msgid "Times Used"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2362
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2396
 msgid "Recipient"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2368
-#: public/class-woocommerce-gift-cards-lite-public.php:598
-#: public/class-woocommerce-gift-cards-lite-public.php:606
-#: public/class-woocommerce-gift-cards-lite-public.php:938
-#: public/class-woocommerce-gift-cards-lite-public.php:2896
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:182
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:265
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2402
+#: admin/partials/class-wps-wgm-transactions-list.php:131
+#: admin/partials/setup-wizard/step-product.php:92
+#: public/class-woocommerce-gift-cards-lite-public.php:626
+#: public/class-woocommerce-gift-cards-lite-public.php:634
+#: public/class-woocommerce-gift-cards-lite-public.php:1056
+#: public/class-woocommerce-gift-cards-lite-public.php:3211
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:197
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:280
 msgid "From"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2372
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2406
 msgid "Scheduled Date"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2376
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2410
 #: admin/class-wps-wgm-ai-assistant.php:212
-#: public/class-woocommerce-gift-cards-lite-public.php:2902
+#: public/class-woocommerce-gift-cards-lite-public.php:3217
 msgid "Message"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2377
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2411
 msgid "-"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2381
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2415
 msgid "Variable Price Description"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2390
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2424
 msgid "Expiry Information"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2393
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2427
 #: admin/partials/class-wps-wgm-giftcard-report-list.php:263
 msgid "Expiry Date"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2397
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2431
 #: admin/partials/class-wps-wgm-giftcard-report-list.php:256
 msgid "Status"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2411
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2445
 msgid "Group Contributions"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2436
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2470
 msgid "Redemption History"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2453
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2487
+#: admin/class-wps-wgm-transactions-admin.php:165
+#: admin/class-wps-wgm-transactions-admin.php:272
+#: admin/partials/class-wps-wgm-transactions-list.php:61
 msgid "Order"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2469
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:302
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2503
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:321
 msgid "This gift card has not been used yet."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2478
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2512
 #: admin/partials/class-wps-wgm-giftcard-report-list.php:236
 msgid "Resend Email"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:2486
+#: admin/class-woocommerce-gift-cards-lite-admin.php:2520
 msgid "Print Details"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3270
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3309
 msgid "Disable Coupons"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3271
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3310
 msgid "Enable Coupons"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3325
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3364
 #, php-format
 msgid "%s coupon disabled."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3336
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3375
 #, php-format
 msgid "%s coupon enabled."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3356
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3395
 msgid "Enable/Disable"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3371
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:27
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3410
+#: admin/partials/setup-wizard/step-complete.php:18
+#: includes/class-wps-wgm-transactions.php:294
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:29
 msgid "Disabled"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3373
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3412
+#: admin/partials/setup-wizard/step-complete.php:17
 msgid "Enabled"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3384
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3423
 msgid "Gift Card Summary"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3450
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3489
 msgid "Total Gift Cards Issued:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3451
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3490
 msgid "Total Value Issued:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3452
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3491
 msgid "Total Value Redeemed:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3453
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3492
 msgid "Total Expired Value:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3454
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3493
 msgid "Remaining Balance:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3459
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3498
 msgid "Quick Gift Card Lookup"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3461
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3500
 msgid "Enter gift card code..."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3462
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3501
 msgid "Search"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3463
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3502
 msgid "Searching..."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3474
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3539
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3513
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3578
 msgid "Please enter a gift card code."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3503
-#: public/class-woocommerce-gift-cards-lite-public.php:2693
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3542
+#: public/class-woocommerce-gift-cards-lite-public.php:3008
 msgid "An error occurred. Please try again."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3545
-#: public/class-wps-wgm-my-gift-cards.php:458
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3584
+#: public/class-wps-wgm-my-gift-cards.php:578
 msgid "Gift card not found."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3551
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3590
 msgid "This is not a valid gift card."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3565
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3604
 msgid "No expiry"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3593
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3632
 msgid "EXPIRED"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3595
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3634
 msgid "USED"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3597
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3636
 msgid "ACTIVE"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3607
-#: public/class-woocommerce-gift-cards-lite-public.php:2780
-#: public/class-woocommerce-gift-cards-lite-public.php:2795
-#: public/class-woocommerce-gift-cards-lite-public.php:2810
-#: public/class-woocommerce-gift-cards-lite-public.php:2817
-#: public/class-woocommerce-gift-cards-lite-public.php:2824
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3646
+#: public/class-woocommerce-gift-cards-lite-public.php:3095
+#: public/class-woocommerce-gift-cards-lite-public.php:3110
+#: public/class-woocommerce-gift-cards-lite-public.php:3125
+#: public/class-woocommerce-gift-cards-lite-public.php:3132
+#: public/class-woocommerce-gift-cards-lite-public.php:3139
 msgid "Balance:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3611
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3650
 msgid "Original Amount:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3616
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3655
 msgid "Total Used:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3622
-#: public/class-woocommerce-gift-cards-lite-public.php:3971
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3661
+#: public/class-woocommerce-gift-cards-lite-public.php:4056
 msgid "Recipient:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3632
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3671
 msgid "Sender:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3637
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3676
 msgid "Expiry:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3646
-#: public/class-woocommerce-gift-cards-lite-public.php:3991
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3685
+#: public/class-woocommerce-gift-cards-lite-public.php:4076
 msgid "Message:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3652
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3691
 msgid "Order ID:"
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3700
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3739
 msgid "No Smart Coupons found to migrate."
 msgstr ""
 
-#: admin/class-woocommerce-gift-cards-lite-admin.php:3743
+#: admin/class-woocommerce-gift-cards-lite-admin.php:3782
 #, php-format
 msgid "%d Smart Coupons successfully migrated to Gift Cards."
 msgstr ""
@@ -754,6 +774,7 @@ msgid "Gift Card AI Assistant"
 msgstr ""
 
 #: admin/class-wps-wgm-ai-assistant.php:112
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:72
 msgid "AI Assistant"
 msgstr ""
 
@@ -1033,6 +1054,291 @@ msgstr ""
 msgid "Cancelled. Nothing was changed."
 msgstr ""
 
+#: admin/class-wps-wgm-setup-wizard.php:173
+#: admin/class-wps-wgm-setup-wizard.php:174
+msgid "Gift Cards Setup Wizard"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:220
+#: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:16
+msgid "Enable"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:221
+msgid "Rules"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:222
+#: admin/partials/setup-wizard/step-complete.php:64
+msgid "Delivery"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:223
+msgid "Experience"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:225
+msgid "Complete"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:252
+msgid "Saving..."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:253
+#: admin/class-wps-wgm-setup-wizard.php:309
+msgid "Settings saved successfully!"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:254
+msgid "Failed to save settings. Please try again."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:255
+msgid "Please fix the highlighted fields."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:256
+msgid "This field is required."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:258
+#, php-format
+msgid "Enter a number from %1$s to %2$s."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:260
+#, php-format
+msgid "Enter %s or more."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:261
+msgid "Enter a whole number."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:262
+msgid "Enter a valid number."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:263
+msgid "Please check this value."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:265
+#, php-format
+msgid "Step %1$s of %2$s: %3$s"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:266
+msgid "Review and save"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:268
+#, php-format
+msgid "Fixed price: %s"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:270
+#, php-format
+msgid "Amounts: %s"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:272
+#, php-format
+msgid "Any amount from %1$s to %2$s"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:293
+msgid "No data received. Please try again."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:415
+msgid "Please enter at least one gift card amount greater than 0."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:425
+msgid "Please enter a gift card amount range greater than 0."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:439
+msgid "Please enter a gift card amount greater than 0."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:452
+msgid "The gift card product could not be created. Please try again."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:541
+msgid "Gift card setup is complete."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:545
+#, php-format
+msgid "Your gift card product \"%s\" has been created."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:547
+msgid "Edit product"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:549
+msgid "View in shop"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:552
+msgid "You can change every option here at any time."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:585
+msgid "Email to Recipient"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:586
+msgid "The gift card is emailed to the recipient the buyer enters."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:590
+#: includes/class-woocommerce-gift-cards-common-function.php:189
+#: public/class-woocommerce-gift-cards-lite-public.php:1071
+#: public/class-woocommerce-gift-cards-lite-public.php:2358
+msgid "Downloadable"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:591
+msgid "The buyer downloads the gift card and gives it in person."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:696
+msgid "Ultimate Gift Cards for WooCommerce is not set up yet."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:697
+msgid ""
+"The setup wizard takes about two minutes and can create your first gift card "
+"product."
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:700
+msgid "Run the setup wizard"
+msgstr ""
+
+#: admin/class-wps-wgm-setup-wizard.php:701
+msgid "Dismiss"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:58
+#: admin/class-wps-wgm-transactions-admin.php:118
+msgid "Gift Card Transactions"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:59
+msgid "Transactions"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:119
+msgid "Export CSV"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:121
+msgid ""
+"Every change to a gift card balance: issue, redemption, restore, admin edit, "
+"recharge and expiry."
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:123
+msgid ""
+"The From date is after the To date, so the date filter was not applied. "
+"Please choose a valid date range."
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:141
+msgid "You do not have permission to export gift card transactions."
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:158
+#: admin/class-wps-wgm-transactions-admin.php:268
+#: admin/partials/class-wps-wgm-transactions-list.php:55
+#: includes/class-wps-wgm-transactions.php:1677
+#: public/class-woocommerce-gift-cards-lite-public.php:3505
+msgid "Date"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:159
+#: admin/partials/class-wps-wgm-transactions-list.php:118
+#: includes/class-wps-wgm-transactions.php:1665
+msgid "Gift card code"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:160
+#: admin/class-wps-wgm-transactions-admin.php:269
+#: admin/partials/class-wps-wgm-transactions-list.php:57
+#: includes/class-wps-wgm-transactions.php:1669
+msgid "Type"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:161
+#: admin/class-wps-wgm-transactions-admin.php:270
+#: admin/partials/class-wps-wgm-transactions-list.php:58
+#: includes/class-wps-wgm-transactions.php:1673
+msgid "Amount"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:162
+msgid "Balance before"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:163
+msgid "Balance after"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:164
+msgid "Currency"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:166
+msgid "User"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:167
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:266
+#: admin/partials/class-wps-wgm-transactions-list.php:63
+msgid "Source"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:168
+#: admin/partials/class-wps-wgm-transactions-list.php:64
+msgid "Note"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:239
+msgid "Gift Card History"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:261
+msgid "No balance changes recorded yet."
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:271
+msgid "Balance"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:273
+#: admin/partials/class-wps-wgm-transactions-list.php:62
+msgid "By"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:290
+msgid "View full history"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:374
+msgid "System"
+msgstr ""
+
+#: admin/class-wps-wgm-transactions-admin.php:374
+msgid "Guest"
+msgstr ""
+
 #: admin/partials/class-wps-wgm-giftcard-report-list.php:35
 msgid "Total Gift Cards Issued"
 msgstr ""
@@ -1127,6 +1433,8 @@ msgid "View Details"
 msgstr ""
 
 #: admin/partials/class-wps-wgm-giftcard-report-list.php:257
+#: admin/partials/setup-wizard/step-complete.php:56
+#: admin/partials/setup-wizard/step-rules.php:30
 msgid "Gift Card Code"
 msgstr ""
 
@@ -1158,10 +1466,6 @@ msgstr ""
 msgid "Buyer Email"
 msgstr ""
 
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:266
-msgid "Source"
-msgstr ""
-
 #: admin/partials/class-wps-wgm-giftcard-report-list.php:267
 msgid "Action"
 msgstr ""
@@ -1178,21 +1482,574 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:576
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:595
 msgid "Imported"
 msgstr ""
 
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:578
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:597
 msgid "Offline"
 msgstr ""
 
-#: admin/partials/class-wps-wgm-giftcard-report-list.php:580
+#: admin/partials/class-wps-wgm-giftcard-report-list.php:599
 msgid "Online"
 msgstr ""
 
+#: admin/partials/class-wps-wgm-transactions-list.php:56
+msgid "Gift card"
+msgstr ""
+
+#: admin/partials/class-wps-wgm-transactions-list.php:59
+msgid "Before"
+msgstr ""
+
+#: admin/partials/class-wps-wgm-transactions-list.php:60
+msgid "After"
+msgstr ""
+
+#: admin/partials/class-wps-wgm-transactions-list.php:102
+msgid "No gift card transactions found."
+msgstr ""
+
+#: admin/partials/class-wps-wgm-transactions-list.php:120
+msgid "All types"
+msgstr ""
+
+#: admin/partials/class-wps-wgm-transactions-list.php:126
+msgid "All sources"
+msgstr ""
+
+#: admin/partials/class-wps-wgm-transactions-list.php:133
+#: admin/partials/setup-wizard/step-product.php:95
+#: public/class-woocommerce-gift-cards-lite-public.php:1050
+#: public/class-woocommerce-gift-cards-lite-public.php:3214
+msgid "To"
+msgstr ""
+
+#: admin/partials/class-wps-wgm-transactions-list.php:138
+msgid "Filter"
+msgstr ""
+
+#: admin/partials/class-wps-wgm-transactions-list.php:139
+msgid "The From date must be on or before the To date."
+msgstr ""
+
+#: admin/partials/class-wps-wgm-transactions-list.php:163
+msgid "Reset"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:19
+msgid "Yes"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:20
+msgid "No"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:23
+msgid "Review Your Setup"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:23
+msgid ""
+"Gift cards are switched off. \"Complete Setup\" saves your choices; enable "
+"gift cards when you are ready."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:25
+msgid "Almost Done! Review Your Setup"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:26
+msgid "Check your choices below, then click \"Complete Setup\" to save them."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:30
+msgid "Your Configuration"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:39
+msgid "Expiry & Use"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:40
+msgid "Never expires"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:40
+msgid "After "
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:40
+msgid " days"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:42
+msgid "Uses:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:43
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:53
+msgid "Unlimited"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:46
+msgid "Individual use only:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:50
+msgid "Free shipping:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:57
+msgid "No prefix"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:57
+msgid "Prefix "
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:59
+msgid " random characters"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:65
+msgid "Current setting kept"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:69
+msgid "Customer Experience"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:71
+msgid "My Gift Cards tab:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:75
+msgid "Shop page:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:76
+msgid "Listed"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:76
+msgid "Hidden"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:79
+msgid "Tax on gift cards:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:85
+msgid "Gift Card Product"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:86
+msgid "Not created"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:88
+msgid "Create one later from Products"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:96
+msgid "What Happens Next?"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:99
+msgid "Your gift card product:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:100
+msgid ""
+"it is created when you click \"Complete Setup\". The next screen links to it "
+"so you can edit or view it."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:103
+msgid "Create gift card products:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:104
+msgid "Products → Add New, then choose the \"Gift Card\" product type."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:106
+msgid "Customers buy and send:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:106
+msgid ""
+"the recipient gets the gift card code by email after the order is complete."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:107
+msgid "Track balances:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:107
+msgid ""
+"see when each gift card is issued and used, and every balance change, under "
+"Gift Cards → Transactions."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:108
+msgid "Change anything later:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:108
+msgid ""
+"all settings are under Gift Cards → Settings, where you can also run this "
+"wizard again."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:119
+msgid "Want More? Upgrade to Pro!"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:120
+msgid "Unlock powerful features to sell more gift cards"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:125
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:40
+msgid "20+ Templates with PDF"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:126
+msgid "Ready-made designs for every occasion, or create your own"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:130
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:41
+msgid "Scheduled Delivery"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:131
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:41
+msgid "Customers choose the date the gift card is sent"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:135
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:43
+msgid "QR Code & Barcode"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:136
+msgid "Secure gift cards that are easy to scan in store"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:140
+#: admin/partials/templates/wps-wgm-overview-setting.php:224
+msgid "Group Gift Cards"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:141
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:29
+msgid "Friends and family contribute to one gift card"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:145
+msgid "View Pro Features"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:145
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-complete.php:154
+msgid "Need Help?"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-delivery.php:18
+msgid "Step 3: Delivery Method"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-delivery.php:19
+msgid "Choose how the gift card reaches the person it is for."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-delivery.php:22
+msgid "How should gift cards be delivered?"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-delivery.php:37
+msgid ""
+"Your current delivery setting is kept unless you choose one of the options "
+"above."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-delivery.php:42
+#: admin/partials/setup-wizard/step-product.php:111
+msgid "Good to know:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-delivery.php:44
+msgid "The gift card email uses the template chosen on the gift card product"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-delivery.php:45
+msgid "The buyer can add a message and the sender name on the product page"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-delivery.php:46
+msgid ""
+"You can change the delivery method later under Gift Cards → Settings → "
+"Delivery Method"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-enable.php:19
+msgid "Step 1: Enable Gift Cards"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-enable.php:20
+msgid "Enable gift cards for your WooCommerce store."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-enable.php:27
+msgid "Enable Ultimate Gift Cards for WooCommerce"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-enable.php:31
+msgid "Gift cards will stay disabled"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-enable.php:32
+msgid ""
+"You can still go through the next steps: your choices are saved, and gift "
+"cards start working as soon as you enable them under Gift Cards → Settings → "
+"General."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-enable.php:36
+msgid "What happens when enabled?"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-enable.php:38
+msgid "You can create gift card products and sell them in your shop"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-enable.php:39
+msgid "A gift card code is emailed to the recipient after purchase"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-enable.php:40
+msgid "Customers redeem gift cards as coupons at cart and checkout"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-enable.php:41
+msgid "Every balance change is recorded in the gift card transaction log"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-experience.php:21
+msgid "Step 4: Customer Experience"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-experience.php:22
+msgid "Choose where customers find gift cards and how they are priced."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-experience.php:29
+msgid "My Gift Cards Tab in My Account"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-experience.php:30
+msgid ""
+"Customers see the gift cards they bought and received, with balance, expiry "
+"and usage history."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-experience.php:38
+msgid "Show Gift Cards on the Shop Page"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-experience.php:39
+msgid ""
+"List gift card products on the shop page together with your other products."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-experience.php:47
+msgid "Charge Tax on Gift Cards"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-experience.php:48
+msgid ""
+"Apply your WooCommerce tax rates to gift card products. Most stores leave "
+"this off, because tax is charged when the gift card is spent."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-experience.php:52
+msgid "Tip:"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-experience.php:53
+msgid ""
+"The My Gift Cards tab lets customers check balances and resend gift card "
+"emails themselves, which saves you support time."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:19
+msgid "Fixed Price"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:20
+msgid "One amount, for example 50."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:24
+msgid "Selected Prices"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:25
+msgid "The buyer picks one of your amounts."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:30
+msgid "The buyer enters any amount in a range."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:34
+msgid "Step 5: Your First Gift Card"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:35
+msgid ""
+"Create a gift card product that is ready to sell. You can change it, or add "
+"more, from Products at any time."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:42
+msgid "Create a gift card product for me"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:44
+msgid ""
+"Your store already has gift card products. Turn this on to add another one."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:50
+msgid "Product Name"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:55
+msgid "Pricing"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:73
+msgid "Gift Card Amount"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:82
+msgid "Amounts to Choose From"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:83
+msgid "Enter amounts separated by |, for example 25|50|100 (numbers only)."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:84
+msgid "Separate the amounts with |, for example 25|50|100."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:89
+msgid "Amount Range"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:93
+msgid "to"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:97
+msgid "The buyer can enter any amount between these two values."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:105
+msgid "Publish it now"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:106
+msgid "Turn this off to save it as a draft and review it first."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:113
+msgid "The product uses your default gift card email template"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-product.php:114
+msgid ""
+"More pricing types (User Price, Variable Price) are available in the product "
+"editor"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:20
+msgid "Step 2: Gift Card Rules"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:21
+msgid ""
+"Decide how long gift cards last, what their codes look like and how they can "
+"be used."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:24
+#: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:84
+msgid "Gift Card Expiry After Days"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:26
+msgid ""
+"Number of days after the order is completed. Use 0 for gift cards that never "
+"expire."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:32
+msgid "Prefix (optional)"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:33
+msgid "+"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:35
+msgid "random characters"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:37
+msgid ""
+"For example, prefix \"GIFT-\" and 8 characters gives codes like GIFT-"
+"A1B2C3D4. The random part is 5 to 10 characters."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:41
+msgid "Number of Times a Gift Card Can Be Used"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:43
+msgid "Use 0 for unlimited, so the balance can be spent over several orders."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:51
+msgid "Individual Use Only"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:52
+msgid "The gift card cannot be used together with other coupons or gift cards."
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:60
+msgid "Grant Free Shipping"
+msgstr ""
+
+#: admin/partials/setup-wizard/step-rules.php:61
+msgid ""
+"Orders paid with a gift card get free shipping. A Free Shipping method that "
+"requires \"a valid free shipping coupon\" must be set up in your shipping "
+"zone."
+msgstr ""
+
 #: admin/partials/template_settings_function/class-woocommerce-giftcard-admin-settings.php:233
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:240
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:247
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:245
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:252
 msgid "Settings saved !"
 msgstr ""
 
@@ -1245,6 +2102,7 @@ msgid "Redeem"
 msgstr ""
 
 #: admin/partials/templates/redeem-giftcard-settings.php:191
+#: includes/class-wps-wgm-transactions.php:291
 msgid "Recharge"
 msgstr ""
 
@@ -1393,6 +2251,358 @@ msgstr ""
 
 #: admin/partials/templates/wps-wgm-email-template-setting.php:54
 msgid "Mail Settings"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:22
+msgid "Selling Gift Cards"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:24
+msgid "Gift Card Products"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:24
+msgid ""
+"Sell gift cards with 5 pricing types: default, price range, selected prices, "
+"user price and variable price"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:25
+msgid "Gift Card Codes"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:25
+msgid "Set the code prefix, length, expiry and number of uses"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:26
+msgid "Setup Wizard"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:26
+msgid "Guided setup that creates your first gift card product"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:27
+msgid "Tax on Gift Cards"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:27
+msgid "Apply your WooCommerce tax rates to gift card products"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:28
+#: admin/partials/templates/wps-wgm-overview-setting.php:296
+msgid "Customizable Gift Card"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:28
+msgid "Customers upload their own image and personalize the card"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:29
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:62
+msgid "Group Gifting"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:30
+msgid "Discount on Gift Cards"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:30
+msgid "Sell gift cards at a discount, for example pay 90 and get 100"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:31
+msgid "ThankYou Coupons & Bonus Gift Cards"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:31
+msgid ""
+"Reward orders with coupons or bonus gift cards, with campaign dates (\"Buy "
+"100, get 20\")"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:32
+msgid "Expiry Extension Product"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:32
+msgid "Let customers buy more days for a gift card"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:36
+msgid "Design & Delivery"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:38
+msgid "Email to Recipient & Downloadable"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:38
+msgid "Email the gift card to the recipient, or let the buyer download it"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:39
+msgid "Gift Card Email Templates"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:39
+msgid "Pre-loaded templates, your own template, logo, message and disclaimer"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:40
+msgid "Ready-made designs for every occasion, sent as a PDF attachment"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:42
+msgid "More Delivery Options"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:42
+msgid "Ship a physical card, or let the customer choose the delivery method"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:43
+msgid "Add a QR code or barcode to gift cards for quick redemption in store"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:44
+msgid "SMS & WhatsApp"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:44
+msgid "Send gift cards by SMS (Twilio) and share them on WhatsApp"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:48
+msgid "Redemption"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:50
+msgid "Redeem at Cart & Checkout"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:50
+msgid "Use gift cards as coupons, with the balance kept for later orders"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:51
+msgid "Redemption Rules"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:51
+msgid ""
+"Minimum/maximum spend, individual use, product and category exclusions, "
+"maximum % of an order, daily limit per user"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:52
+msgid "Balance Check"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:52
+msgid "Customers check their balance with a shortcode or Gutenberg block"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:53
+msgid "Gifting Portal (Redeem & Recharge)"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:53
+msgid ""
+"Redeem, recharge and look up gift cards in your physical store, with staff "
+"accounts"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:53
+msgid "Up to 2 staff, 20 transactions a day"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:57
+msgid "Management & Reports"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:59
+#: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:24
+msgid "My Gift Cards Tab"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:59
+msgid "Customers see their gift cards, balance and history in My Account"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:60
+msgid "Transaction Log"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:60
+msgid "Every balance change recorded, with CSV export"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:61
+msgid "Gift Card Reports"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:61
+msgid ""
+"Purchase date, amount, balance, sender, recipient and expiry of every card"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:62
+msgid "Expiry Reminders & Sender Notification"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:62
+msgid ""
+"Remind recipients before cards expire, tell the sender when the card is used"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:63
+msgid "Offline Gift Cards"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:63
+msgid "Create and send gift cards from the admin, without a purchase"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:64
+msgid "Import & Export"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:64
+msgid "Import your own coupon codes and export gift cards as CSV"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:65
+msgid "Analytics & Liability Report"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:65
+msgid ""
+"Sales and redemption dashboard, and outstanding gift card value for your "
+"accounts"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:69
+msgid "Integrations"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:71
+msgid "WPML & Polylang"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:71
+msgid "Translate gift cards and send emails in the customer's language"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:72
+msgid "Ask questions about your gift cards and get setup help (WordPress 7.0+)"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:73
+msgid "Multi-Currency (FOX Currency Switcher)"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:73
+msgid "Sell and redeem gift cards in the shopper's currency"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:74
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:86
+#: includes/class-wps-wgm-transactions.php:313
+msgid "REST API"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:74
+msgid "Connect gift cards to other systems such as a POS or an app"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:74
+msgid "Gifting portal endpoints: redeem, recharge and look up"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:74
+msgid "Also create and send gift cards from other systems"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:89
+#, php-format
+msgid "%s: included"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:92
+#, php-format
+msgid "%s: not included"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:101
+msgid "UPGRADE"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:102
+msgid "Unlock the Full Power of Gift Cards"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:103
+msgid ""
+"Sell more gift cards with PDF templates, scheduling, QR codes, group "
+"gifting, analytics and more."
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:106
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:109
+msgid "View Live Demo"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:120
+msgid "Feature"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:122
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:141
+msgid "Free"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:125
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:142
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:173
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:327
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:352
+msgid "Pro"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:153
+msgid "Ready to Sell More Gift Cards?"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:154
+msgid ""
+"Upgrade to Pro and keep everything you have set up: your gift cards, "
+"products and settings carry over."
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:156
+msgid "Get Pro Now"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:161
+msgid "Works with your existing gift cards"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:162
+msgid "20+ ready-made gift card templates"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:163
+msgid "Unlimited gifting portal for your store"
+msgstr ""
+
+#: admin/partials/templates/wps-wgm-free-vs-pro.php:164
+msgid "Premium support and regular updates"
 msgstr ""
 
 #: admin/partials/templates/wps-wgm-im-export-setting.php:23
@@ -1584,7 +2794,7 @@ msgid "Min/Max Amount Range"
 msgstr ""
 
 #: admin/partials/templates/wps-wgm-overview-setting.php:188
-msgid "WPML Multilingual Support"
+msgid "WPML & Polylang Multilingual Support"
 msgstr ""
 
 #: admin/partials/templates/wps-wgm-overview-setting.php:197
@@ -1597,10 +2807,6 @@ msgstr ""
 
 #: admin/partials/templates/wps-wgm-overview-setting.php:215
 msgid "Minimum Limit of User Gift Card Price"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-overview-setting.php:224
-msgid "Group Gift Cards"
 msgstr ""
 
 #: admin/partials/templates/wps-wgm-overview-setting.php:233
@@ -1629,10 +2835,6 @@ msgstr ""
 
 #: admin/partials/templates/wps-wgm-overview-setting.php:287
 msgid "Remove Fields from Gift Cards Product Page"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-overview-setting.php:296
-msgid "Customizable Gift Card"
 msgstr ""
 
 #: admin/partials/templates/wps-wgm-overview-setting.php:305
@@ -1681,100 +2883,6 @@ msgstr ""
 
 #: admin/partials/templates/wps-wgm-overview-setting.php:404
 msgid "Purchase Products as Gift Cards"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:21
-#: admin/partials/templates/wps-wgm-premium-features.php:116
-msgid "Upgrade to the "
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:21
-#: admin/partials/templates/wps-wgm-premium-features.php:116
-msgid "PREMIUM VERSION "
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:22
-#: admin/partials/templates/wps-wgm-premium-features.php:117
-msgid "and enjoy the plugin's best features!"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:26
-#: admin/partials/templates/wps-wgm-premium-features.php:121
-msgid "UPGRADE"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:35
-msgid "20+ pre-designed and create new gift card template with PDF support"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:36
-msgid ""
-"Create your own template and enjoy the provided dazzling pre-designed "
-"templates for different occasions with PDF support."
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:43
-msgid "Sell your own Gift Coupons with Import feature"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:44
-msgid "Import the coupons from a CSV file and sell them as gift coupons."
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:52
-msgid "Secure your  gift cards with QR/Barcode"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:53
-msgid "Send secure Gift Coupons with QR/Barcode."
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:61
-msgid "Schedule your Gift Cards for a specific date"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:62
-msgid ""
-"Let your customer schedule the gift cards and  deliver them on a specific "
-"date."
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:73
-msgid "Analyze Gift Card Performance via Reporting"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:74
-msgid "Get a complete report of your Gift Card Coupons."
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:82
-msgid "Share Gift Cards On WhatsApp and SMS Notification via Twilio"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:83
-msgid ""
-"Notify your customer via SMS notifications and let them share gift cards on "
-"WhatsApp."
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:93
-msgid "Redeem & Recharge Gift Cards WooCommerce"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:94
-msgid ""
-"Our gifting portal lets you recharge and redeem customers’ WooCommerce gift "
-"cards."
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:102
-msgid "Sell Group Gift Cards"
-msgstr ""
-
-#: admin/partials/templates/wps-wgm-premium-features.php:103
-msgid ""
-"Create a collective gift card product, letting organizers send contribution "
-"emails to contributors (friends & family)."
 msgstr ""
 
 #: admin/partials/templates/wps-wgm-qrcode-setting.php:24
@@ -1875,20 +2983,12 @@ msgstr ""
 msgid "Enable Downloadable feature"
 msgstr ""
 
-#: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:16
-msgid "Enable"
-msgstr ""
-
 #: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:20
 msgid "Check this box to enable gift card"
 msgstr ""
 
 #: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:21
 msgid "Enable WooCommerce Gift Card"
-msgstr ""
-
-#: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:24
-msgid "My Gift Cards Tab"
 msgstr ""
 
 #: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:28
@@ -1973,10 +3073,6 @@ msgstr ""
 msgid "Enter Gift Card Prefix. Ex: PREFIX_CODE"
 msgstr ""
 
-#: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:84
-msgid "Gift Card Expiry After Days"
-msgstr ""
-
 #: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:90
 msgid ""
 "Enter number of days after purchased Gift Card is expired. Keep value \"1\" "
@@ -2031,6 +3127,25 @@ msgstr ""
 msgid ""
 "How many times this coupon can be used before Gift card is void. keep value "
 "\"0\" for unlimited use."
+msgstr ""
+
+#: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:154
+msgid "Delete Data on Uninstall"
+msgstr ""
+
+#: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:158
+msgid ""
+"When the plugin is deleted from the Plugins screen, remove its settings, "
+"gift card designs, the Gift Card Balance page, the transaction log and the "
+"failure log. Gift card coupons, products and orders are always kept, so "
+"cards already sold keep working. Nothing is removed while Ultimate Gift "
+"Cards (Pro) is installed."
+msgstr ""
+
+#: admin/partials/templates/wps_wgm_settings/wps-wgm-general-settings-array.php:159
+msgid ""
+"Remove all plugin data (including the transaction log) when the plugin is "
+"deleted"
 msgstr ""
 
 #: admin/partials/templates/wps_wgm_settings/wps-wgm-mail-template-settings-array.php:17
@@ -2222,8 +3337,8 @@ msgid "General"
 msgstr ""
 
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:43
-#: public/class-woocommerce-gift-cards-lite-public.php:634
-#: public/class-woocommerce-gift-cards-lite-public.php:961
+#: public/class-woocommerce-gift-cards-lite-public.php:662
+#: public/class-woocommerce-gift-cards-lite-public.php:1079
 msgid "Delivery Method"
 msgstr ""
 
@@ -2237,10 +3352,6 @@ msgstr ""
 
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:58
 msgid "Import/ Export"
-msgstr ""
-
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:62
-msgid "Group Gifting"
 msgstr ""
 
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:66
@@ -2263,10 +3374,6 @@ msgstr ""
 msgid "Notification"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:86
-msgid "REST API"
-msgstr ""
-
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:95
 msgid "Unlock More Features with Pro Upgrade!"
 msgstr ""
@@ -2287,309 +3394,333 @@ msgstr ""
 msgid "Gift Card Redeem"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:115
-msgid "Premium Features"
-msgstr ""
-
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:139
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:144
 msgid "Gift Card Settings"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:141
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:146
 msgid ""
 "Review plugin activity, shortcuts, and essential setup details for your "
 "store."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:142
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:147
 msgid ""
 "Control the base plugin behavior, delivery rules, and request availability "
 "windows."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:143
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:148
 msgid ""
 "Manage gift card product rules, field visibility, pricing, and purchase "
 "configuration."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:144
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:149
 msgid ""
 "Configure email templates, sender details, and delivery messages for gift "
 "cards."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:145
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:150
 msgid ""
 "Control how gift cards are sent, scheduled, and delivered to recipients."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:146
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:151
 msgid ""
 "Manage additional gift card behavior, restrictions, and supporting options."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:147
-msgid "Manage offline gift card workflows, imports, and delivery handling."
-msgstr ""
-
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:148
-msgid ""
-"Import or export gift card data, templates, and bulk configuration records."
-msgstr ""
-
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:149
-msgid "Configure collaborative gifting flows and related purchase controls."
-msgstr ""
-
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:150
-msgid "Manage discount-related gift card options and reward settings."
-msgstr ""
-
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:151
-msgid ""
-"Customize thank you order workflows and post-purchase gift card messaging."
-msgstr ""
-
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:152
-msgid ""
-"Configure QR and barcode behavior for scanning and redemption workflows."
+msgid "Manage offline gift card workflows, imports, and delivery handling."
 msgstr ""
 
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:153
 msgid ""
-"Manage customer-facing customization choices for gift card presentation."
+"Import or export gift card data, templates, and bulk configuration records."
 msgstr ""
 
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:154
-msgid "Manage reminder, expiry, and event-based notification settings."
+msgid "Configure collaborative gifting flows and related purchase controls."
 msgstr ""
 
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:155
-msgid "Configure REST API access and gift card integration settings."
+msgid "Manage discount-related gift card options and reward settings."
 msgstr ""
 
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:156
-msgid "Control redeem, recharge, and balance workflows from one place."
+msgid ""
+"Customize thank you order workflows and post-purchase gift card messaging."
 msgstr ""
 
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:157
 msgid ""
-"Explore premium-only modules available for advanced gift card workflows."
+"Configure QR and barcode behavior for scanning and redemption workflows."
+msgstr ""
+
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:158
+msgid ""
+"Manage customer-facing customization choices for gift card presentation."
 msgstr ""
 
 #: admin/partials/woocommerce-gift-cards-lite-admin-display.php:159
+msgid "Manage reminder, expiry, and event-based notification settings."
+msgstr ""
+
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:160
+msgid "Configure REST API access and gift card integration settings."
+msgstr ""
+
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:161
+msgid "Control redeem, recharge, and balance workflows from one place."
+msgstr ""
+
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:162
+msgid ""
+"Compare what you get in the free version with Gift Cards for WooCommerce Pro."
+msgstr ""
+
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:164
 msgid "Configure and manage all gift card options from this section."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:166
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:171
 #, php-format
 msgid "v%1$s %2$s"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:168
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:322
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:347
-msgid "Pro"
-msgstr ""
-
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:168
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:286
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:173
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:291
 msgid "Lite"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:178
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:183
 msgid "Watch Video"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:188
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:193
 msgid "Contact Us"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:194
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:199
 msgid "Explore More Plugins"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:203
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:208
 msgid "SEO Services"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:204
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:209
 msgid "Improve rankings & organic traffic"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:208
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:213
 msgid "Google Ads Setup And G4 Setup"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:209
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:214
 msgid "Run profitable ad campaigns"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:213
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:218
 #: includes/class-woocommerce-gift-cards-lite-talk-to-expert-form.php:63
 msgid "Speed Optimization"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:214
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:219
 msgid "Faster store, happier customers"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:218
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:223
 #: includes/class-woocommerce-gift-cards-lite-talk-to-expert-form.php:64
 msgid "WooCommerce Development Services"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:219
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:224
 msgid "Custom Solution For your store needs"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:259
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:264
 msgid "Loading"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:272
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:277
 msgid "Dismiss notice."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:280
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:285
 msgid "PRO ACTIVE"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:280
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:285
 msgid "FREE ACTIVE"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:283
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:288
 msgid "Gift Cards for WooCommerce Pro"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:283
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:288
 msgid "Gift Card Settings Dashboard"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:296
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:301
 msgid "Gift card settings tabs"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:335
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:340
 msgid "More"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:365
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:370
 msgid "Read Documentation"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:388
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:393
 msgid "Need help with this plugin?"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:398
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:396
+msgid "Run Setup Wizard"
+msgstr ""
+
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:406
 msgid "Grow Your Store With WP Swings"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:401
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:409
 msgid "Expert solutions to boost your store's performance."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:414
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:422
 #: includes/class-woocommerce-gift-cards-lite-talk-to-expert-form.php:158
 msgid "Talk to an Expert"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:415
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:423
 msgid "Services by WP Swings"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:418
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:426
 msgid "Still facing problems?"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:419
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:427
 msgid ""
 "We are ready to resolve workflow, styling, and integration issues across "
 "your store setup."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:426
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:434
 msgid "Explore more plugins"
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:427
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:435
 msgid ""
 "Discover additional commerce and automation plugins from the same product "
 "family."
 msgstr ""
 
-#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:429
+#: admin/partials/woocommerce-gift-cards-lite-admin-display.php:437
 msgid "View More Plugins"
 msgstr ""
 
-#: includes/class-makewebbetter-onboarding-helper.php:374
+#: admin/partials/wps-wgm-setup-wizard.php:25
+msgid "Welcome to Ultimate Gift Cards for WooCommerce!"
+msgstr ""
+
+#: admin/partials/wps-wgm-setup-wizard.php:29
+#, php-format
+msgid "Let's set up gift cards for your store in just %d quick step."
+msgstr ""
+
+#: admin/partials/wps-wgm-setup-wizard.php:33
+msgid ""
+"Skip the setup wizard? Nothing will be changed. You can run it later from "
+"Gift Cards → Settings (Run Setup Wizard)."
+msgstr ""
+
+#: admin/partials/wps-wgm-setup-wizard.php:34
+msgid "Skip Setup"
+msgstr ""
+
+#: admin/partials/wps-wgm-setup-wizard.php:39
+msgid "Setup steps"
+msgstr ""
+
+#: admin/partials/wps-wgm-setup-wizard.php:96
+#: public/class-wps-wgm-my-gift-cards.php:152
+msgid "Previous"
+msgstr ""
+
+#: admin/partials/wps-wgm-setup-wizard.php:99
+msgid "Next Step"
+msgstr ""
+
+#: admin/partials/wps-wgm-setup-wizard.php:102
+msgid "Complete Setup"
+msgstr ""
+
+#: includes/class-makewebbetter-onboarding-helper.php:373
 msgid "What is your monthly revenue?"
 msgstr ""
 
-#: includes/class-makewebbetter-onboarding-helper.php:391
+#: includes/class-makewebbetter-onboarding-helper.php:390
 msgid "What industry defines your business?"
 msgstr ""
 
-#: includes/class-makewebbetter-onboarding-helper.php:426
+#: includes/class-makewebbetter-onboarding-helper.php:425
 msgid "What is the best email address to contact you?"
 msgstr ""
 
-#: includes/class-makewebbetter-onboarding-helper.php:436
+#: includes/class-makewebbetter-onboarding-helper.php:435
 msgid "What is your contact number?"
 msgstr ""
 
-#: includes/class-makewebbetter-onboarding-helper.php:955
+#: includes/class-makewebbetter-onboarding-helper.php:960
 msgid "Unexpected Error Occured"
 msgstr ""
 
-#: includes/class-woocommerce-gift-cards-common-function.php:140
-#: includes/class-woocommerce-gift-cards-common-function.php:160
-#: includes/class-woocommerce-gift-cards-common-function.php:665
+#: includes/class-woocommerce-gift-cards-common-function.php:142
+#: includes/class-woocommerce-gift-cards-common-function.php:162
+#: includes/class-woocommerce-gift-cards-common-function.php:703
 msgid "No Expiration"
 msgstr ""
 
-#: includes/class-woocommerce-gift-cards-common-function.php:185
-#: public/class-woocommerce-gift-cards-lite-public.php:950
-#: public/class-woocommerce-gift-cards-lite-public.php:2130
+#: includes/class-woocommerce-gift-cards-common-function.php:187
+#: public/class-woocommerce-gift-cards-lite-public.php:1068
+#: public/class-woocommerce-gift-cards-lite-public.php:2356
 msgid "Mail to recipient"
 msgstr ""
 
-#: includes/class-woocommerce-gift-cards-common-function.php:187
-#: public/class-woocommerce-gift-cards-lite-public.php:953
-#: public/class-woocommerce-gift-cards-lite-public.php:2132
-msgid "Downloadable"
-msgstr ""
-
-#: includes/class-woocommerce-gift-cards-common-function.php:189
-#: public/class-woocommerce-gift-cards-lite-public.php:955
-#: public/class-woocommerce-gift-cards-lite-public.php:2134
+#: includes/class-woocommerce-gift-cards-common-function.php:191
+#: public/class-woocommerce-gift-cards-lite-public.php:1073
+#: public/class-woocommerce-gift-cards-lite-public.php:2360
 msgid "shipping"
 msgstr ""
 
-#: includes/class-woocommerce-gift-cards-common-function.php:555
+#: includes/class-woocommerce-gift-cards-common-function.php:593
 msgid " Hurry!  the gift card is Received"
 msgstr ""
 
-#: includes/class-woocommerce-gift-cards-common-function.php:598
+#: includes/class-woocommerce-gift-cards-common-function.php:636
 msgid " Gift Card is Sent Successfully"
 msgstr ""
 
-#: includes/class-woocommerce-gift-cards-common-function.php:605
+#: includes/class-woocommerce-gift-cards-common-function.php:643
 msgid " Gift Card is Sent Successfully to the Email Id: [TO]"
 msgstr ""
 
-#: includes/class-woocommerce-gift-cards-common-function.php:1177
+#: includes/class-woocommerce-gift-cards-common-function.php:1216
 msgid "Gift card data not found."
 msgstr ""
 
-#: includes/class-woocommerce-gift-cards-common-function.php:1182
+#: includes/class-woocommerce-gift-cards-common-function.php:1221
 msgid "Order not found."
 msgstr ""
 
-#: includes/class-woocommerce-gift-cards-common-function.php:1234
+#: includes/class-woocommerce-gift-cards-common-function.php:1273
 msgid "Failed to send gift card email."
 msgstr ""
 
@@ -2750,8 +3881,177 @@ msgstr ""
 msgid "Coupon Expiry Notification Mail Settings"
 msgstr ""
 
-#: includes/class-wps-wgm-expiry-reminder.php:301
+#: includes/class-wps-wgm-expiry-reminder.php:329
 msgid "Don't Miss Out – Your [SITENAME] Gift Card Is About to Expire"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:285
+msgid "Opening balance"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:286
+msgid "Issued"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:287
+#: public/class-wps-wgm-my-gift-cards.php:493
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:27
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:68
+msgid "Redeemed"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:288
+msgid "Refund restored"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:289
+msgid "Cancelled order restored"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:290
+msgid "Admin edit"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:293
+msgid "Reactivated"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:295
+msgid "Deleted"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:296
+msgid "Adjustment"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:310
+msgid "Checkout"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:311
+msgid "Order status change"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:312
+msgid "Admin"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:314
+msgid "Scheduled task"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:315
+msgid "Wallet transfer"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:316
+msgid "Points conversion"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:317
+msgid "My Account"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:319
+msgid "Bulk generator"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:320
+msgid "Upgrade"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:321
+msgid "Unknown"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1605
+#: includes/class-wps-wgm-transactions.php:1619
+#: includes/class-wps-wgm-transactions.php:1661
+msgid "Gift card transactions"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1792
+msgid "Expiry removed"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1793
+msgid "Gift card disabled"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1794
+msgid "Gift card enabled again"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1795
+msgid "ThankYou coupon"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1796
+msgid "Bonus gift card"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1797
+msgid "Moved to trash"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1798
+msgid "Deleted permanently"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1799
+msgid "Restored from trash"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1800
+msgid "Coupon no longer exists"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1801
+msgid "Added by the log check"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1802
+msgid "Balance corrected to match the coupon"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1819
+#, php-format
+msgid "Order reinstated as %s"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1823
+#, php-format
+msgid "Purchase order %s: gift card disabled"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1827
+#, php-format
+msgid "Bonus order %s"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1831
+#, php-format
+msgid "Order %s"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1835
+#, php-format
+msgid "Expired on %s"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1839
+#, php-format
+msgid "New expiry: %s"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1843
+#, php-format
+msgid "Paid in %1$s: %2$s"
+msgstr ""
+
+#: includes/class-wps-wgm-transactions.php:1847
+#, php-format
+msgid "Order currency: %s"
 msgstr ""
 
 #: includes/extra-templates/wpswings-deactivation-template-display.php:35
@@ -2777,7 +4077,7 @@ msgstr ""
 msgid "Skip For Now"
 msgstr ""
 
-#: includes/giftcard-redeem-api-addon.php:413
+#: includes/giftcard-redeem-api-addon.php:421
 msgid ""
 "Daily limit of 20 requests reached. Upgrade to Pro for unlimited access: <a "
 "href=\"https://wpswings.com/product/gift-cards-for-woocommerce-pro/?"
@@ -2785,15 +4085,15 @@ msgid ""
 "page&utm_campaign=go-pro\" target=\"_blank\">Go PRO Now</a>"
 msgstr ""
 
-#: includes/giftcard-redeem-api-addon.php:416
+#: includes/giftcard-redeem-api-addon.php:424
 msgid "License Not Verified"
 msgstr ""
 
-#: includes/giftcard-redeem-api-addon.php:438
+#: includes/giftcard-redeem-api-addon.php:446
 msgid "API keys are not set properly on your site."
 msgstr ""
 
-#: includes/giftcard-redeem-api-addon.php:444
+#: includes/giftcard-redeem-api-addon.php:452
 msgid "Invalid API key details."
 msgstr ""
 
@@ -2836,7 +4136,7 @@ msgid "Price Range: %sPlease enter price within Range."
 msgstr ""
 
 #: public/class-woocommerce-gift-cards-lite-public.php:207
-#: public/class-woocommerce-gift-cards-lite-public.php:846
+#: public/class-woocommerce-gift-cards-lite-public.php:964
 msgid "Gift Card price should not be less than the minimum amount."
 msgstr ""
 
@@ -2844,357 +4144,351 @@ msgstr ""
 msgid " recipient names should be entered seperated by comma"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:300
-#: public/class-woocommerce-gift-cards-lite-public.php:2846
+#: public/class-woocommerce-gift-cards-lite-public.php:305
+#: public/class-woocommerce-gift-cards-lite-public.php:3161
 msgid "Fields cannot be empty!"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:414
-#: public/class-woocommerce-gift-cards-lite-public.php:423
-#: public/class-woocommerce-gift-cards-lite-public.php:431
+#: public/class-woocommerce-gift-cards-lite-public.php:417
+#: public/class-woocommerce-gift-cards-lite-public.php:428
+#: public/class-woocommerce-gift-cards-lite-public.php:437
+#: public/class-woocommerce-gift-cards-lite-public.php:445
 msgid "Enter Price Within Above Range"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:449
+#: public/class-woocommerce-gift-cards-lite-public.php:463
 msgid "Choose Gift Card Selected Price "
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:524
-#: public/class-woocommerce-gift-cards-lite-public.php:531
-#: public/class-woocommerce-gift-cards-lite-public.php:538
+#: public/class-woocommerce-gift-cards-lite-public.php:540
+#: public/class-woocommerce-gift-cards-lite-public.php:550
+#: public/class-woocommerce-gift-cards-lite-public.php:557
+#: public/class-woocommerce-gift-cards-lite-public.php:564
 msgid "Enter Gift Card Price "
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:526
-#: public/class-woocommerce-gift-cards-lite-public.php:533
-#: public/class-woocommerce-gift-cards-lite-public.php:540
+#: public/class-woocommerce-gift-cards-lite-public.php:542
+#: public/class-woocommerce-gift-cards-lite-public.php:552
+#: public/class-woocommerce-gift-cards-lite-public.php:559
+#: public/class-woocommerce-gift-cards-lite-public.php:566
 msgid "Minimum Price is : "
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:599
-#: public/class-woocommerce-gift-cards-lite-public.php:607
+#: public/class-woocommerce-gift-cards-lite-public.php:627
+#: public/class-woocommerce-gift-cards-lite-public.php:635
 msgid "Enter the sender name"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:615
+#: public/class-woocommerce-gift-cards-lite-public.php:643
 msgid "Gift Message "
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:622
+#: public/class-woocommerce-gift-cards-lite-public.php:650
 msgid "Characters: ( "
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:636
+#: public/class-woocommerce-gift-cards-lite-public.php:664
 msgid "Separate multiple addresses with a comma"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:639
+#: public/class-woocommerce-gift-cards-lite-public.php:667
 msgid "Mail To Recipient"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:641
+#: public/class-woocommerce-gift-cards-lite-public.php:669
 msgid "Enter the Recipient Email"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:643
-#: public/class-woocommerce-gift-cards-lite-public.php:654
+#: public/class-woocommerce-gift-cards-lite-public.php:671
+#: public/class-woocommerce-gift-cards-lite-public.php:682
 msgid "Enter the Recipient Name"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:644
+#: public/class-woocommerce-gift-cards-lite-public.php:672
 msgid "We will send it to the recipient's email address"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:652
+#: public/class-woocommerce-gift-cards-lite-public.php:680
 msgid "You Print & Give To Recipient"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:655
+#: public/class-woocommerce-gift-cards-lite-public.php:683
 msgid "After Checkout, you can print your gift card"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:722
+#: public/class-woocommerce-gift-cards-lite-public.php:751
 msgid "PREVIEW"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:855
+#: public/class-woocommerce-gift-cards-lite-public.php:917
+msgid "Invalid gift card delivery method."
+msgstr ""
+
+#: public/class-woocommerce-gift-cards-lite-public.php:973
 msgid "Invalid gift card amount."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:906
+#: public/class-woocommerce-gift-cards-lite-public.php:1024
 msgid "Sorry, your nonce not verify. Please try again !"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:932
-#: public/class-woocommerce-gift-cards-lite-public.php:2899
-msgid "To"
-msgstr ""
-
-#: public/class-woocommerce-gift-cards-lite-public.php:944
+#: public/class-woocommerce-gift-cards-lite-public.php:1062
 #: wps-wgc-lite-gdpr.php:157
 msgid "Gift Message"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:967
+#: public/class-woocommerce-gift-cards-lite-public.php:1085
 msgid "Coupon code"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:973
+#: public/class-woocommerce-gift-cards-lite-public.php:1091
 msgid "Original order"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:979
+#: public/class-woocommerce-gift-cards-lite-public.php:1097
 msgid "Original product"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:1631
+#: public/class-woocommerce-gift-cards-lite-public.php:1815
 #, php-format
 msgid "Coupon %s is not available."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:1785
-#: public/class-woocommerce-gift-cards-lite-public.php:1794
+#: public/class-woocommerce-gift-cards-lite-public.php:1969
+#: public/class-woocommerce-gift-cards-lite-public.php:1978
 msgid "VIEW CARD"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2355
+#: public/class-woocommerce-gift-cards-lite-public.php:2668
 msgid "Recharge via Gift Card"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2417
-#: public/class-woocommerce-gift-cards-lite-public.php:3035
+#: public/class-woocommerce-gift-cards-lite-public.php:2730
+#: public/class-woocommerce-gift-cards-lite-public.php:3382
 msgid ""
 "You are not authorized to redeem this gift card. This gift card was sent to "
 "a different recipient."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2462
+#: public/class-woocommerce-gift-cards-lite-public.php:2775
 msgid "Wallet credited by "
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2462
+#: public/class-woocommerce-gift-cards-lite-public.php:2775
 msgid " through Gift Card"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2465
+#: public/class-woocommerce-gift-cards-lite-public.php:2778
 msgid "Wallet updating notification"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2475
+#: public/class-woocommerce-gift-cards-lite-public.php:2788
 msgid "Wallet credited through Gift Card Code : "
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2493
+#: public/class-woocommerce-gift-cards-lite-public.php:2806
 msgid "Coupon Already used or expired"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2499
+#: public/class-woocommerce-gift-cards-lite-public.php:2812
 msgid "Invalid Discount type coupon"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2505
+#: public/class-woocommerce-gift-cards-lite-public.php:2818
 msgid "Enter Valid Gift Card coupon"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2511
+#: public/class-woocommerce-gift-cards-lite-public.php:2824
 msgid "Enter Valid Gift Card Code"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2597
+#: public/class-woocommerce-gift-cards-lite-public.php:2912
 msgid "Email Address:"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2598
+#: public/class-woocommerce-gift-cards-lite-public.php:2913
 msgid "Enter your email"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2601
+#: public/class-woocommerce-gift-cards-lite-public.php:2916
 msgid "Gift Card Code:"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2602
+#: public/class-woocommerce-gift-cards-lite-public.php:2917
 msgid "Enter gift card code"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2606
+#: public/class-woocommerce-gift-cards-lite-public.php:2921
 msgid "Check Balance"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2611
+#: public/class-woocommerce-gift-cards-lite-public.php:2926
 msgid "Checking..."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2662
+#: public/class-woocommerce-gift-cards-lite-public.php:2977
 msgid "Please enter both email and gift card code."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2710
-#: public/class-woocommerce-gift-cards-lite-public.php:2728
-#: public/class-woocommerce-gift-cards-lite-public.php:4052
-#: public/class-woocommerce-gift-cards-lite-public.php:4073
+#: public/class-woocommerce-gift-cards-lite-public.php:3025
+#: public/class-woocommerce-gift-cards-lite-public.php:3043
+#: public/class-woocommerce-gift-cards-lite-public.php:4137
+#: public/class-woocommerce-gift-cards-lite-public.php:4158
 #: public/class-wps-wgm-my-gift-cards.php:149
 msgid "Copied!"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2759
+#: public/class-woocommerce-gift-cards-lite-public.php:3074
 msgid "Balance cannot be checked yet, Please Try again later!"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2784
-#: public/class-woocommerce-gift-cards-lite-public.php:2799
-#: public/class-woocommerce-gift-cards-lite-public.php:2814
-#: public/class-woocommerce-gift-cards-lite-public.php:2821
-#: public/class-woocommerce-gift-cards-lite-public.php:2828
+#: public/class-woocommerce-gift-cards-lite-public.php:3099
+#: public/class-woocommerce-gift-cards-lite-public.php:3114
+#: public/class-woocommerce-gift-cards-lite-public.php:3129
+#: public/class-woocommerce-gift-cards-lite-public.php:3136
+#: public/class-woocommerce-gift-cards-lite-public.php:3143
 msgid "Data Match Successfully!!"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2787
+#: public/class-woocommerce-gift-cards-lite-public.php:3102
 msgid "Recipient Email should be correct!!"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2831
+#: public/class-woocommerce-gift-cards-lite-public.php:3146
 msgid "Recipient Email or Sender Email|Name should be correct!!"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2837
+#: public/class-woocommerce-gift-cards-lite-public.php:3152
 msgid "Balance cannot be checked for this coupon."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2841
+#: public/class-woocommerce-gift-cards-lite-public.php:3156
 msgid "Coupon is Invalid!"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2896
+#: public/class-woocommerce-gift-cards-lite-public.php:3211
 msgid "xyz test"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2899
+#: public/class-woocommerce-gift-cards-lite-public.php:3214
 msgid "xyz@gmail.com"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2902
+#: public/class-woocommerce-gift-cards-lite-public.php:3217
 msgid "Write your message gift card receiver"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2928
+#: public/class-woocommerce-gift-cards-lite-public.php:3243
 msgid "Convert gift coupons into points."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2931
+#: public/class-woocommerce-gift-cards-lite-public.php:3246
 msgid "Coupon Redeem rate : "
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2932
+#: public/class-woocommerce-gift-cards-lite-public.php:3247
 msgid " Points"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2937
+#: public/class-woocommerce-gift-cards-lite-public.php:3252
 msgid "Enter your Coupon :"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2941
+#: public/class-woocommerce-gift-cards-lite-public.php:3256
 msgid "Enter Coupon"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2942
+#: public/class-woocommerce-gift-cards-lite-public.php:3257
 msgid "Redeem Coupon"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:2943
+#: public/class-woocommerce-gift-cards-lite-public.php:3258
 msgid "assets/images/loading.gif"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3054
+#: public/class-woocommerce-gift-cards-lite-public.php:3401
 msgid "Coupon redeem successfully..."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3058
+#: public/class-woocommerce-gift-cards-lite-public.php:3405
 msgid "The coupon has already been redeemed"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3062
+#: public/class-woocommerce-gift-cards-lite-public.php:3409
 msgid "Expired Coupon"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3067
-#: public/class-woocommerce-gift-cards-lite-public.php:3072
+#: public/class-woocommerce-gift-cards-lite-public.php:3414
+#: public/class-woocommerce-gift-cards-lite-public.php:3419
 msgid "Invalid Coupon"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3077
+#: public/class-woocommerce-gift-cards-lite-public.php:3424
 msgid "Please enter values"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3158
-msgid "Date"
-msgstr ""
-
-#: public/class-woocommerce-gift-cards-lite-public.php:3164
+#: public/class-woocommerce-gift-cards-lite-public.php:3511
 msgid "Coupon Name"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3237
+#: public/class-woocommerce-gift-cards-lite-public.php:3587
 #, php-format
 msgid "Your gift card has been used – %s"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3240
+#: public/class-woocommerce-gift-cards-lite-public.php:3590
 #, php-format
 msgid ""
 "Hello, your gift card (code: %1$s) sent to %2$s was recently used on %3$s."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3311
+#: public/class-woocommerce-gift-cards-lite-public.php:3684
 msgid "This gift card has been disabled."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3323
+#: public/class-woocommerce-gift-cards-lite-public.php:3696
 msgid ""
 "Discount coupons cannot be applied to gift card purchases. Please remove "
 "gift cards from your cart to use this coupon."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3488
+#: public/class-woocommerce-gift-cards-lite-public.php:3861
 #, php-format
 msgid ""
 "Daily gift card redemption limit reached. You can redeem up to %d gift "
 "card(s) per day."
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3699
-msgid "AI service is not configured. Please contact the administrator."
-msgstr ""
-
-#: public/class-woocommerce-gift-cards-lite-public.php:3928
+#: public/class-woocommerce-gift-cards-lite-public.php:4013
 msgid "Your Gift Card Details"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3929
+#: public/class-woocommerce-gift-cards-lite-public.php:4014
 msgid ""
 "Your gift card(s) have been generated successfully. Here are the details:"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3939
+#: public/class-woocommerce-gift-cards-lite-public.php:4024
 msgid "Coupon Code:"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3947
+#: public/class-woocommerce-gift-cards-lite-public.php:4032
 msgid "Copy Code"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3954
+#: public/class-woocommerce-gift-cards-lite-public.php:4039
 msgid "Amount:"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3962
+#: public/class-woocommerce-gift-cards-lite-public.php:4047
 msgid "Expiry Date:"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:3981
+#: public/class-woocommerce-gift-cards-lite-public.php:4066
 msgid "From:"
 msgstr ""
 
-#: public/class-woocommerce-gift-cards-lite-public.php:4002
+#: public/class-woocommerce-gift-cards-lite-public.php:4087
 msgid "You can use this coupon code during checkout to redeem your gift card."
 msgstr ""
 
@@ -3224,10 +4518,6 @@ msgstr ""
 msgid "Showing %1$s–%2$s of %3$s gift cards"
 msgstr ""
 
-#: public/class-wps-wgm-my-gift-cards.php:152
-msgid "Previous"
-msgstr ""
-
 #: public/class-wps-wgm-my-gift-cards.php:153
 msgid "Next"
 msgstr ""
@@ -3237,223 +4527,222 @@ msgstr ""
 msgid "Page %s"
 msgstr ""
 
-#: public/class-wps-wgm-my-gift-cards.php:461
+#: public/class-wps-wgm-my-gift-cards.php:581
 msgid "This gift card can no longer be resent."
 msgstr ""
 
-#: public/class-wps-wgm-my-gift-cards.php:467
+#: public/class-wps-wgm-my-gift-cards.php:587
 msgid ""
 "This gift card email was sent recently. Please wait a few minutes before "
 "trying again."
 msgstr ""
 
-#: public/class-wps-wgm-my-gift-cards.php:484
+#: public/class-wps-wgm-my-gift-cards.php:604
 #, php-format
 msgid "Gift card %1$s email resent to %2$s by the customer from My Account."
 msgstr ""
 
-#: public/class-wps-wgm-my-gift-cards.php:494
+#: public/class-wps-wgm-my-gift-cards.php:614
 #, php-format
 msgid "Gift card email sent to %s."
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:25
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:64
-msgid "Redeemed"
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:30
+msgid "Voided"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:59
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:63
 msgid "All"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:60
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:154
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:64
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:169
 msgid "Received"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:61
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:154
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:65
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:169
 msgid "Sent"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:67
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:71
 msgid "Recommended"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:68
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:72
 msgid "Newest first"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:69
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:73
 msgid "Oldest first"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:70
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:74
 msgid "Balance: high to low"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:71
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:75
 msgid "Balance: low to high"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:72
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:76
 msgid "Expiring soonest"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:80
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:84
 msgid "No gift cards yet"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:81
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:85
 msgid ""
 "Gift cards you buy for others, or receive from them, will show up here with "
 "their balance and expiry date."
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:82
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:86
 msgid "Browse gift cards"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:88
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:92
 msgid "Available to spend"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:92
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:96
 msgid "Active cards"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:96
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:100
 msgid "Expiring soon"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:107
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:111
 msgid "Search gift cards"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:108
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:112
 msgid "Search by code, name, email or order"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:111
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:115
 msgid "Sort by"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:119
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:123
 msgid "Filter gift cards"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:142
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:157
 msgid "Never"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:162
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:177
 #, php-format
 msgid "left of %s"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:166
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:181
 msgid "Balance remaining"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:173
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:241
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:188
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:256
 msgid "Copy"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:174
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:242
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:189
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:257
 msgid "gift card code"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:182
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:265
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:197
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:280
 msgid "Sent to"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:183
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:266
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:198
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:281
 msgid "—"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:186
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:201
 msgid "Expires"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:197
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:212
 msgid "Expires today"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:199
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:214
 #, php-format
 msgid "Expires in %d day"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:209
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:224
 msgid "View details"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:214
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:229
 msgid "Resend email"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:228
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:243
 #, php-format
 msgid "Used %s time"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:229
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:244
 msgid "Not used yet"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:250
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:265
 msgid "Original balance"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:254
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:269
 msgid "Remaining balance"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:258
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:273
 msgid "Expiry date"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:270
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:285
 msgid "Issued on"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:275
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:290
 msgid "Amount used"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:280
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:295
 msgid "Purchase order"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:286
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:301
 msgid "Usage history"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:311
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:330
 msgid "No matching gift cards"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:312
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:331
 msgid "Try a different search term or filter."
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:313
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:332
 msgid "Clear search and filters"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:316
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:335
 msgid "Gift card pages"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:320
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:339
 msgid "Gift card details"
 msgstr ""
 
-#: public/partials/myaccount/wps-wgm-my-gift-cards.php:323
+#: public/partials/myaccount/wps-wgm-my-gift-cards.php:342
 msgid "Close"
 msgstr ""
 
@@ -3469,39 +4758,39 @@ msgstr ""
 msgid "GO PRO"
 msgstr ""
 
-#: woocommerce_gift_cards_lite.php:198
+#: woocommerce_gift_cards_lite.php:320
 msgid ""
 "Ultimate Gift Cards For WooCommerce requires PHP 7.4 or higher. You are "
 "running PHP "
 msgstr ""
 
-#: woocommerce_gift_cards_lite.php:199 woocommerce_gift_cards_lite.php:209
-#: woocommerce_gift_cards_lite.php:219 woocommerce_gift_cards_lite.php:231
-#: woocommerce_gift_cards_lite.php:238
+#: woocommerce_gift_cards_lite.php:321 woocommerce_gift_cards_lite.php:331
+#: woocommerce_gift_cards_lite.php:341 woocommerce_gift_cards_lite.php:353
+#: woocommerce_gift_cards_lite.php:360
 msgid "Plugin Activation Error"
 msgstr ""
 
-#: woocommerce_gift_cards_lite.php:208
+#: woocommerce_gift_cards_lite.php:330
 msgid ""
 "Ultimate Gift Cards For WooCommerce requires WooCommerce to be installed and "
 "activated."
 msgstr ""
 
-#: woocommerce_gift_cards_lite.php:218
+#: woocommerce_gift_cards_lite.php:340
 msgid ""
 "Ultimate Gift Cards For WooCommerce requires WooCommerce 6.5 or higher. You "
 "are running WooCommerce "
 msgstr ""
 
-#: woocommerce_gift_cards_lite.php:230 woocommerce_gift_cards_lite.php:237
+#: woocommerce_gift_cards_lite.php:352 woocommerce_gift_cards_lite.php:359
 msgid "Plugin activation failed: "
 msgstr ""
 
-#: woocommerce_gift_cards_lite.php:483 woocommerce_gift_cards_lite.php:484
+#: woocommerce_gift_cards_lite.php:612 woocommerce_gift_cards_lite.php:613
 msgid "Gift Card Balance"
 msgstr ""
 
-#: woocommerce_gift_cards_lite.php:612
+#: woocommerce_gift_cards_lite.php:756
 msgid ""
 "Woocommerce is not activated, Please activate Woocommerce first to install "
 "Ultimate Gift Cards For WooCommerce"
