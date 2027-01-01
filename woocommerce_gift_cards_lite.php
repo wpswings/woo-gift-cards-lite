@@ -22,9 +22,9 @@
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain:       woo-gift-cards-lite
  * Requires Plugins:  woocommerce
- * Tested up to:      7.1.5
+ * Tested up to:      7.2
  * Requires at least: 6.9
- * WC tested up to:   11.3.1
+ * WC tested up to:   11.4.2
  * WC requires at least: 6.5
  * Requires PHP:      7.4
  * Domain Path:       /languagess
