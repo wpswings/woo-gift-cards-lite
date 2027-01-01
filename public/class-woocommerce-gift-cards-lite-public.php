@@ -2108,6 +2108,9 @@ class Woocommerce_Gift_Cards_Lite_Public {
 					}
 				}
 				$giftcardcoupon = get_post_meta( $coupon_id, 'wps_wgm_giftcard_coupon', true );
+				// Cards migrated from Smart Coupons are marked "online" but have no order or offline record id.
+				$wps_is_giftcard = ! empty( $giftcardcoupon ) || in_array( get_post_meta( $coupon_id, 'wps_wgm_giftcard_coupon_unique', true ), array( 'online', 'offline' ), true );
+				$balance_before  = (float) wc_format_decimal( get_post_meta( $coupon_id, 'coupon_amount', true ) );
 				// Transaction log: label the deduction below (and Pro's offline-card deduction) as a redemption.
 				$wps_wgm_tx_context = class_exists( 'Wps_Wgm_Transactions' );
 				if ( $wps_wgm_tx_context ) {
@@ -2121,7 +2124,7 @@ class Woocommerce_Gift_Cards_Lite_Public {
 					);
 				}
 				try {
-					if ( ! empty( $giftcardcoupon ) ) {
+					if ( $wps_is_giftcard ) {
 
 						if ( apply_filters( 'wps_wgm_subscription_renewal_order_coupon', false, $order_id, $the_coupon ) ) {
 							return;
@@ -2169,6 +2172,9 @@ class Woocommerce_Gift_Cards_Lite_Public {
 						do_action( 'wps_wgm_send_mail_to_sender', $coupon_code, $the_coupon, $order_id );
 					} else {
 						do_action( 'wps_wgm_offline_giftcard_coupon', $coupon_id, $item );
+						// Pro deducts imported, bulk and ThankYou coupons in the hook above: report what it took.
+						$remaining_amount = (float) wc_format_decimal( get_post_meta( $coupon_id, 'coupon_amount', true ) );
+						$total_discount   = max( 0, round( $balance_before - $remaining_amount, 4 ) );
 					}
 					do_action( 'wps_wgm_coupon_reporting_with_order', $coupon_id, $item, $total_discount, $remaining_amount );
 				} finally {

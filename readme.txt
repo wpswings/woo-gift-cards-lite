@@ -344,6 +344,9 @@ Please visit [**WP Swings Gift cards Knowledge Base**](https://support.wpswings.
 * Fix: Gift card balances stored with a currency symbol are read correctly when the card is used, instead of being set to 0.
 * Fix: Imported offline and ThankYou coupons (Giftware Pro) also get their balance back when an order fails, is cancelled or is refunded.
 * Fix: Setup wizard: toggles and their labels are on one line, and the tick and card icons are centered.
+* Fix: Gift cards migrated from Smart Coupons keep their remaining balance after an order, instead of losing all of it.
+* Fix: Orders paid with imported or bulk generated gift cards (Giftware Pro) are saved in the card's redemption history.
+* Fix: PHP warnings logged for every order that used an offline or regular coupon.
 
 = 3.2.13 - Released on 29 Oct 2026 =
 * New: My Account → "My Gift Cards" tab listing cards bought and received, with remaining balance, expiry date, usage history, and a resend-email button.
