@@ -186,7 +186,7 @@ Your customers don’t just want to buy gift vouchers they want creative ways to
 
 **9)** Compatibility with [**Points and Rewards for WooCommerce**](https://wordpress.org/plugins/points-and-rewards-for-woocommerce/) and [**Points and Rewards for WooCommerce Pro**](https://wpswings.com/product/points-and-rewards-for-woocommerce-plugin/?utm_source=wpswings-giftcards-product&utm_medium=referral&utm_campaign=par-pro) to Convert your coupon amount into points
 
-**10)** WPML & Polylang Multilingual Support: The WooCommerce plugin gift card supports WPML and Polylang, which means it can work in your local language. With Polylang, gift card products, card designs and email settings can be translated, gift card emails go out in the language the customer ordered in, and gift card codes work on every language version of your store. Furthermore, you can also use the Loco Translate plugin to translate the strings into another language.
+**10)** WPML Multilingual Support: The WooCommerce plugin gift card has WPML support, which means it can work in your local language. Furthermore, you can also use the Loco Translate plugin to translate the strings into another language.
 
 **11)** The Gift Card for WooCommerce plugin is compatible with WordPress Multisite.
 
@@ -305,19 +305,7 @@ Yes. In the Product Settings of the plugin, you can exclude the categories to re
 Yes. You can modify the Gift card email template from the "Gift Card" menu where all the templates are listed. Click on "Edit" to edit a particular gift card template. Now the editing page of the template will open. You can make the changes and update the template.
 
 = Does the WooCommerce Gift card plugin support multiple languages? = 
-Yes, the plugin supports multiple languages and is compatible with WPML and Polylang. You can also use the Loco Translate plugin to translate the strings into another language.
-
-= How do I set up gift cards with Polylang (without Polylang for WooCommerce)? =
-Polylang for WooCommerce is not required. Set it up once:
-1. Languages → Settings → Custom post types and Taxonomies: tick Products and Product categories so they can be translated (gift card designs are added automatically).
-2. Translate each gift card product (Products → the language columns, "+" to add a translation). Product settings such as pricing and templates are copied to the translation.
-3. Give your existing gift card designs (Gift Cards → templates) a language, and translate them if needed.
-4. Translate the plugin's email texts and settings under Languages → Translations (group "Gift Cards").
-5. For the plugin's built-in texts, install the WordPress language pack for each language (Settings → General → Site Language, or Dashboard → Updates) and a translation of the plugin (.mo file, for example with Loco Translate).
-The gift card email, the expiry reminder and the "gift card used" email are sent in the language the gift card was bought in. Gift card codes work on every language version of the store.
-
-= What happens to my data when I delete the plugin? =
-By default everything is kept, including the gift card transaction log, so you have a full history if you install the plugin again. To remove the plugin's data when you delete it, tick "Delete Data on Uninstall" in Gift Cards → Settings → General before deleting. This removes the plugin's settings, gift card designs, the Gift Card Balance page, the transaction log and the failure log. Gift card coupons, gift card products and orders are always kept, so gift cards you have already sold keep working. Nothing is removed while Ultimate Gift Cards (Pro) is still installed.
+Yes, the plugin supports multiple languages and is WPML compatible. You can also use the Loco Translate plugin to translate the strings into another language.
 
 = Does the WordPress Gift card plugin support Price Based on Country for WooCommerce plugin? = 
 Yes. The Gift cards plugin is compatible with the Price with Price Based on Country for WooCommerce plugin which enables customers to place an order in their own currency.
@@ -335,18 +323,25 @@ Please visit [**WP Swings Gift cards Knowledge Base**](https://support.wpswings.
 == Changelog ==
 
 = 3.3.0 - Released on 01 Jan 2027 =
+* New: Compatibility with the latest WC ( 11.4.2 ) and WP ( 7.2 )
 * New: Gift card transaction log: every balance change is recorded with the balance before and after, order, user and source, viewable under Gift Cards → Transactions with filters and CSV export.
-* New: Polylang compatibility (Polylang for WooCommerce not required): gift card products, card designs and email settings can be translated, gift card emails are sent in the customer's order language, and gift card codes work on every language version of the store.
-* New: Multi-currency hooks so Giftware Pro can show gift card prices in the shopper's currency and keep balances in the base currency (used for FOX - Currency Switcher support).
-* Fix: The gift card transaction log always records amounts in the store's base currency, even when a currency switcher is active.
+* New: Polylang compatibility (Polylang for WooCommerce not required): gift card products, card designs and email settings can be translated, gift card emails are sent in the customer’s order language, and gift card codes work on every language version of the store.
+* New: Multi-currency hooks so Giftware Pro can show gift card prices in the shopper’s currency and keep balances in the base currency (used for FOX - Currency Switcher support).
+* Fix: The gift card transaction log always records amounts in the store’s base currency, even when a currency switcher is active.
 * New: Setup wizard: a 5-step guided setup that opens once after the plugin is activated on a new store. It covers enabling gift cards, gift card rules (expiry, code prefix and length, number of uses), the delivery method, My Account and shop page options, and creating your first gift card product. It can be skipped and does not appear on stores that already use gift cards.
-* New: "Free vs Pro" tab in Gift Cards → Settings comparing the free and Pro features side by side. It replaces the "Premium Features" tab and is shown only when Pro is not active.
+* New: “Free vs Pro” tab in Gift Cards → Settings comparing the free and Pro features side by side. It replaces the “Premium Features” tab and is shown only when Pro is not active.
 * Fix: Gift card balances stored with a currency symbol are read correctly when the card is used, instead of being set to 0.
 * Fix: Imported offline and ThankYou coupons (Giftware Pro) also get their balance back when an order fails, is cancelled or is refunded.
 * Fix: Setup wizard: toggles and their labels are on one line, and the tick and card icons are centered.
-* Fix: Gift cards migrated from Smart Coupons keep their remaining balance after an order, instead of losing all of it.
-* Fix: Orders paid with imported or bulk generated gift cards (Giftware Pro) are saved in the card's redemption history.
-* Fix: PHP warnings logged for every order that used an offline or regular coupon.
+
+= 3.2.15 - Released on 15 Dec 2026 =
+* Fix: Improved sanitization and validation of gift card fields
+* Fix: Gift card report sorting now works across all pages
+* New: Compatibility with the latest WC ( 11.3.2 ) and WP ( 7.2 )
+
+= 3.2.14 - Released on 27 Nov 2026 =
+* Fix: Remove plugin banner offer strip from wp dashboard page
+* New: Compatibility with the latest WC ( 11.3.1 ) and WP ( 7.2 ) 
 
 = 3.2.13 - Released on 29 Oct 2026 =
 * New: My Account → "My Gift Cards" tab listing cards bought and received, with remaining balance, expiry date, usage history, and a resend-email button.
@@ -732,9 +727,14 @@ New: Email Template for Mother's Day
 
 == Upgrade Notice ==
 
-= 3.2.13 - Released on 29 Oct 2026 =
-* New: My Account → "My Gift Cards" tab listing cards bought and received, with remaining balance, expiry date, usage history, and a resend-email button.
-* New: Expiry reminder email sent to the recipient a set number of days before the card expires, including the remaining balance.
-* New: AI Assistant: answers plugin queries and guides setup.
-* New: Compatibility with the latest WC ( 11.2.1 ) and WP ( 7.1 )
-* Fix: Gift Card Double-Redeem issue fix
+= 3.3.0 - Released on 01 Jan 2027 =
+* New: Compatibility with the latest WC ( 11.4.2 ) and WP ( 7.2 )
+* New: Gift card transaction log: every balance change is recorded with the balance before and after, order, user and source, viewable under Gift Cards → Transactions with filters and CSV export.
+* New: Polylang compatibility (Polylang for WooCommerce not required): gift card products, card designs and email settings can be translated, gift card emails are sent in the customer’s order language, and gift card codes work on every language version of the store.
+* New: Multi-currency hooks so Giftware Pro can show gift card prices in the shopper’s currency and keep balances in the base currency (used for FOX - Currency Switcher support).
+* Fix: The gift card transaction log always records amounts in the store’s base currency, even when a currency switcher is active.
+* New: Setup wizard: a 5-step guided setup that opens once after the plugin is activated on a new store. It covers enabling gift cards, gift card rules (expiry, code prefix and length, number of uses), the delivery method, My Account and shop page options, and creating your first gift card product. It can be skipped and does not appear on stores that already use gift cards.
+* New: “Free vs Pro” tab in Gift Cards → Settings comparing the free and Pro features side by side. It replaces the “Premium Features” tab and is shown only when Pro is not active.
+* Fix: Gift card balances stored with a currency symbol are read correctly when the card is used, instead of being set to 0.
+* Fix: Imported offline and ThankYou coupons (Giftware Pro) also get their balance back when an order fails, is cancelled or is refunded.
+* Fix: Setup wizard: toggles and their labels are on one line, and the tick and card icons are centered.
